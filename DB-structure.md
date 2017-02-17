@@ -1,8 +1,10 @@
+## DB ER diagram
+
 SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual table structure is defined in each *_spec.py file. The initial definitions below, but will evolve over time, so please consult the relevant spec file for the up to date structure.
 
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/db_diagram.png "DB ER diagram")  
 
-### job_table
+## job_table
 ```python
 'PandaID:integer primary key',
 'taskID:integer',
@@ -32,7 +34,7 @@ SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual tabl
 'zipPerMB:integer'             
 ```
 
-### work_table
+## work_table
 ```python
 'workerID:integer',
 'batchID:text',
@@ -58,13 +60,13 @@ SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual tabl
 'lockedBy:text',
 'postProcessed:integer'
 ```
-### jw_table (job worker)
+## jw_table (job worker)
 ```python
 'PandaID:integer',
 'workerID:integer',
 'relationType:text'
 ```        
-### file_table
+## file_table
 ```python
 'fileID:integer primary key',
 'PandaID:integer',
@@ -82,14 +84,14 @@ SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual tabl
 'zipFileID:integer',
 'objstoreID:integer'
 ```
-### cache_table
+## cache_table
 ```python
 'mainKey:text',
 'subKey:text',
 'data:blob',
 'lastUpdate:timestamp'
 ```
-### event_table
+## event_table
 ```python
 'eventRangeID:text',
 'PandaID:integer',
@@ -99,12 +101,12 @@ SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual tabl
 'subStatus:text',
 'fileID:integer'
 ```
-### seq_table
+## seq_table
 ```python
 'numberName:text',
 'curVal:integer'
 ```
-### pq_table (panda queue)
+## pq_table (panda queue)
 ```python
 'queueName:text',
 'nQueueLimitJob:integer',
