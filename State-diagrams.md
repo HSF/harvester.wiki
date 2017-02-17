@@ -54,4 +54,3 @@
   
 ----------
 
-### Plug-in descriptions
