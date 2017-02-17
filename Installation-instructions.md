@@ -1,9 +1,9 @@
-### Installation
+## Installation
 Harvester can be installed with or without root privilege.
 
-#### With root privilege
+### With root privilege
 
-#### Without root privilege
+### Without root privilege
 ```sh
 # # setup virtualenv (N.B. if your system supports conda instead of virtualenv see "How to use conda" in the Misc section) 
 $ virtualenv harvester
@@ -27,7 +27,7 @@ $ mv etc/panda/panda_harvester.cfg.rpmnew.template etc/panda/panda_harvester.cfg
 ```
 The python-daemon package has to be **version >= 1.6**.
 
-#### Setup and system configuration files
+### Setup and system configuration files
 Several parameters need to be adjusted in the setup file (etc/sysconfig/panda_harvester)
 and two config files (etc/panda/panda_common.cfg and etc/panda/panda_harvester.cfg).
 
@@ -73,7 +73,7 @@ credmanager.className | The class name of the credential manager
 credmanager.certFile | A grid proxy without VOMS extension. NoVomsCredManager generates VOMS proxy using the file
 
 
-#### Queue configuration file
+### Queue configuration file
 
 Plug-ins for each PandaQueue is configured in the queue configuration file.
 The filename is defined in **qconf.configFile** and has to be put in the $PANDA_HOME/etc/panda
@@ -135,63 +135,9 @@ agent = agentName()
 ```
 is internally invoked. Other agent attributes are set to the agent instance as instance variables.
 
-----------
+## Misc
 
-### Tests
-
-First setup environment variables.
-```sh
-$ source etc/sysconfig/panda_harvester
-```
-All log files are available in the logdir which is defined in etc/panda/panda_common.cfg.
-The filename is panda-*ClassName*.log where *ClassName* is a plug-in or agent class name.
-
-#### Unit tests
-* Testing the local database and connection to PanDA
-```sh
-$ python lib/python*/site-packages/pandaharvester/harvestertest/basicTest.py
-```
-
-* Testing submission and monitoring with the batch system
-```sh
-$ python lib/python*/site-packages/pandaharvester/harvestertest/submitterTest.py [PandaQueueName]
-```
-
-* Testing stage-in
-```
-python -i lib/python*/site-packages/pandaharvester/harvestertest/stageInTest.py [PandaQueueName]
-```
-
-* Testing stage-out
-```sh
-python -i lib/python*/site-packages/pandaharvester/harvestertest/stageOutTest.py [PandaQueueName]
-```
-
-#### Functional tests
-Harvester runs multiple threads in parallesl so that debugging is rather complicated. However, functions can be
-gradually executed by using
-```sh
-$ python lib/python*/site-packages/pandaharvester/harvesterbody/master.py --pid $PWD/tmp.pid --single
-```
-
-----------
-
-### Run
-Start daemon
-```sh
-$ python lib/python*/site-packages/pandaharvester/harvesterbody/master.py --pid $PWD/tmp.pid
-```
-Stop deamon
-
-```sh
-$ kill -USR2 `cat $PWD/tmp.pid`
-```
-
-----------
-
-### Misc
-
-#### How to setup virtualenv if unavailable by default
+### How to setup virtualenv if unavailable by default
 * For NERSC
 ```sh
 $ module load python
@@ -203,9 +149,7 @@ $ pip install virtualenv --user
 ```
 or more details in https://virtualenv.pypa.io/en/stable/installation/
 
-
-
-#### How to install python-daemon on Edison@NERSC
+### How to install python-daemon on Edison@NERSC
 ```sh
 $ module load python
 $ cd harvester
@@ -214,7 +158,7 @@ $ pip install --index-url=http://pypi.python.org/simple/ --trusted-host pypi.pyt
 ```
 
 
-#### How to install rucio-client on Edison@NERSC (Required only if RucioStager is used)
+### How to install rucio-client on Edison@NERSC (Required only if RucioStager is used)
 ```sh
 $ cd harvester
 $ . bin/activate
@@ -230,14 +174,14 @@ $ rucio ping
 ```
 
 
-#### How to install local panda-harvester package
+### How to install local panda-harvester package
 ```sh
 $ cd panda-harvester
 $ python setup.py sdist; pip install dist/pandaharvester-*.tar.gz --upgrade
 ```
 
 
-#### How to use conda
+### How to use conda
 If your system supports conda instead of virtualenv, setup conda before using pip.
 * For Cori@NERSC
 ```sh
