@@ -1,5 +1,3 @@
-### State diagrams
-
 * Job state diagram  
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Stat_Job.png "Job state diagram")  
 
