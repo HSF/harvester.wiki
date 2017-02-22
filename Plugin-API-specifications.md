@@ -1,5 +1,3 @@
-# Plugin API specifications
-
 ## General notes
 Most of plugin methods take instances of [JobSpec](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/job_spec.py) class or [WorkSpec](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/WorkSpec.py) class as input. The dictionary of job specifications given by the PanDA server is available in JobSpec.jobParams. Each worker communicates with Harvester through the access point which is specified in WorkSpec.getAccessPoint().
 
@@ -44,3 +42,68 @@ name | type | description
 --- | --- | ---
 status code | bool | True for success, False otherwise
 error dialog | string | Error dialog if any
+
+<br>
+
+**`def check_status(self, jobspec)`**
+
+Check status of stage-in procedure. If that is done synchronously in trigger_preparation this method should always return True.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+jobspec | JobSpec | Job specifications
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+status code | bool | True for success, False for failure, None if still on-going
+error dialog | string | Error dialog if any
+
+<br>
+
+## Stage-out
+[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterstager/dummy_stager.py)
+
+### Methods
+**`def check_status(self, jobspec)`**
+
+Check status of stage-out procedure. If that is done synchronously in trigger_stage_out this method should always return True. Output files are available through jobspec.outFiles which gives a list of FileSpecs. FileSpec.status needs to be set to 'finished' if stage-out was successful for a file, or to 'failed' if it failed.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+jobspec | JobSpec | Job specifications
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+status code | bool | True for success, False otherwise
+error dialog | string | Error dialog if any
+
+<br>
+
+**`def trigger_stage_out(self, jobspec)`**
+
+Trigger stage-out procedure for the job.
+Output files are available through jobspec.outFiles which gives a list of FileSpecs.
+FileSpec.status should be checked to skip finished or failed files.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+jobspec | JobSpec | Job specifications
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+status code | bool | True for success, False otherwise
+error dialog | string | Error dialog if any
+
+<br>
