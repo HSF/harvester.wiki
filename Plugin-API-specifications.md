@@ -147,9 +147,13 @@ error dialog | string | Error dialog if any
 <br>
 
 ## Monitor
+
+[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestermonitor/dummy_monitor.py)
+
 **`def check_workers(self, workspec_list)`**
 
-Check status of workers. This method takes a list of WorkSpecs and returns a list of worker's statuses. Nth element if the return list corresponds to the status of Nth WorkSpec in the given list. Worker's status is one of WorkSpec.ST_finished, WorkSpec.ST_failed, WorkSpec.ST_cancelled, WorkSpec.ST_running, WorkSpec.ST_submitted.
+Check status of workers. This method takes a list of WorkSpecs as input argument
+and returns a list of worker's statuses. Nth element in the return list corresponds to the status of Nth WorkSpec in the given list. Worker's status is one of WorkSpec.ST_finished, WorkSpec.ST_failed, WorkSpec.ST_cancelled, WorkSpec.ST_running, WorkSpec.ST_submitted.
 
 __Args:__
 
@@ -162,6 +166,29 @@ __Return:__
 name | type | description 
 --- | --- | ---
 return code | bool | True for success, False otherwise
-status list | string | a list of worker's statuses
+status list | [string,] | a list of worker's statuses
 
 <br>
+
+## Submitter
+
+[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestersubmitter/dummy_submitter.py)
+
+**`def submit_workers(self, workspec_list)`**
+
+Submit workers to a scheduling system like batch systems and computing elements. This method takes a list of WorkSpecs as input argument, and returns a list of tuples. Each tuple is composed of a return code and a dialog message. Nth tuple in the returned list corresponds to submission status and dialog message for Nth worker in the given WorkSpec list. A unique identifier is set to WorkSpec.batchID when submission is successful, so that they can be identified in the scheduling system.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+workspec_list | [WorkSpec,] | A list of Work specifications instances
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+status and dialog message list | [(bool, string),] | A list of tuples. Each tuple is submission status (True for success, False otherwise) and dialog message
+
+<br>
+
