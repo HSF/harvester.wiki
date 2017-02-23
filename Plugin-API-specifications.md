@@ -40,7 +40,7 @@ __Return:__
 
 name | type | description 
 --- | --- | ---
-status code | bool | True for success, False otherwise
+return code | bool | True for success, False otherwise
 error dialog | string | Error dialog if any
   
 <br>
@@ -59,7 +59,7 @@ __Return:__
 
 name | type | description 
 --- | --- | ---
-status code | bool | True for success, False otherwise
+return code | bool | True for success, False otherwise
 error dialog | string | Error dialog if any
 
 <br>
@@ -78,7 +78,7 @@ __Return:__
 
 name | type | description 
 --- | --- | ---
-status code | bool | True for success, False for failure, None if still on-going
+return code | bool | True for success, False for failure, None if still on-going
 error dialog | string | Error dialog if any
 
 <br>
@@ -101,7 +101,7 @@ __Return:__
 
 name | type | description 
 --- | --- | ---
-status code | bool | True for success, False otherwise
+return code | bool | True for success, False otherwise
 error dialog | string | Error dialog if any
 
 <br>
@@ -122,7 +122,7 @@ __Return:__
 
 name | type | description 
 --- | --- | ---
-status code | bool | True for success, False otherwise
+return code | bool | True for success, False otherwise
 error dialog | string | Error dialog if any
 
 <br>
@@ -141,7 +141,27 @@ __Return:__
 
 name | type | description 
 --- | --- | ---
-status code | bool | True for success, False otherwise
+return code | bool | True for success, False otherwise
 error dialog | string | Error dialog if any
+
+<br>
+
+## Monitor
+**`def check_workers(self, workspec_list)`**
+
+Check status of workers. This method takes a list of WorkSpecs and returns a list of worker's statuses. Nth element if the return list corresponds to the status of Nth WorkSpec in the given list. Worker's status is one of WorkSpec.ST_finished, WorkSpec.ST_failed, WorkSpec.ST_cancelled, WorkSpec.ST_running, WorkSpec.ST_submitted.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+workspec_list | [WorkSpec,] | A list of Work specifications instances
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return code | bool | True for success, False otherwise
+status list | string | a list of worker's statuses
 
 <br>
