@@ -1,6 +1,25 @@
 ## General notes
 Most of plugin methods take instances of [JobSpec](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/job_spec.py) class or [WorkSpec](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/WorkSpec.py) class as input. The dictionary of job specifications given by the PanDA server is available in JobSpec.jobParams. Each worker communicates with Harvester through the access point which is specified in WorkSpec.getAccessPoint().
 
+Plugins can be configured per panda queue in $PANDA_HOME/etc/panda/panda_queueconfig.json. Here is an example of [panda_queueconfig.json](https://github.com/PanDAWMS/panda-harvester/blob/master/examples/panda_queueconfig.json).
+For example,
+
+"BNL_PROD_5": {
+                 ...
+	       "preparator":{
+			"name":"DummyPreparator",
+			"module":"pandaharvester.harvesterpreparator.dummy_preparator"
+
+where _name_ and _module_ define the class name and the module name for the plugin, respectively. Internally “from [module] import [name]” is invoked. Each plugin should inherit from pandaharvester.harvestercore.plugin_base.PluginBase so that it can have arbitrary configuration parameters as long as their parameter names are not the same as _name_ or _module_.For example,
+
+                "preparator":{
+			"name":"XyzPreparator",
+			"module":"pandaharvester.harvesterpreparator.xyz_preparator",
+                                            "host":"abc.cern.ch",
+                                            "port":123,
+                               
+Then “host” and “port” can be used in the plugin as instance variables, i.e. self.host and self.port.
+
 Specifications of plugins and their methods are explained as follows.
 
 ## Stage-in
