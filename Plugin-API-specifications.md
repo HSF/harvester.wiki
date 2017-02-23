@@ -188,7 +188,7 @@ __Return:__
 
 name | type | description 
 --- | --- | ---
-status and dialog message list | [(bool, string),] | A list of tuples. Each tuple is submission status (True for success, False otherwise) and dialog message
+status and dialog message list | [(bool, string),] | A list of tuples. Each tuple is composed of submission status (True for success, False otherwise) and dialog message
 
 <br>
 
