@@ -20,7 +20,7 @@ where _name_ and _module_ define the class name and the module name for the plug
                                
 Then “host” and “port” can be used in the plugin as instance variables, i.e. self.host and self.port.
 
-Specifications of plugins and their methods are explained as follows.
+Specifications of plugins and their methods are explained in the following sections.
 
 ## Stage-in
 [Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterpreparator/dummy_preparator.py)
