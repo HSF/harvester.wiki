@@ -107,3 +107,22 @@ status code | bool | True for success, False otherwise
 error dialog | string | Error dialog if any
 
 <br>
+
+**`def zip_output(self, jobspec)`**
+
+Zip output files. This method loops over jobspec.outFiles to make a zip file for each outFileSpec from FileSpec.associatedFiles which is a list of toZipFileSpec to be zipped. The file path is available in toZipFileSpec. One zip files are made, their toZipFileSpec.path and toZipFileSpec.fsize need to be set.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+jobspec | JobSpec | Job specifications
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+status code | bool | True for success, False otherwise
+error dialog | string | Error dialog if any
+
+<br>
