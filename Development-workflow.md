@@ -1,6 +1,6 @@
 Harvester is developed based on [GitHub Flow](https://guides.github.com/introduction/flow/) with small changes. The sequence is as follows:
 
-   1. Create a branch. In git branches are light weight things that are often temporary and may be deleted. 
+   1. Create a branch. In git, branches are light weight things that are often temporary and may be deleted. 
    1. Add commits to the branch. You can experiment any changes since they don't affect the master branch.
    1. Deploy changes on a test instance. All changes must be verified before being merged to the master branch.
    1. Open a Pull Request. Pull Requests initiate discussion about your changes.
