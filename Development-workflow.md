@@ -1,4 +1,4 @@
-Harvester is developed based on [GitHub Flow](https://guides.github.com/introduction/flow/) with small changes. The sequence is as follows:
+Harvester is developed based on [GitHub Flow](https://guides.github.com/introduction/flow/) with small customization. The sequence is as follows:
 
    1. Create a branch. In git, branches are light weight things that are often temporary and may be deleted. 
    1. Add commits to the branch. You can experiment any changes since they don't affect the master branch.
