@@ -20,12 +20,12 @@ $ python lib/python*/site-packages/pandaharvester/harvestertest/submitterTest.py
 
 * Testing stage-in
 ```
-python -i lib/python*/site-packages/pandaharvester/harvestertest/stageInTest.py [PandaQueueName]
+python lib/python*/site-packages/pandaharvester/harvestertest/stageInTest.py [PandaQueueName]
 ```
 
 * Testing stage-out
 ```sh
-python -i lib/python*/site-packages/pandaharvester/harvestertest/stageOutTest.py [PandaQueueName]
+python lib/python*/site-packages/pandaharvester/harvestertest/stageOutTest.py [PandaQueueName]
 ```
 
 ### Functional tests
