@@ -29,6 +29,12 @@
 > The idea is to periodically upload contents of harvester DB to Oracle. There will be a full or slimmed mirror table of the harvester DB in Oracle. BigPandaMon will show views on the table.
 
 #### API call arg docs / return docs
-> See [plugin API specifications](https://github.com/PanDAWMS/panda-harvester/wiki/Plugin-API-specifications)  
+> See [Plugin API specifications](https://github.com/PanDAWMS/panda-harvester/wiki/Plugin-API-specifications)
+
+#### Development model
+> See [Development workflow](https://github.com/PanDAWMS/panda-harvester/wiki/Development-workflow)
+
+#### Testing environment
+> See [Testing and running](https://github.com/PanDAWMS/panda-harvester/wiki/Testing-and-running)  
 
         
