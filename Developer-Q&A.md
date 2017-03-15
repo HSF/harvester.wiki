@@ -17,4 +17,18 @@
 > Each harvester instance will have a unique identifier. Config files for harvester instances are stored on PanDA. A config file is downloaded with the identifier when the instance is up. The config file contains the list of PQs for which the instance works.
 
 #### Multiple harvesters per PQ?
-It is possible to have multiple harvester instances per PQ. For example, queue depth can be dynamically set by PanDA in an harvester instance. An easiest solution would be to set queue depth to 1000 when only one instance is running, then it would be reduced to 500 when another instance is up for the same PQ.       
+> It is possible to have multiple harvester instances per PQ. For example, queue depth can be dynamically set by PanDA in an harvester instance. An easiest solution would be to set queue depth to 1000 when only one instance is running, then it would be reduced to 500 when another instance is up for the same PQ.
+
+#### What exact job-specific attributes are desired from check_workers()?
+> In the pull model workflow only status would be enough since the pilot directly reports other information. In the push model workflow all information which the pilot reports would be desirable.
+
+#### Can we extend job attributes if needed?
+> Job attributes are stored in a clob field in the harvester DB. The field contains a dictionary so that it is easy to add new attributes.
+
+#### How harvester monitor works?
+> The idea is to periodically upload contents of harvester DB to Oracle.
+
+#### API call arg docs / return docs
+> See [plugin API specifications](https://github.com/PanDAWMS/panda-harvester/wiki/Plugin-API-specifications)  
+
+        
