@@ -11,4 +11,10 @@
 > It uses external components as libraries. i.e. in the same process and same memory space.
 
 #### How are pilots killed?
-> Normally pilots kill themselves once they get the kill command from PanDA through heartbeats. However, even if pilots stop sending heartbeats Harvester can get the list of stuck pilots from PanDA to directly kill them using condor_rm etc.
+> Normally pilots kill themselves once they get the kill command from PanDA through heartbeats. However, even if pilots stop sending heartbeats Harvester will be able to get the list of stuck pilots from PanDA to directly kill them using condor_rm etc.
+
+#### Which harvesters handle which PQs?
+> Each harvester instance will have a unique identifier. Config files for harvester instances are stored on PanDA. A config file is downloaded with the identifier when the instance is up. The config file contains the list of PQs for which the instance works.
+
+#### Multiple harvesters per PQ?
+It is possible to have multiple harvester instances per PQ. For example, queue depth can be dynamically set by PanDA in an harvester instance. An easiest solution would be to set queue depth to 1000 when only one instance is running, then it would be reduced to 500 when another instance is up for the same PQ.       
