@@ -26,7 +26,7 @@
 > Job attributes are stored in a clob field in the harvester DB. The field contains a dictionary so that it is easy to add new attributes.
 
 #### How harvester monitor works?
-> The idea is to periodically upload contents of harvester DB to Oracle. There will be a full or slimmed mirror table of the harvester DB in Oracle. BigPandaMon will show views on the table.
+> The idea is to periodically upload contents of harvester DB to Oracle. There will be a full or slimmed mirror table of the harvester DB in Oracle. BigPandaMon will show views on the table which will be harvester-based resource monitoring. There will be monitoring for harvester instances which shows aliveness of those instances. 
 
 #### API call arg docs / return docs
 > See [Plugin API specifications](https://github.com/PanDAWMS/panda-harvester/wiki/Plugin-API-specifications)
