@@ -2,7 +2,7 @@
 > Harvester has a multi-threading architecture. Each thread executes plugin's function synchronously. Plugins can spawn background processes and/or threads to process tasks asynchronously, but the number of background processes or threads must be controlled by plugins.
 
 #### How grid plugin API work?     
-> Each worker is identified by a unique identifier in the batch system like batch jobid and condor jobid. Plugins take actions with the identifier. 
+> Each worker is identified by a unique identifier in the batch system like batch jobid and condor jobid. Plugins take actions for the worker with the identifier. 
 
 #### Harvester handle heartbeats/status info back to panda?
 > Harvester's propagator agents send heartbeats every 30 min for running jobs or immediately for finished/failed jobs. 
