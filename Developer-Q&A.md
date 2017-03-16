@@ -20,7 +20,7 @@
 > It is possible to have multiple harvester instances per PQ. For example, queue depth can be dynamically set by PanDA in an harvester instance. An easiest solution would be to set queue depth to 1000 when only one instance is running, then it would be reduced to 500 when another instance is up for the same PQ.
 
 #### What exact job-specific attributes are desired from check_workers()?
-> In the pull model workflow ultimately status would be enough since the pilot directly reports other information to PanDA. In the push model workflow all information which the pilot reports would be desirable.
+> In the pull model workflow, ultimately only status would be enough since the pilot directly reports other information to PanDA. In the push model workflow, all information which the pilot reports would be desirable.
 
 #### Can we extend job attributes if needed?
 > Job attributes are stored in the harvester DB as a serialized dictionary, so that it is easy to add new attributes.
