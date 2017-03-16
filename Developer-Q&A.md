@@ -1,5 +1,5 @@
 #### Multi-threading or multi-processing?
-> Harvester has a multi-threading architecture. Each thread executes plugin's function synchronously. Plugins can spawn background processes and/or threads to process tasks asynchronously, but the number of background processes or threads must be controlled by plugins.
+> Harvester has a multi-threading architecture. Each thread invokes plugin's functions synchronously. Plugins can spawn background processes and/or threads to do tasks asynchronously. However plugins must control the number of background processes or threads and must call wait() or join() by themselves. 
 
 #### How grid plugin API work?     
 > Each worker is identified by a unique identifier in the batch system like batch jobid and condor jobid. Plugins take actions for the worker with the identifier. 
