@@ -1,10 +1,12 @@
-## DB ER diagram
+## Local tables in SQLite
+
+### DB ER diagram
 
 SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual table structure is defined in each *_spec.py file. The initial definitions below, but will evolve over time, so please consult the relevant spec file for the up to date structure.
 
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/db_diagram.png "DB ER diagram")  
 
-## job_table
+### job_table
 ```python
 'PandaID:integer primary key',
 'taskID:integer',
@@ -34,7 +36,7 @@ SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual tabl
 'zipPerMB:integer'             
 ```
 
-## work_table
+### work_table
 ```python
 'workerID:integer',
 'batchID:text',
@@ -60,13 +62,13 @@ SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual tabl
 'lockedBy:text',
 'postProcessed:integer'
 ```
-## jw_table (job worker)
+### jw_table (job worker)
 ```python
 'PandaID:integer',
 'workerID:integer',
 'relationType:text'
 ```        
-## file_table
+### file_table
 ```python
 'fileID:integer primary key',
 'PandaID:integer',
@@ -84,14 +86,14 @@ SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual tabl
 'zipFileID:integer',
 'objstoreID:integer'
 ```
-## cache_table
+### cache_table
 ```python
 'mainKey:text',
 'subKey:text',
 'data:blob',
 'lastUpdate:timestamp'
 ```
-## event_table
+### event_table
 ```python
 'eventRangeID:text',
 'PandaID:integer',
@@ -101,12 +103,12 @@ SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual tabl
 'subStatus:text',
 'fileID:integer'
 ```
-## seq_table
+### seq_table
 ```python
 'numberName:text',
 'curVal:integer'
 ```
-## pq_table (panda queue)
+### pq_table (panda queue)
 ```python
 'queueName:text',
 'nQueueLimitJob:integer',
@@ -115,4 +117,21 @@ SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual tabl
 'jobFetchTime:timestamp',
 'submitTime:timestamp'
 ```
+
+## Central tables in Oracle
+
+### Harvester_Workers 
+
+| Name  | Type | Description |
+| --- | --- | --- |
+| INSTANCEID |  NOT NULL VARCHAR2(40) | Identifier of the harvester instance |
+| WORKERID |  NOT NULL NUMBER(11) | Identifier of the worker |
+| BATCHID |  VARCHAR2(80) | Unique ID in the batch system |
+| QUEUENAME |  VARCHAR2(80) | Name of the batch queue |
+| STATUS |  NOT NULL VARCHAR2(80) | Worker status |
+| COMPUTINGSITE |  VARCHAR2(128) | Panda Queue name | 
+| SUBMITTIME |  DATE | Set when the worker is submitted |
+| STARTTIME |  DATE | Set when the worker gets CPUs |
+| ENDTIME |  DATE | Set when the worker is terminated |
+| NCORE | NUMBER(6) | The number of cores |
 
