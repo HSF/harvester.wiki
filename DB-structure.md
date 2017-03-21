@@ -148,5 +148,10 @@ The table for relationship between jobs and workers.
 | INSTANCEID |  NOT NULL NUMBER(11) | Identifier of the harvester instance |
 | WORKERID |  NOT NULL NUMBER(11) | Identifier of the worker |
 | PANDAID |  NOT NULL NUMBER(11) | Job ID in PanDA |
-| LASTUPDATE | NOT NULL DATE | Set when the record is updated | 
+| LASTUPDATE | NOT NULL DATE | Set when the record is updated |
+
+
+### Harvester_Instance_SEQ
+The sequence to generate unique identifiers for harvester instances.
+ 
 
