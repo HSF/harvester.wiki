@@ -121,17 +121,32 @@ SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual tabl
 ## Central tables in Oracle
 
 ### Harvester_Workers 
+The table for workers submitted by harvesters.
 
 | Name  | Type | Description |
 | --- | --- | --- |
-| INSTANCEID |  NOT NULL VARCHAR2(40) | Identifier of the harvester instance |
+| INSTANCEID |  NOT NULL NUMBER(11) | Identifier of the harvester instance |
 | WORKERID |  NOT NULL NUMBER(11) | Identifier of the worker |
+| SERVICENAME | NOT NULL VARCHAR2(40) | Service name of the harvester instance |
 | BATCHID |  VARCHAR2(80) | Unique ID in the batch system |
+| NODEID | VARCHAR2(80) | ID of the node |
 | QUEUENAME |  VARCHAR2(80) | Name of the batch queue |
 | STATUS |  NOT NULL VARCHAR2(80) | Worker status |
 | COMPUTINGSITE |  VARCHAR2(128) | Panda Queue name | 
 | SUBMITTIME |  DATE | Set when the worker is submitted |
 | STARTTIME |  DATE | Set when the worker gets CPUs |
 | ENDTIME |  DATE | Set when the worker is terminated |
-| NCORE | NUMBER(6) | The number of cores |
+| NCORE | NUMBER(6) | The number of cores the worker use |
+| LASTUPDATE | NOT NULL DATE | Set when the record is updated | 
+
+
+### Harvester_Jobs_Workers_Relation
+The table for relationship between jobs and workers.
+
+| Name  | Type | Description |
+| --- | --- | --- |
+| INSTANCEID |  NOT NULL NUMBER(11) | Identifier of the harvester instance |
+| WORKERID |  NOT NULL NUMBER(11) | Identifier of the worker |
+| PANDAID |  NOT NULL NUMBER(11) | Job ID in PanDA |
+| LASTUPDATE | NOT NULL DATE | Set when the record is updated | 
 
