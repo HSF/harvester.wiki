@@ -144,7 +144,7 @@ The table for relationship between jobs and workers.
 
 | Name  | Type | Description |
 | --- | --- | --- |
-| INSTANCEID |  NOT NULL NUMBER(11) | Identifier of the harvester instance |
+| INSTANCEID |  NOT NULL VARCHAR2(40) | Identifier of the harvester instance |
 | WORKERID |  NOT NULL NUMBER(11) | Identifier of the worker |
 | PANDAID |  NOT NULL NUMBER(11) | Job ID in PanDA |
 | LASTUPDATE | NOT NULL DATE | Set when the record is updated |
