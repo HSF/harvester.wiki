@@ -125,11 +125,10 @@ The table for workers submitted by harvesters.
 
 | Name  | Type | Description |
 | --- | --- | --- |
-| INSTANCEID |  NOT NULL NUMBER(11) | Identifier of the harvester instance |
+| INSTANCEID |  NOT NULL VARCHAR2(40) | Identifier of the harvester instance |
 | WORKERID |  NOT NULL NUMBER(11) | Identifier of the worker |
-| SERVICENAME | NOT NULL VARCHAR2(40) | Service name of the harvester instance |
 | BATCHID |  VARCHAR2(80) | Unique ID in the batch system |
-| NODEID | VARCHAR2(80) | ID of the node |
+| NODEID | VARCHAR2(80) | Identifier of the node, such as hostname, IP, etc |
 | QUEUENAME |  VARCHAR2(80) | Name of the batch queue |
 | STATUS |  NOT NULL VARCHAR2(80) | Worker status |
 | COMPUTINGSITE |  VARCHAR2(128) | Panda Queue name | 
@@ -150,8 +149,5 @@ The table for relationship between jobs and workers.
 | PANDAID |  NOT NULL NUMBER(11) | Job ID in PanDA |
 | LASTUPDATE | NOT NULL DATE | Set when the record is updated |
 
-
-### Harvester_Instance_SEQ
-The sequence to generate unique identifiers for harvester instances.
  
 
