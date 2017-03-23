@@ -136,6 +136,7 @@ The table for workers submitted by harvesters.
 | STARTTIME |  DATE | Set when the worker gets CPUs |
 | ENDTIME |  DATE | Set when the worker is terminated |
 | NCORE | NUMBER(6) | The number of cores the worker use |
+| ERRORCODE | NUMBER(7) | Error code in any |
 | LASTUPDATE | NOT NULL DATE | Set when the record is updated | 
 
 
