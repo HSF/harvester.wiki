@@ -120,12 +120,20 @@ SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual tabl
 
 ## Central tables in Oracle
 
+### Harvester_Instances
+The table to register harvester instances.
+
+| Name  | Type | Description |
+| --- | --- | --- |
+| HARVESTERID |  NOT NULL VARCHAR2(50) | Identifier of the harvester instance |
+| DESCRIPTION | VARCHAR2(200) | Description for the instance |
+
 ### Harvester_Workers 
 The table for workers submitted by harvesters.
 
 | Name  | Type | Description |
 | --- | --- | --- |
-| INSTANCEID |  NOT NULL VARCHAR2(40) | Identifier of the harvester instance |
+| HARVESTERID |  NOT NULL VARCHAR2(50) | Identifier of the harvester instance |
 | WORKERID |  NOT NULL NUMBER(11) | Identifier of the worker |
 | BATCHID |  VARCHAR2(80) | Unique ID in the batch system |
 | NODEID | VARCHAR2(80) | Identifier of the node, such as hostname, IP, etc |
@@ -145,7 +153,7 @@ The table for relationship between jobs and workers.
 
 | Name  | Type | Description |
 | --- | --- | --- |
-| INSTANCEID |  NOT NULL VARCHAR2(40) | Identifier of the harvester instance |
+| HARVESTERID |  NOT NULL VARCHAR2(50) | Identifier of the harvester instance |
 | WORKERID |  NOT NULL NUMBER(11) | Identifier of the worker |
 | PANDAID |  NOT NULL NUMBER(11) | Job ID in PanDA |
 | LASTUPDATE | NOT NULL DATE | Set when the record is updated |
