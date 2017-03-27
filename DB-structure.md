@@ -145,7 +145,10 @@ The table for workers submitted by harvesters.
 | ENDTIME |  DATE | Set when the worker is terminated |
 | NCORE | NUMBER(6) | The number of cores the worker use |
 | ERRORCODE | NUMBER(7) | Error code in any |
-| LASTUPDATE | NOT NULL DATE | Set when the record is updated | 
+| LASTUPDATE | NOT NULL DATE | Set when the record is updated |
+| STDOUT |  VARCHAR2(250) | URL for stdout |
+| STDERR |  VARCHAR2(250) | URL for stderr |
+| BATCHLOG |  VARCHAR2(250) | URL for batch log | 
 
 
 ### Harvester_Jobs_Workers_Relation
