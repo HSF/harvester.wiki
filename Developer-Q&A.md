@@ -38,6 +38,13 @@
 > See [Testing and running](https://github.com/PanDAWMS/panda-harvester/wiki/Testing-and-running)
 
 #### Dummy drivers
-> See dummy plugins like [DummySubmitter](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestersubmitter/dummy_submitter.py) and [DummyMonitor](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestermonitor/dummy_monitor.py).  
+> See dummy plugins like [DummySubmitter](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestersubmitter/dummy_submitter.py) and [DummyMonitor](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestermonitor/dummy_monitor.py).
+
+#### How to play with jobSpec or workSpec objects
+Two pickle files [jobspec.pickle](https://github.com/PanDAWMS/panda-harvester/blob/master/examples/jobspec.pickle) and [workspec.pickle](https://github.com/PanDAWMS/panda-harvester/blob/master/examples/workspec.pickle) are available in the examples directory. For example
+```sh
+$ wget https://github.com/PanDAWMS/panda-harvester/raw/master/examples/workspec.pickle
+$ python -i -c "import pickle;obj = pickle.load(open('workspec.pickle'))"
+```
 
         
