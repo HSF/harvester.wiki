@@ -46,5 +46,6 @@ Two pickle files [jobspec.pickle](https://github.com/PanDAWMS/panda-harvester/bl
 $ wget https://github.com/PanDAWMS/panda-harvester/raw/master/examples/workspec.pickle
 $ python -i -c "import pickle;obj = pickle.load(open('workspec.pickle'))"
 ```
+Note that you need to setup runtime beforehand.
 
         
