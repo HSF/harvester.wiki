@@ -1,10 +1,9 @@
 ## Plug-in descriptions
 
 ### Proxy Cache CredManager
-This credential manager periodically retrieves VOMS proxies from the panda server which caches proxies using the proxy cache mechanism. The following procedures are required on the panda side to use the mechanism for a DN.
-Normally users just need to submit [JIRA](https://its.cern.ch/jira/projects/ATLASPANDA) tickets.
+This credential manager periodically retrieves VOMS proxies from the panda server which caches proxies using the proxy cache mechanism. The following procedures are required.
 
-1. Upload the proxy to myproxy.
+1. Upload a proxy to myproxy.
 ```sh
 $ myproxy-init -s myproxy.cern.ch -x -Z '/DC=ch/DC=cern/OU=Organic Units/OU=Users/CN=pandasv1/CN=531497/CN=Robot: ATLAS Panda Server1' -d -k panda -c 4383 -t 0
 ```
