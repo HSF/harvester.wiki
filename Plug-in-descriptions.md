@@ -1,7 +1,11 @@
 ## Plug-in descriptions
 
 ### Proxy Cache CredManager
-This credential manager periodically retrieves VOMS proxies from the panda server which caches proxies using the proxy cache mechanism. The following procedures are required.
+This credential manager periodically retrieves VOMS proxies from the panda server which caches proxies using the proxy cache mechanism. 
+
+![](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Plugin_ProxyCacheCredMgr.png)
+
+The following procedures are required.
 
 1. Upload a proxy to myproxy.
 ```sh
@@ -15,4 +19,4 @@ $ python lib/python*/site-packages/pandaharvester/harvestertest/cleanDN.py [prox
 
 Then
 1. The DN is registered in the ATLAS_PANDAMETA.users table. The "p" bit needs to be set in the gridpref field.
-1. The extracted name is added to ATLAS_PANDAMETA.cloudconfig.pilotowners if access with plain (no-VOMS) proxy is required for all sites or ATLAS_PANDAMETA.schedconfig.DN for some sites if plain proxy access is required for only those sites. 
+1. The extracted name is added to ATLAS_PANDAMETA.cloudconfig.pilotowners if DN-based access (i.e. access with no-VOMS proxy) is required for all sites or ATLAS_PANDAMETA.schedconfig.DN for some sites if DN-based access is required for only those sites. 
