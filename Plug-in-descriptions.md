@@ -1,7 +1,7 @@
 ## Plug-in descriptions
 
 ### Proxy Cache CredManager
-This credential manager periodically retrieves VOMS proxies from the panda server which caches proxies using the proxy cache mechanism. 
+This credential manager periodically retrieves a VOMS proxy from the panda server which caches proxies using the proxy cache mechanism. A no-VOMS proxy is used to access the panda server while a VOMS proxy is used for storage access etc.
 
 ![](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Plugin_ProxyCacheCredMgr.png)
 
