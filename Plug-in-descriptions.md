@@ -19,4 +19,19 @@ $ python lib/python*/site-packages/pandaharvester/harvestertest/cleanDN.py [prox
 
 Then
 1. The DN is registered in the ATLAS_PANDAMETA.users table. The "p" bit needs to be set in the gridpref field.
-1. The extracted name is added to ATLAS_PANDAMETA.cloudconfig.pilotowners if DN-based access (i.e. access with no-VOMS proxy) is required for all sites or ATLAS_PANDAMETA.schedconfig.DN for some sites if DN-based access is required for only those sites. 
+1. The extracted name is added to ATLAS_PANDAMETA.cloudconfig.pilotowners if DN-based access (i.e. access with no-VOMS proxy) is required for all sites or ATLAS_PANDAMETA.schedconfig.DN for some sites if DN-based access is required for only those sites.
+
+Once those procedures are done the following parameters need to be set in panda_harvester.cfg.
+```python
+[credmanager]
+# module name
+moduleName = pandaharvester.harvestercredmanager.proxy_cache_cred_manager
+# class name
+className = ProxyCacheCredManager
+# cert file
+certFile = <filename for VOMS proxy>
+# voms
+voms = atlas:/atlas/Role=production
+```
+Note that certFile in the pandacon section is the filename for no-VOMS proxy. Harvester uses the no-VOMS proxy
+to retrive VOMS proxy.
