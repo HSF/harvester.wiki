@@ -21,7 +21,7 @@ Then
 1. The DN is registered in the ATLAS_PANDAMETA.users table. The "p" bit needs to be set in the gridpref field.
 1. The extracted name is added to ATLAS_PANDAMETA.cloudconfig.pilotowners if DN-based access (i.e. access with no-VOMS proxy) is required for all sites or ATLAS_PANDAMETA.schedconfig.DN for some sites if DN-based access is required for only those sites.
 
-Once those procedures are done the following parameters need to be set in panda_harvester.cfg.
+Once those procedures are done, following parameters need to be set in panda_harvester.cfg.
 ```python
 [credmanager]
 # module name
