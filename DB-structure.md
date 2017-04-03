@@ -127,6 +127,9 @@ The table to register harvester instances.
 | --- | --- | --- |
 | HARVESTERID |  NOT NULL VARCHAR2(50) | Identifier of the harvester instance |
 | DESCRIPTION | VARCHAR2(200) | Description for the instance |
+| STARTTIME | DATE | Start time |
+| OWNER | VARCHAR2(100) | Owner of the instance |
+| HOSTNAME | VARCHAR2(100) | Hostname where the instance is running |
 
 ### Harvester_Workers 
 The table for workers submitted by harvesters.
