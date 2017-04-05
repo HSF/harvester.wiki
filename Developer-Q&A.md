@@ -49,7 +49,8 @@ $ python -i -c "import pickle;obj = pickle.load(open('workspec.pickle'))"
 > Note that you need to setup runtime beforehand. Otherwise, pickle cannot import XyzSpec classes.
 
 #### What is harvester_id?
-harvester_id is specified in panda_harvester.cfg. It is an arbitrary string (max 50 chars, w/o whitespace) to identify the harvester instance. Submit a [JIRA](https://its.cern.ch/jira/projects/ATLASPANDA) ticket to register the string to the central database.
+harvester_id is specified in panda_harvester.cfg. It is an arbitrary string (max 50 chars, w/o whitespace) to identify the harvester instance. Some mechanism such as auto boot and pandamon views will work with the ID.
+ Submit a [JIRA](https://its.cern.ch/jira/projects/ATLASPANDA) ticket to register the string to the central database.
 
 
         
