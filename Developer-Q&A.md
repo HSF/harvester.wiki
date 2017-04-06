@@ -52,5 +52,6 @@ $ python -i -c "import pickle;obj = pickle.load(open('workspec.pickle'))"
 harvester_id is specified in panda_harvester.cfg. It is an arbitrary string (max 50 chars, w/o whitespace) to identify the harvester instance. Some mechanism such as auto boot and pandamon views will work with the ID.
  Submit a [JIRA](https://its.cern.ch/jira/projects/ATLASPANDA) ticket to register the string to the central database.
 
-
+#### Dependency on external packages
+External packages are specified in the install_requires attribute of setup.py only when they are used by harvester core or many plugins. If a plugin needs some external packages they must be specified in the [plugin spec wiki page](https://github.com/PanDAWMS/panda-harvester/wiki/Plug-in-descriptions). 
         
