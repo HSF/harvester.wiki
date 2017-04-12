@@ -55,7 +55,7 @@ logdir | A directory for log files
 logdir = /var/log/panda
 ```
 
-The following list shows parameters need to be adjusted in etc/panda/panda_harvester.cfg.
+The following list shows parameters need to be adjusted in etc/panda/panda_harvester.cfg. You can use $XYZ or ${XYZ} if you want to set those parameters through environment variables.
 
 Name | Description  
 --- | --- 
