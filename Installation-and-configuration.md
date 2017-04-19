@@ -59,8 +59,8 @@ The following list shows parameters need to be adjusted in etc/panda/panda_harve
 
 Name | Description  
 --- | --- 
-master.uname | User ID of the daemon process
-master.gname | Group ID of the daemon process
+master.uname | User name of the daemon process
+master.gname | Group name of the daemon process
 db.database_filename | Filename of the local database
 db.verbose | Set True to dump all SQL queries in the log file
 pandacon.ca_cert | CERN CA certificate file
