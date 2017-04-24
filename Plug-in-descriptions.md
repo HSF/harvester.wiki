@@ -35,3 +35,12 @@ voms = atlas:/atlas/Role=production
 ```
 Note that certFile in the pandacon section is the filename for no-VOMS proxy. Harvester uses the no-VOMS proxy
 to retrive a VOMS proxy from the panda server.
+
+### Shared File Messenger
+This messenger propagates messages between Harvester and the payload using files in a directory (access point) on shared file system. Filenames are defined in the *payload_interaction* section in harvester_config.cfg.
+In the following, <blah> stands for a filename defined in harvester_config.payload_interaction.blah.
+
+#### Get jobs
+The payload needs to put a file with <jobRequestFile> for a worker to get jobs. This file can be empty since Harvester only checks if the file exists. Currently the number of jobs per worker is statically defined in the cfg file. This will be improved to dynamically change the number of jobs, and thus <jobRequestFile> will a json dump of some job request parameters such as nJobs, nCores, wallTime, etc. Once Harvester finds <jobRequestFile>, it makes a file with <jobSpecFile> which is a json dump of a dictionary {PandaID:jobSpec.jobParams}, in order to feed jobs to the worker. If you want to see an example of jobSpec.jobParams [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Developer-Q&A#how-to-play-with-jobspec-or-workspec-objects) will help. Then Harvester deletes <jobRequestFile>. 
+
+### 
