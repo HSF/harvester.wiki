@@ -51,9 +51,6 @@ The worker can update job attributes like coreCount, startTime, endTime, maxPSS,
 #### Get events
 The worker needs to put a file with `eventRequestFile` to get events. The file is a json dump of a dictionary {'nRanges':???, 'pandaID':???, 'taskID':???, 'jobsetID':???}. Harvester makes a file with `eventRangesFile` which is a json dump of a list [{'eventRangeID': ???, 'LFN': ???, 'lastEvent': ???, 'startEvent': ???, 'scope':???, 'GUID':???},], and then deletes `eventRequestFile`.
 
-#### Update events
-The worker needs to put a file with `updateEventsFile` after checking the file doesn't exist. The file is a json dump of a dictionary {eventRangeID_1:status, eventRangeID_2:status, ...}. Once Harvester finds the file, it is renamed to `updateEventsFile`.read to avoid overwriting. `updateEventsFile`.read is deleted after Harvester updates the database.
-
-#### Stage-out
-If output files are produced for some events or jobs the worker needs to put a file with `eventStatusDumpJsonFile`. Especially `eventStatusDumpJsonFile` and `updateEventsFile` need to be put at the same time if the files are produced for some events. The file is a json dump of a dictionary {pandaID_1:[{'eventRangeID':???, 'path':???, 'type':???, ('chksum'???)}, ...], pandaID_2:[...], ...}, where 'type' is 'output', 'es_output', or 'log'. Harvester uploads files depending on the 'type'. 'chksum' is calculated using adler32 if omitted. The file is deleted once Harvester updates the database.   
+#### Update events and/or stage-out
+The worker needs to put `eventStatusDumpJsonFile` to update events and/or stage-out. The file is a json dump of a dictionary {pandaID_1:[{'eventRangeID':???, 'eventStatus':???, 'path':???, 'type':???, 'chksum'???}, ...], pandaID_2:[...], ...}. Only 'eventRangeID' and 'eventStatus' are required to update events, while other file information such as 'path', 'type' and 'chksum' are required in addition if the event produced an output file. 'type' is the type of the file and it can be 'output', 'es_output', or 'log'. 'eventRangeID' should be removed unless the type is 'es_output'. Harvester uploads files depending on the 'type'. 'chksum' is calculated using adler32 if omitted. `eventStatusDumpJsonFile` is deleted once Harvester updates the database.
 
