@@ -77,6 +77,7 @@ The messenger converts objects (such as jobs, events, and requests) to files and
 | 501  | Method is not implemented |
 | 503  | Previous request is not yet processed |
 
+An HTTP session is established for each request rather than sending messages over permanent socket connections, so that the harvester instance can be stopped and restarted while workers are running.
 The request body is a dictionary with three keys, `methodName`, `workerID`, and `data`. `workerID` is the identifier of the worker defined in the [Harvester_Workers](https://github.com/PanDAWMS/panda-harvester/wiki/DB-structure#harvester_workers) table and is given to the worker when it is being submitted. Here is the list of `methodName`s. 
 
 | Method name  | Description |
