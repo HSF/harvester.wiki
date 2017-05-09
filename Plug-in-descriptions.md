@@ -88,12 +88,26 @@ Each method is implemented to replace the corresponding file-based interaction. 
 ```python
 data = {key:value}
 json.dump(data, file)
-```   
-To work with Http Server Messenger, this could be changed to something like
+```
+   
+There are a couple of configuration parameters for the frontend in the *frontend* section of panda_harvester.cfg
 ```python
 form = {'methodName': 'updateJobs', 'workerID': XYZ, 'data': {key:value}}
 req = urllib2.Request('http://edge_node_ip:25080', json.dumps(form), {'Content-Type': 'application/json'})
 res = urllib2.urlopen(req)
+```
+Once those procedures are done, following parameters need to be set in panda_harvester.cfg.
+```python
+[frontend]
+
+# port number
+portNumber = 25080
+
+# number of threads
+nThreads = 10
+
+# verbose
+verbose = False
 ```
 
 Note : The messenger is implemented on top of python's SimpleHTTPServer to be lightweight. Although there is a thread pool to concurrently process multiple requests it will not so scale as other production web servers like Apache. Another messenger could be implemented if there is a usecase to require more scalability and allow more resource consumption for the harvester instance.   
