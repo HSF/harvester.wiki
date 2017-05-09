@@ -62,4 +62,16 @@ This messenger inherits from Shared File Messenger and runs HTTP front-end to co
 
 ![](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Plugin_HttpServerMsgr.png)
 
-The messenger converts objects (such as jobs, events, and requests) to files and puts them into a directory similarly as Shared File Messenger, but the directory doesn't have to be on a shared file system.  
+The messenger converts objects (such as jobs, events, and requests) to files and puts them into a directory similarly as Shared File Messenger, but the directory doesn't have to be on a shared file system. The messenger has an HTTP frontend to receive requests from workers, e.g. getting or updating jobs or events. Workers send requests with POST and `Content-Type: application/json`, and get the following HTTP response code for each request.
+
+| HTTP code  | Description |
+| ------------- | ------------- |
+| 200  | OK  |
+| 400  | Request is corrupted |
+| 500  | Internal server error |
+| 501  | Method is not implemented |
+| 503  | Previous request is not yet processed |
+
+The request body is a dictionary with three keys, *methodName*, *workerID*, and *data*.  
+
+Caveat : The messenger is implemented on top of python's SimpleHTTPServer to be lightweight. Although there is a thread pool to concurrently process multiple requests it will not so scale as other production web servers like Apache. Another messenger could be implemented if there is a usecase to require more scalability and allow more resource consumption.   
