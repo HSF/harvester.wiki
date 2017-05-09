@@ -72,7 +72,7 @@ The messenger converts objects (such as jobs, events, and requests) to files and
 | 501  | Method is not implemented |
 | 503  | Previous request is not yet processed |
 
-The request body is a dictionary with three keys, *methodName*, *workerID*, and *data*. Here is the list of methodNames. 
+The request body is a dictionary with three keys, `methodName`, `workerID`, and `data`. `workerID` is the identifier of the worker defined in the [Harvester_Workers](https://github.com/PanDAWMS/panda-harvester/wiki/DB-structure#harvester_workers) table and is given to the worker when it is being submitted. Here is the list of `methodName`s. 
 
 | Method name  | Description |
 | ------------- | ------------- |
@@ -84,4 +84,16 @@ The request body is a dictionary with three keys, *methodName*, *workerID*, and 
 | uploadJobReport  | Upload jobReport for jobs in the worker |
 | uploadEventOutputDump  | Upload event/output dump for jobs in the worker |
 
-Caveat : The messenger is implemented on top of python's SimpleHTTPServer to be lightweight. Although there is a thread pool to concurrently process multiple requests it will not so scale as other production web servers like Apache. Another messenger could be implemented if there is a usecase to require more scalability and allow more resource consumption.   
+Each method is implemented to replace the corresponding file-based interaction. For example, with Shared File Messenger the worker makes a json dump file of a dictionary as described [above](https://github.com/PanDAWMS/panda-harvester/wiki/Plug-in-descriptions#update-jobs) to update jobs, i.e., the worker does something like
+```python
+data = {key:value}
+json.dump(data, file)
+```   
+To work with Http Server Messenger, this could be changed to something like
+```python
+form = {'methodName': 'updateJobs', 'workerID': XYZ, 'data': {key:value}}
+req = urllib2.Request('http://edge_node_ip:25080', json.dumps(form), {'Content-Type': 'application/json'})
+res = urllib2.urlopen(req)
+```
+
+Note : The messenger is implemented on top of python's SimpleHTTPServer to be lightweight. Although there is a thread pool to concurrently process multiple requests it will not so scale as other production web servers like Apache. Another messenger could be implemented if there is a usecase to require more scalability and allow more resource consumption for the harvester instance.   
