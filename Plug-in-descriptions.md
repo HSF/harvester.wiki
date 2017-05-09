@@ -39,7 +39,12 @@ to retrive a VOMS proxy from the panda server.
 ----
 
 ### Shared File Messenger
-This messenger propagates messages between Harvester and worker using files in a directory (access point) on a shared file system. Filenames are defined in the **payload_interaction** section in harvester_config.cfg.
+This messenger propagates messages between Harvester and worker using files in a directory (access point) on a shared file system. 
+
+
+![](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Plugin_SharedFileMsgr.png)
+
+Filenames are defined in the **payload_interaction** section in harvester_config.cfg.
 In the following, `blah` stands for a filename defined in **harvester_config.payload_interaction.blah**.
 
 #### Get jobs
