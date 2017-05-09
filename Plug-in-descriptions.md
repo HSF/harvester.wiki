@@ -72,6 +72,16 @@ The messenger converts objects (such as jobs, events, and requests) to files and
 | 501  | Method is not implemented |
 | 503  | Previous request is not yet processed |
 
-The request body is a dictionary with three keys, *methodName*, *workerID*, and *data*.  
+The request body is a dictionary with three keys, *methodName*, *workerID*, and *data*. Here is the list of methodNames. 
+
+| Method name  | Description |
+| ------------- | ------------- |
+| requestJobs  | Request jobs for the worker  |
+| getJobs  | Get jobs for the worker |
+| requestEventRanges  | Request event ranges for a job in the worker |
+| getEventRanges  | Request event ranges for a job in the worker |
+| updateJobs  | Update jobs in the worker |
+| uploadJobReport  | Upload jobReport for jobs in the worker |
+| uploadEventOutputDump  | Upload event/output dump for jobs in the worker |
 
 Caveat : The messenger is implemented on top of python's SimpleHTTPServer to be lightweight. Although there is a thread pool to concurrently process multiple requests it will not so scale as other production web servers like Apache. Another messenger could be implemented if there is a usecase to require more scalability and allow more resource consumption.   
