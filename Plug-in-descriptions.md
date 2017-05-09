@@ -39,7 +39,7 @@ to retrive a VOMS proxy from the panda server.
 ----
 
 ### Shared File Messenger
-This messenger propagates messages between Harvester and worker using files in a directory (access point) on shared file system. Filenames are defined in the **payload_interaction** section in harvester_config.cfg.
+This messenger propagates messages between Harvester and worker using files in a directory (access point) on a shared file system. Filenames are defined in the **payload_interaction** section in harvester_config.cfg.
 In the following, `blah` stands for a filename defined in **harvester_config.payload_interaction.blah**.
 
 #### Get jobs
@@ -54,3 +54,12 @@ The worker needs to put a file with `eventRequestFile` to get events. The file i
 #### Update events and/or stage-out
 The worker needs to put `eventStatusDumpJsonFile` to update events and/or stage-out. The file is a json dump of a dictionary {pandaID_1:[{'eventRangeID':???, 'eventStatus':???, 'path':???, 'type':???, 'chksum'???}, ...], pandaID_2:[...], ...}. Only 'eventRangeID' and 'eventStatus' are required to update events, while other file information such as 'path', 'type' and 'chksum' are required in addition if the event produced an output file. 'type' is the type of the file and it can be 'output', 'es_output', or 'log'. 'eventRangeID' should be removed unless the type is 'es_output'. Harvester uploads files depending on the 'type'. 'chksum' is calculated using adler32 if omitted. `eventStatusDumpJsonFile` is deleted once Harvester updates the database.
 
+
+----
+
+### Http Server Messenger
+This messenger inherits from Shared File Messenger and runs HTTP front-end to communicate with workers.
+
+![](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Plugin_HttpServerMsgr.png)
+
+The messenger converts objects (such as jobs, events, and requests) to files and puts them into a directory similarly as Shared File Messenger, but the directory doesn't have to be on a shared file system.  
