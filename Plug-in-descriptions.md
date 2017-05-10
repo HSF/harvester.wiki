@@ -105,13 +105,10 @@ res = urllib2.urlopen(req)
 Once those procedures are done, following parameters need to be set in panda_harvester.cfg.
 ```python
 [frontend]
-
 # port number
 portNumber = 25080
-
 # number of threads
 nThreads = 10
-
 # verbose
 verbose = False
 ```
