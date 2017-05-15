@@ -9,5 +9,6 @@
 * **Preparator**: Classes to prepare (stage **in**) data for jobs
 * **Stager**: Classes to stage **out** data
 * **Submitter**: Classes to submit jobs to the batch system
+* **Sweeper**: Classes to kill and cleanup workers
 * **Test**: Test scripts
 * **Worker Maker**: Makes workers
