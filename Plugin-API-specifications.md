@@ -192,3 +192,26 @@ status and dialog message list | [(bool, string),] | A list of tuples. Each tupl
 
 <br>
 
+## Sweeper
+
+[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestersweeper/dummy_sweeper.py)
+
+**`def kill_worker(self, workspec)`**
+
+Kill a worker in a scheduling system like batch systems and computing elements. This method takes a WorkSpec as input argument, and returns a tuple of a return code and a dialog message.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+workspec | WorkSpec | Work specifications
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return code | bool | True for success, False otherwise
+error dialog | string | Error dialog if any
+
+<br>
+
