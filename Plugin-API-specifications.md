@@ -215,3 +215,22 @@ error dialog | string | Error dialog if any
 
 <br>
 
+**`def sweep_worker(self, workspec)`**
+
+Perform cleanup procedures for a worker, such as deletion of work directory. This method takes a WorkSpec as input argument, and returns a tuple of a return code and a dialog message.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+workspec | WorkSpec | Work specifications
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return code | bool | True for success, False otherwise
+error dialog | string | Error dialog if any
+
+<br>
+
