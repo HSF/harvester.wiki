@@ -78,8 +78,9 @@ credmanager.certFile | A grid proxy without VOMS extension. NoVomsCredManager ge
 Plug-ins for each PandaQueue is configured in the queue configuration file.
 The filename is defined in **qconf.configFile** and has to be put in the $PANDA_HOME/etc/panda
 directory. This file might be integrated in the information system json in the future, but for
-now it has to be manually created. Here is an
-[example](https://github.com/PanDAWMS/panda-harvester/blob/master/examples/panda_queueconfig.json)
+now it has to be manually created. Here are examples for
+[the grid](https://github.com/PanDAWMS/panda-harvester/blob/master/examples/panda_queueconfig_grid.json)
+and for [HPC](https://github.com/PanDAWMS/panda-harvester/blob/master/examples/panda_queueconfig_hpc.json)
 of the queue configuration file. The contents is a json dump of 
 
 ```python
