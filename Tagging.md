@@ -1,5 +1,5 @@
-Although the HEAD version of the master brach is always regarded to be deployable, the master branch is tagged to make deployment and operation easier.
-The master branch is tagged just before adding changes which break backward compatibilities, such as adding new tables and/or columns to the DB, changing or adding new attributes to the config file.  Note that bug fixes or adding new plugins wouldn't make new tags since generally they keep backward compatibilities. The versioning string is composed of 'v' and 3 digits like v1.2.3.
+Although the HEAD version of the master brach should always be deployable, the master branch is tagged to make deployment and operation easier.
+It is tagged just before adding changes which break backward compatibilities, such as adding new tables and/or columns to the DB, changing or adding new attributes to the config file.  Note that bug fixes or adding new plugins wouldn't make new tags since generally they keep backward compatibilities. The versioning string is composed of 'v' and 3 digits like v1.2.3.
 Tags will help to find commits which can be safely merged or rebased. For example, if 
 ```sh
 $ git log master --oneline --decorate | head -20
@@ -18,6 +18,6 @@ a329811 add Shared File Messenger pic
 b8108ba fixed http header
 ...
 ```
-the **My_Branch** branch would safely be able to merge commits until c5374ac. In other words some changes
-would be needed in the DB or the config file to merge changes after the v0.0.2 tag.
+this means that the **My_Branch** branch would safely be able to merge commits until c5374ac. In other words some changes
+would be needed in the DB or the config file to merge commites after the v0.0.2 tag.
   
