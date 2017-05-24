@@ -201,6 +201,9 @@ MariaDB > CREATE USER 'harvester'@'localhost' IDENTIFIED BY 'password';
 MariaDB > GRANT ALL PRIVILEGES ON HARVESTER.* TO 'harvester'@'localhost';
 
 $ pip install https://dev.mysql.com/get/Downloads/Connector-Python/mysql-connector-python-2.1.6.tar.gz
+
+[mysqld]
+max_allowed_packet=1024M
 ```
 
 ----------
