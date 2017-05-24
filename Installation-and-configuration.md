@@ -192,5 +192,10 @@ $ mkdir harvester
 $ cd harvester
 $ source activate harvester
 ```
- 
+
+### How to install mysql-connector
+```sh
+$ pip install https://dev.mysql.com/get/Downloads/Connector-Python/mysql-connector-python-2.1.6.tar.gz
+```
+
 ----------
