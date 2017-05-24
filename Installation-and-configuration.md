@@ -193,8 +193,13 @@ $ cd harvester
 $ source activate harvester
 ```
 
-### How to install mysql-connector
+### Setup with MariaDB
 ```sh
+$ mysql -u root
+MariaDB > create database HARVESTER;
+MariaDB > CREATE USER 'harvester'@'localhost' IDENTIFIED BY 'password';
+MariaDB > GRANT ALL PRIVILEGES ON HARVESTER.* TO 'harvester'@'localhost';
+
 $ pip install https://dev.mysql.com/get/Downloads/Connector-Python/mysql-connector-python-2.1.6.tar.gz
 ```
 
