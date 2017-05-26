@@ -36,7 +36,7 @@ you could do
 $ git install git+git://github.com/PanDAWMS/panda-harvester.git@v0.0.1 --upgrade
 ```
 
-to install all commits until the v0.0.1 tag. Or
+to install all commits up to the v0.0.1 tag. Or
 
 ```sh
 $ git install git+git://github.com/PanDAWMS/panda-harvester.git --upgrade
