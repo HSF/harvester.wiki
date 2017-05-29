@@ -113,4 +113,4 @@ nThreads = 10
 verbose = False
 ```
 
-Note : The messenger is implemented on top of python's SimpleHTTPServer to be lightweight. Although there is a thread pool to concurrently process multiple requests it will not so scale as other production web servers like Apache. Another messenger could be implemented if there is a usecase to require more scalability and allow more resource consumption for the harvester instance.   
+Note : The messenger is implemented on top of python's SimpleHTTPServer to be lightweight. Although there is a thread pool to concurrently process multiple requests it will not so scale as other production web servers like Apache. There is another messenger based on Apache which is good for some usages which require more scalability and allow more resource consumption for the harvester instance.   
