@@ -56,7 +56,7 @@ $ python -i -c "import pickle;obj = pickle.load(open('workspec.pickle'))"
 > External packages are specified in the install_requires attribute of setup.py only when they are used by harvester core or many plugins. If a plugin needs some external packages they must be specified in the [plugin spec wiki page](https://github.com/PanDAWMS/panda-harvester/wiki/Plug-in-descriptions).
 
 #### What is AttributeError: _SectionClass instance has no attribute 'XYZ'?
-> When launching harvester you may see errors something like
+> When launching harvester there could be error messages like
 ```
 File ".../harvestercore/db_proxy.py", line 48, in __init__
     if harvester_config.xyz.blah == 1:
