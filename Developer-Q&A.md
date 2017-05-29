@@ -62,5 +62,5 @@ File ".../harvestercore/db_proxy.py", line 48, in __init__
     if harvester_config.xyz.blah == 1:
 AttributeError: _SectionClass instance has no attribute 'blah'
 ``` 
-> This error implies that your panda_harvester.cfg is incomplete and you needs to add the `blah` attribute
+> This error implies that your panda_harvester.cfg is incomplete and you need to add the `blah` attribute
 to the `xyz` section. [Here](https://github.com/PanDAWMS/panda-harvester/blob/master/templates/panda_harvester.cfg.rpmnew.template) is an example of the latest config file.        
