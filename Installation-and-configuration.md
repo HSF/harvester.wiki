@@ -195,7 +195,7 @@ $ source activate harvester
 
 ### High-performance configuration
 It is possible to configure harvester instances with more powerful database backend and multi-processing
-based on WSGI+Apache. Note that Apache is used to launch multiple harvester processes, so you don't have
+based on Apache+WSGI. Note that Apache is used to launch multiple harvester processes, so you don't have
 to use apache messengers unless they are needed.
 
 #### MariaDB setup
