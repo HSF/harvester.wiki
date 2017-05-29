@@ -1,5 +1,8 @@
 #### Multi-threading or multi-processing?
-> Harvester has a multi-threading architecture. Each thread invokes plugin's functions synchronously. Plugins can spawn background processes and/or threads to do tasks asynchronously. However plugins must control the number of background processes or threads and must call wait() or join() by themselves. 
+> Harvester has a multi-threading architecture by default. Each thread invokes plugin's functions synchronously. Plugins can spawn background processes and/or threads to do tasks asynchronously. However plugins must control the number of background processes or threads and must call wait() or join() by themselves. 
+
+#### Scalability issues with sqlite and multi-threading
+> Harvester uses sqlite and multi-threading be default to tightly limit resource usage which is required to run on edge nodes in HPC centers. However, it is possible to configure harvester instances to use more powerful database backend and multi-processing based on Apache+WSGI as shown in [this section](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#high-performance-configuration), which could be better for some use-cases where harvester instances can run on dedicated machines.
 
 #### How grid plugin API works?     
 > Each worker is identified by a unique identifier in the batch system like batch jobid and condor jobid. Plugins take actions for the worker with the identifier. 
