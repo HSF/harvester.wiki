@@ -193,17 +193,75 @@ $ cd harvester
 $ source activate harvester
 ```
 
-### Setup with MariaDB
+### High-performance configuration
+It is possible to configure harvester instances with more powerful database backend and multi-processing
+based on WSGI+Apache.
+
+#### MariaDB setup
+First you need to make the HARVESTER database and the harvester account on MariaDB. E.g.  
+
 ```sh
 $ mysql -u root
 MariaDB > create database HARVESTER;
 MariaDB > CREATE USER 'harvester'@'localhost' IDENTIFIED BY 'password';
 MariaDB > GRANT ALL PRIVILEGES ON HARVESTER.* TO 'harvester'@'localhost';
+```
 
-$ pip install https://dev.mysql.com/get/Downloads/Connector-Python/mysql-connector-python-2.1.6.tar.gz
+Note that harvester tables are automatically made when the harvester instance gets started,
+so you don't have make them by yourself. Then edit /etc/my.cnf if need to optimize the database by yourself,
+e.g., 
 
+```
 [mysqld]
 max_allowed_packet=1024M
+```
+
+Mysql-connector needs to be added to the virtualenv to access to MariaDB.
+
+```
+$ pip install https://dev.mysql.com/get/Downloads/Connector-Python/mysql-connector-python-2.1.6.tar.gz
+```
+
+#### Apache setup
+First, make sure that httpd and mod_wsgi are installed on your node.
+An example of the httpd config file is available at etc/panda/panda_harvester-httpd.conf.rpmnew.template
+which needs to be renamed to panda_harvester-httpd.conf before being edited. You need to change `User` and `Group` at least. In the httpd.conf you will see
+```
+   WSGIDaemonProcess pandahvst_daemon processes=2 threads=2 home=${VIRTUAL_ENV}
+```
+which defines the number of processes and the number of threads in each process. You may increase those
+numbers if necessary.
+
+#### Changes to panda_harvester.cfg
+The following changes are required in panda_harvester.cfg 
+```
+[db]
+# engine sqlite or mariadb
+engine = mariadb
+# user name
+user = harvester
+# password
+password = FIXME
+# schema
+schema = HARVESTER 
+```
+where `engine` should be set to **mariadb** and `password` should be changed accordingly. 
+
+```
+[frontend]
+# type
+type = apache
+```
+where `type` should be set to **apache**. Note that the port number for apache is defined in
+panda_harvester-httpd.conf.
+
+#### How to start/Stop harvester
+Use panda_harvester-apachectl to start or stop harvester. An example of apachectl is available at
+etc/rc.d/init.d/panda_harvester-apachectl.rpmnew.template. You need change
+`VIRTUAL_ENV` in the script and rename it to panda_harvester-apachectl. Then  
+```sh
+$ etc/rc.d/init.d/panda_harvester-apachectl start
+$ etc/rc.d/init.d/panda_harvester-apachectl stop
 ```
 
 ----------
