@@ -217,7 +217,7 @@ e.g.,
 max_allowed_packet=1024M
 ```
 
-Mysql-connector needs to be added to the virtualenv to access to MariaDB.
+Harvester uses mysql-connector to access to MariaDB.
 
 ```
 $ pip install https://dev.mysql.com/get/Downloads/Connector-Python/mysql-connector-python-2.1.6.tar.gz
@@ -226,12 +226,12 @@ $ pip install https://dev.mysql.com/get/Downloads/Connector-Python/mysql-connect
 #### Apache setup
 First, make sure that httpd and mod_wsgi are installed on your node.
 An example of the httpd config file is available at etc/panda/panda_harvester-httpd.conf.rpmnew.template
-which needs to be renamed to panda_harvester-httpd.conf before being edited. You need to change `User` and `Group` at least. In the httpd.conf you will see
+which needs to be renamed to panda_harvester-httpd.conf before being edited. `User` and `Group` need to be modified at least. In the httpd.conf there is a string like
 ```
    WSGIDaemonProcess pandahvst_daemon processes=2 threads=2 home=${VIRTUAL_ENV}
 ```
-which defines the number of processes and the number of threads in each process. You may increase those
-numbers if necessary.
+which defines the number of processes and the number of threads in each process. Those
+numbers may be increased if necessary.
 
 #### Changes to panda_harvester.cfg
 The following changes are required in panda_harvester.cfg 
