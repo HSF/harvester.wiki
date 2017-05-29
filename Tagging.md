@@ -33,13 +33,13 @@ pandaharvester (0.0.1)
 ```
 you could do
 ```sh
-$ git install git+git://github.com/PanDAWMS/panda-harvester.git@v0.0.1 --upgrade
+$ pip install git+git://github.com/PanDAWMS/panda-harvester.git@v0.0.1 --upgrade
 ```
 
 to install all commits up to the v0.0.1 tag. Or
 
 ```sh
-$ git install git+git://github.com/PanDAWMS/panda-harvester.git --upgrade
+$ pip install git+git://github.com/PanDAWMS/panda-harvester.git --upgrade
 ```
 
 to catch up with HEAD.
