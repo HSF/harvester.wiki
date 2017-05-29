@@ -256,7 +256,7 @@ type = apache
 where `type` should be set to **apache**. Note that the port number for apache is defined in
 panda_harvester-httpd.conf.
 
-#### How to start/Stop harvester
+#### How to start/stop harvester
 Use panda_harvester-apachectl to start or stop harvester. An example of apachectl is available at
 etc/rc.d/init.d/panda_harvester-apachectl.rpmnew.template. You need change
 `VIRTUAL_ENV` in the script and rename it to panda_harvester-apachectl. Then  
