@@ -124,7 +124,7 @@ nQueueLimitJob | The max number of jobs pre-fetched and queued
 nQueueLimitWorker | The max number of workers queued in the batch system
 maxWorkers | The max number of workers. maxWorkers-nQueueLimitWorker is the number of running workers
 mapType | Mapping between jobs and workers. NoJob = (workers themselves get jobs directly from Panda after they are submitted). OneToOne = (1 job x 1 worker). OneToMany = (1xN, aka the multiple consumer mode). ManyToOne = (Nx1, aka the multi-job pilot mode). Harvester prefetches jobs except NoJob. 
-useJobLateBinding | true if the queue uses job-level late-binding. Note that for job-level late-binding harvester pre-fetches jobs to pass them to workers when those workers get CPUs, so mapType must not be NoJob. If this flag is false or omitted jobs are submitted together with workers.  
+useJobLateBinding | true if the queue uses job-level late-binding. Note that for job-level late-binding harvester prefetches jobs to pass them to workers when those workers get CPUs, so mapType must not be NoJob. If this flag is false or omitted jobs are submitted together with workers.  
 
 Agent is **preparator**, **submitter**, **workMaker**, **messenger**,
 **stager**, **monitor**, and **sweeper**. Two agent parameters `name` and `module`
