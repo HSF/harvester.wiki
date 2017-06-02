@@ -1,16 +1,16 @@
-* Job state diagram  
+#### Job state diagram  
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Stat_Job.png "Job state diagram")  
 
 
-* Worker state diagram  
+#### Worker state diagram  
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Stat_Worker.png "Worker state diagram")  
 
 
-* File state diagram  
+#### File state diagram  
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Stat_File.png "File state diagram")  
 
 
-* Event state diagram  
+#### Event state diagram  
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Stat_Event.png)  
 
 
@@ -18,19 +18,19 @@
 
 ### Sequence diagrams for agents
 
-* CredManager  
+#### CredManager  
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Seq_CredManager.png)  
   
   
-* EventFeeder  
+#### EventFeeder  
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Seq_EventFeeder.png)  
   
   
-* JobFetcher  
+#### JobFetcher  
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Seq_JobFetcher.png)  
   
   
-* Monitor  
+#### Monitor  
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Seq_Monitor.png)  
   
   
@@ -38,15 +38,15 @@
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Seq_Preparator.png)  
   
   
-* Propagator  
+#### Propagator  
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Seq_Propagator.png)  
   
   
-* Stager  
+#### Stager  
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Seq_Stager.png)  
   
   
-* Submitter  
+#### Submitter  
 ![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Seq_Submitter.png)  
   
   
