@@ -6,11 +6,11 @@ Workers are submitted to scheduling systems without jobs. Each worker pulls a jo
 ### 1-to-1 and push
 Jobs are prefetched and bound to workers before being submitted to scheduling systems. Each worker has one job. Harvester sends heartbeats for jobs on behalf of workers.  
 
-### 1-to-1 and push and job late-binding
-Jobs are prefetched while workers are submitted to scheduling systems asynchronously. Harvester gives one job to each worker once it gets compute resources.
-
 ### 1-to-1 and push and heartbeat suppression
 Jobs are prefetched and bound to workers before being submitted to scheduling systems. After that workers send heartbeats by themselves.
+
+### 1-to-1 and push and job late-binding
+Jobs are prefetched while workers are submitted to scheduling systems asynchronously. Harvester gives one job to each worker once it gets compute resources. Typically this workflow is used for HPCs with long waiting batch queues and jumbo jobs.
 
 ### 1-to-many and push
 This workflow is aka multi-worker workflow. Each job is prefetched to be bound to multiple workers. Harvester collects and combine information from all workers to send heartbeats for the job.
