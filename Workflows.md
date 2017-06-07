@@ -20,5 +20,5 @@ Typically this workflow is used for HPCs with backfill mode and jumbo jobs.
 This workflow is similar to the above, but jobs are given to workers once they get compute resources.
 Typically this workflow is used for spiky opportunistic resources with jumbo jobs.
 
-### many-to-1 and push (Not yet implemented)
+### Many-to-1 and push (Not yet implemented)
 This workflow is aka multi-job workflow. Multiple jobs are prefetched to be bound to one worker. Harvester converts worker's information to job attributes and send them as heartbeats.
