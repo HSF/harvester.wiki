@@ -17,7 +17,7 @@ This workflow is aka multi-worker workflow. Each job is prefetched to be bound t
 Typically this workflow is used for HPCs with backfill mode and jumbo jobs.
 
 ### 1-to-many and push and job late-binding
-This workflow is similar to the above, but jobs are given to workers once they get compute resources.
+This workflow is similar to the above, but the job is given to workers once they get compute resources.
 Typically this workflow is used for spiky opportunistic resources with jumbo jobs.
 
 ### Many-to-1 and push (Not yet implemented)
