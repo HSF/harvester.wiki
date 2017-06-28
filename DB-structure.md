@@ -125,7 +125,7 @@ The table to register harvester instances.
 
 | Name  | Type | Description |
 | --- | --- | --- |
-| HARVESTERID |  NOT NULL VARCHAR2(50) | Identifier of the harvester instance |
+| HARVESTER_ID |  NOT NULL VARCHAR2(50) | Identifier of the harvester instance |
 | DESCRIPTION | VARCHAR2(200) | Description for the instance |
 | STARTTIME | DATE | Start time |
 | OWNER | VARCHAR2(100) | Owner of the instance |
@@ -164,5 +164,15 @@ The table for relationship between jobs and workers.
 | PANDAID |  NOT NULL NUMBER(11) | Job ID in PanDA |
 | LASTUPDATE | NOT NULL DATE | Set when the record is updated |
 
- 
 
+### Harvester_Worker_Stats
+The table for realtime statistics of harvester workers.
+
+| Name  | Type | Description |
+| --- | --- | --- |
+| HARVESTER_ID |  NOT NULL VARCHAR2(50) | Identifier of the harvester instance |
+| COMPUTINGSITE |  NOT NULL VARCHAR2(128) | Panda Queue name |
+| RESOURCETYPE |  VARCHAR2(56) | Resource type |
+| STATUS |  NOT NULL VARCHAR2(80) | Worker status |
+| N_WORKERS |  NUMBER(7) | Number of workers |
+| LASTUPDATE |  NOT NULL DATE | Last update time |
