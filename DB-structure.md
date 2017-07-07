@@ -172,7 +172,22 @@ The table for realtime statistics of harvester workers.
 | --- | --- | --- |
 | HARVESTER_ID |  NOT NULL VARCHAR2(50) | Identifier of the harvester instance |
 | COMPUTINGSITE |  NOT NULL VARCHAR2(128) | Panda Queue name |
-| RESOURCETYPE |  VARCHAR2(56) | Resource type |
+| RESOURCETYPE |  NOT NULL VARCHAR2(56) | Resource type |
 | STATUS |  NOT NULL VARCHAR2(80) | Worker status |
 | N_WORKERS |  NUMBER(7) | Number of workers |
 | LASTUPDATE |  NOT NULL DATE | Last update time |
+
+
+### Harvester_Commands
+Command queue for harvester.
+
+| Name  | Type | Description |
+| --- | --- | --- |
+| COMMAND_ID |  NOT NULL NUMBER(10) | Command ID for primary key |
+| COMMAND | VARCHAR2(200) | Command string |
+| HARVESTER_ID |  VARCHAR2(50) | Identifier of the target harvester instance |
+| ACK_REQUESTED | NUMBER(1) | 0/1, depending on whether panda server expects and acknowledgement |
+| CREATION_DATE |  DATE | Timestamp when the command was generated |
+| STATUS | VARCHAR2(32) | Status of the call: new, retrieved, acknowledged... |
+| STATUS_DATE | DATE | Timestamp when the status last changed |
+| PARAMS | CLOB | Parameters for the call |
