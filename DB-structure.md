@@ -191,3 +191,16 @@ Command queue for harvester.
 | STATUS | VARCHAR2(32) | Status of the call: new, retrieved, acknowledged... |
 | STATUS_DATE | DATE | Timestamp when the status last changed |
 | PARAMS | CLOB | Parameters for the call |
+
+
+### Harvester_Command_Lock
+The table for exclusive locks to send commands to harvester.  
+
+| Name  | Type | Description |
+| --- | --- | --- |
+| HARVESTER_ID | NOT NULL VARCHAR2(50) | Identifier of the target harvester instance |
+| COMPUTINGSITE	| NOT NULL VARCHAR2(128) | Panda Queue name |
+| RESOUCETYPE |	NOT NULL VARCHAR2(56) | Resource type |
+| COMMAND | NOT NULL VARCHAR2(200) | Command string |
+| LOCKEDTIME | DATE | Timestamp when the command is locked |
+| LOCKEDBY | VARCHAR2(40) | Process name which locks the command |
