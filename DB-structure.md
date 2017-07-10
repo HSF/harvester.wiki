@@ -194,7 +194,7 @@ Command queue for harvester.
 
 
 ### Harvester_Command_Lock
-The table for exclusive locks to send commands to harvester.  
+Exclusive locks to send commands to harvester.  
 
 | Name  | Type | Description |
 | --- | --- | --- |
