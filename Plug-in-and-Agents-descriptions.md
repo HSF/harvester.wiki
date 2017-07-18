@@ -1,4 +1,23 @@
-## Plug-in and Agents descriptions
+## Agents
+
+### CredManager
+The agent to maintain credentials like grid proxy and access key. It can manage multiple credentials.
+You can specify a multi-line data to each parameter in the `credmanager` section in panda_harvester.cfg
+and each line corresponds to one credential. For example, with
+```
+# module name
+moduleName =
+ pandaharvester.harvestercredmanager.grid_cred_manager
+ pandaharvester.harvestercredmanager.no_voms_cred_manager
+
+# class name
+className =
+ GridCredManager
+ NoVomsCredManager
+```
+GridCredManager takes care of the first credential and NoVomsCredManager takes care of the second. 
+
+## Plugins
 
 ### Proxy Cache CredManager
 This credential manager periodically retrieves a VOMS proxy from the panda server which caches proxies using the proxy cache mechanism. A no-VOMS proxy is used to access the panda server while a VOMS proxy is used for storage access etc.
