@@ -2,20 +2,23 @@
 
 ### CredManager
 The agent to maintain credentials like grid proxy and access key. It can manage multiple credentials.
-You can specify a multi-line data to each parameter in the `credmanager` section in panda_harvester.cfg
-and each line corresponds to one credential. For example, with
+You can specify a multi-line data to each parameter in the `credmanager` section in panda_harvester.cfg.
+Each line corresponds to one credential. For example, with
 ```
 # module name
 moduleName =
  pandaharvester.harvestercredmanager.grid_cred_manager
+ pandaharvester.harvestercredmanager.no_voms_cred_manager
  pandaharvester.harvestercredmanager.no_voms_cred_manager
 
 # class name
 className =
  GridCredManager
  NoVomsCredManager
+ NoVomsCredManager
 ```
-GridCredManager takes care of the first credential and NoVomsCredManager takes care of the second. 
+CredManager maintains three credentials; one credential with the GridCredManager plugin and
+two credentials with the NoVomsCredManager plugin.
 
 ## Plugins
 
