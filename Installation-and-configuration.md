@@ -265,8 +265,9 @@ $ etc/rc.d/init.d/panda_harvester-apachectl start
 $ etc/rc.d/init.d/panda_harvester-apachectl stop
 ```
 To test,
-```
+```sh
 $ curl http://localhost:26080/entry -H "Content-Type: application/json" -d '{"methodName":"test", "workerID":123, "data":"none"}'
 ```
-it will receive a message like "workerID=123 not found in DB". 
+it will receive a message like 'workerID=123 not found in DB'. 
+
 ----------
