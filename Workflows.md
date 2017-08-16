@@ -21,7 +21,7 @@ This workflow is similar to the above, but the job is given to workers once they
 Typically this workflow is used for spiky opportunistic resources with jumbo jobs.
 
 ### Many-to-1 and push
-This workflow is aka multi-job workflow. Multiple jobs are prefetched to be bound to one worker. Harvester converts worker's information to job attributes and send them as heartbeats. This workflow works with shared_file_messenger and simple_worker_maker as follows:
+This workflow is aka multi-job workflow. Multiple jobs are prefetched to be given to a single worker. Harvester converts worker's information to job attributes and send them as heartbeats. This workflow works with shared_file_messenger and simple_worker_maker as follows:
 
 1. nJobsPerWorker is defined in panda_queueconfig.json like
 ```sh
