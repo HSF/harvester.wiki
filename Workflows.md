@@ -32,10 +32,10 @@ This workflow is aka multi-job workflow. Multiple jobs are prefetched to be give
                 },
 ```
 2. If the number of prepared jobs (nPreparedJobs) is larger than nJobsPerWorker, N `(int(nPreparedJobs/nJobsPerWorker)*nJobsPerWorker)` jobs are taken from the DB and M `(N/nJobsPerWorker)` workers are generated. All jobs in each worker come from the same task.
-1. Each worker makes a directory as an access point and makes a sub directory under the access point for each job. The sub directory path is `$ACCESS_POINT/$PandaID` where $PandaID is the PandaID of the job.
+1. Each worker makes a directory as an access point and makes a sub directory under the access point for each job. The sub directory path is `$ACCESS_POINT/$PandaID` where `$PandaID` is the PandaID of the job.
 1. JobSpec file, PoolFileCatalog, and symlinks to input files for each job are placed to the corresponding sub directory.
 1. The list of PandaIDs is dumped to a json file `pandaIDsFile` in the access point. The filename is defined in panda_harvester.cfg. The MPI payload should read the file so that N<sup>th</sup> rank gets N<sup>th</sup> PandaID and changes the run directory to `$ACCESS_POINT/$PandaID`.
-1. Monitor scans all sub directories in the access point and looks for `workerAttributesFile`, `eventStatusDumpJsonFile` and `jobReportFile` as described in [this section](https://github.com/PanDAWMS/panda-harvester/wiki/Plugins-and-Agents-descriptions#shared-file-messenger).
+1. Monitor scans all sub directories in the access point to look for `workerAttributesFile`, `eventStatusDumpJsonFile` and `jobReportFile` as described in [this section](https://github.com/PanDAWMS/panda-harvester/wiki/Plugins-and-Agents-descriptions#shared-file-messenger).
 1. Each rank can report jobStatus in `workerAttributesFile` which can different from the final status of the worker.
 1. Stage-out is triggered individually when each rank is finished or inclusively when the worker is done.
 
