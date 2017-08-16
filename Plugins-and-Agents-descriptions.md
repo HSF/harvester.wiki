@@ -67,8 +67,11 @@ outCertFile = <filename for VOMS proxy>
 # voms
 voms = atlas:/atlas/Role=production
 ```
-Note that certFile in the pandacon section is the filename for no-VOMS proxy. Harvester uses the no-VOMS proxy
-to retrive a VOMS proxy from the panda server.
+Note that no-VOMS proxy can have a very long lifetime like
+```sh
+$ voms-proxy-init --out <filename for no-VOMS proxy> -valid 596523:0
+```
+to avoid frequent renewal.
 
 ----
 
