@@ -60,8 +60,10 @@ Once those procedures are done, following parameters need to be set in panda_har
 moduleName = pandaharvester.harvestercredmanager.proxy_cache_cred_manager
 # class name
 className = ProxyCacheCredManager
-# cert file
-certFile = <filename for VOMS proxy>
+# input cert file
+certFile = <filename for no-VOMS proxy>
+# output cert file
+outCertFile = <filename for VOMS proxy>
 # voms
 voms = atlas:/atlas/Role=production
 ```
