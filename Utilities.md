@@ -6,7 +6,7 @@ JobSpec provides a couple of functions which allow plugins to easily group input
 
 **`def get_input_file_attributes(self, skip_ready=False)`**
 
-This method returns a dictionary of input file attributes. The key of the dictionary is the logical file name (LFN) of the input file and the value is a dictionary of file attributes (fsize, guid, checksum, scope, dataset, and endpoint). If skip_ready is set to True, files are ignored if they are already in ready state.  
+This method returns a dictionary of input file attributes. The key of the dictionary is the logical file name (LFN) of the input file and the value is a dictionary of file attributes (fsize, guid, checksum, scope, dataset, and endpoint). If skip_ready is set to True, files are ignored if they are already in ready state. Concerning file status see the next section.  
 
 **`def set_groups_to_files(self, id_map)`**
 
