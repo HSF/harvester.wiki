@@ -1,1 +1,17 @@
-### Utilities
+## File grouping for file transfers
+JobSpec provides a couple of functions which allow plugins to easily group input or output files and to keep track of status for each group. [This plugin](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterpreparator/dummy_preparator.py) shows how those functions are used.
+
+**`def get_input_file_attributes(skip_ready=False)`**
+This method returns a dictionary of input file attributes. The key of the dictionary is the logical file name (LFN) of the input file and the value is a dictionary of file attributes (fsize, guid, checksum, scope, dataset, and endpoint). If skip_ready is set to True, files are ignored if they are already in ready state.  
+
+**`def set_groups_to_files(self, id_map)`**
+To set group information to files. id_map is a dictionary of {identifier_string: {'lfns': [LFN, ...], 'groupStatus': status_string}. identifier_string is the identifier of the file group, which contains files with the lfns, and can be an arbitrary string. status_string can also be an arbitrary string, but groups are ignored for file->group lookup once the status_string is set to 'failed'. 
+
+**`def update_group_status_in_files(self, identifier_string, status_string)`**
+This method updates status of the group. Concerning status_string see the `set_groups_to_files` method above. 
+
+**`def get_groups_of_input_files(self, skip_ready=False)`**
+To get the list of identifier strings for the groups of input files. If skip_ready is set to True, the method returns group identifiers for input files unless they are already in ready state, which could be useful in the check_status method of preparator plugins.
+
+## Protection against double input file transfers
+If multiple jobs are fetched and they use the same input files, preparatory triggers stage-in only for the first job and keep the others on hold until input files are successfully transferred. First, file status is set to `to_prepare` for the first job and 'preparing' doe the other jobs. Once the check_status method of preparator plugin returns True for a job, file status is changed to 'ready'. If the file changes from 'preparing' it inherits the grouping information, which is explained in the above section, of the first job.    
