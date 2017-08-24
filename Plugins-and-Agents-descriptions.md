@@ -41,8 +41,8 @@ The agent throttles submission of workers based on the number of missed workers 
 				               {"level": "ce", "timeWindow": 10, "maxMissed": 5}]
 		},
 ```
-The [SimpleThrottler](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterthrottler/simple_throttler.py) can have multiple rules in "rulesForMissed". Each rule counts the number of missed workers (nMissed) in last "timeWindow" minutes at a 'level', where 'level' can be 'site', 'pq' (Panda Queue), or 'ce' (Computing Element), and is satisfied when    
-nMissed is larger than "maxMissed". "logicType" should be set to "OR" if submission should be throttled when one or more rules are satis. Or it should be set to "AND" if submission should be throttled when all rules are satis.
+The [SimpleThrottler](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterthrottler/simple_throttler.py) can have multiple rules in 'rulesForMissed'. Each rule counts the number of missed workers (nMissed) in last 'timeWindow' minutes at a 'level', where 'level' can be 'site', 'pq' (Panda Queue), or 'ce' (Computing Element), and is satisfied when    
+nMissed is larger than 'maxMissed'. 'logicType' should be set to 'OR' if submission should be throttled when one or more rules are satis. Or it should be set to "AND" if submission should be throttled when all rules are satis.
 
 ## Plugins
 
