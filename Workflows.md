@@ -38,6 +38,6 @@ This workflow is aka multi-job workflow. Multiple jobs are prefetched to be give
 1. Monitor scans all sub directories in the access point to look for `workerAttributesFile`, `eventStatusDumpJsonFile` and `jobReportFile` as described in [this section](https://github.com/PanDAWMS/panda-harvester/wiki/Plugins-and-Agents-descriptions#shared-file-messenger).
 1. Stage-out is triggered for each rank when the tank produces `eventStatusDumpJsonFile`.
 1. Each rank should report jobStatus in `workerAttributesFile` which can different from the final status of the worker. It would be a good practice that the final status of the worker is always 'failed', not to report 'finished' for some jobs when those ranks didn't set jobStatus correctly. 
-1, Jobs go to finished individually when each rank reports the final jobStatus in `workerAttributesFile` or altogether when the worker is done.
+1. Jobs go to finished individually when each rank reports the final jobStatus in `workerAttributesFile` or altogether when the worker is done.
 
 There could be a new worker_maker if nJobsPerWorker needs to be dynamically defined, e.g. for backfill etc.   
