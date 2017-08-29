@@ -112,8 +112,8 @@ Trigger stage-out procedure for the job.
 Output files are available through jobspec.outFiles which gives a list of FileSpecs.
 FileSpec.status should be checked to skip 'finished' or 'failed' files. If this method returns False,
 stager invokes this method again after `triggerInterval` sec which is defined in the stager section of panda_harvester.cfg. This means that if stage-out is permanently failed for a file, this method should
-set fileSpec.status to 'failed' and return True to give up further reattempts. fileSpec.attemptNr is
-incremented every time the method is invoked, so that plugins can give up based on large attemptNr.  
+set fileSpec.status to 'failed' for the file and return True to give up further reattempts. fileSpec.attemptNr
+is incremented every time the method is invoked, so that plugins can give up based on a large attemptNr.  
 
 __Args:__
 
