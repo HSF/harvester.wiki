@@ -44,7 +44,7 @@ export PANDA_HOME=$VIRTUAL_ENV
 export PYTHONPATH=$VIRTUAL_ENV/lib/python2.7/site-packages/pandacommon:$VIRTUAL_ENV/lib/python2.7/site-packages
 ```
 
-The **logdir** needs to be set in etc/panda/panda_common.cfg. It is recommended to use a non-NFS directory to avoid buffering.
+The **logdir** needs to be set in etc/panda/panda_common.cfg. It is recommended to use a non-NFS directory to avoid buffering. [Here](https://github.com/PanDAWMS/panda-harvester/wiki/Utilities#logging) are additional explanations for logging parameters.
 
 Name | Description 
 --- | --- 
