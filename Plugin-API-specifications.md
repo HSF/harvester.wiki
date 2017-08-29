@@ -87,9 +87,14 @@ error dialog | string | Error dialog if any
 [Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterstager/dummy_stager.py)
 
 ### Methods
-**`def check_status(self, jobspec)`**
+**`def trigger_stage_out(self, jobspec)`**
 
-Check status of stage-out procedure. If that is done synchronously in trigger_stage_out this method should always return True. Output files are available through jobspec.outFiles which gives a list of FileSpecs. FileSpec.status needs to be set to 'finished' if stage-out was successful for a file, or to 'failed' if it failed.
+Trigger stage-out procedure for the job.
+Output files are available through jobspec.outFiles which gives a list of FileSpecs.
+FileSpec.status should be checked to skip 'finished' or 'failed' files. If this method returns False,
+stager invokes this method again after `triggerInterval` seconds which is defined in the stager section of panda_harvester.cfg. This means that if stage-out is permanently failed for a file, this method should
+set fileSpec.status to 'failed' for the file and return True to give up further reattempts. fileSpec.attemptNr
+is incremented every time the method is invoked, so that plugins can give up based on a large attemptNr.  
 
 __Args:__
 
@@ -106,14 +111,9 @@ error dialog | string | Error dialog if any
 
 <br>
 
-**`def trigger_stage_out(self, jobspec)`**
+**`def check_status(self, jobspec)`**
 
-Trigger stage-out procedure for the job.
-Output files are available through jobspec.outFiles which gives a list of FileSpecs.
-FileSpec.status should be checked to skip 'finished' or 'failed' files. If this method returns False,
-stager invokes this method again after `triggerInterval` sec which is defined in the stager section of panda_harvester.cfg. This means that if stage-out is permanently failed for a file, this method should
-set fileSpec.status to 'failed' for the file and return True to give up further reattempts. fileSpec.attemptNr
-is incremented every time the method is invoked, so that plugins can give up based on a large attemptNr.  
+Check status of stage-out procedure. If that is done synchronously in trigger_stage_out this method should always return True. Output files are available through jobspec.outFiles which gives a list of FileSpecs. FileSpec.status needs to be set to 'finished' if stage-out was successful for a file, or to 'failed' if it failed. If this method returns False, stager invokes this method again after `checkInterval` seconds.
 
 __Args:__
 
