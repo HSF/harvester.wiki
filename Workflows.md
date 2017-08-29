@@ -31,7 +31,7 @@ This workflow is aka multi-job workflow. Multiple jobs are prefetched to be give
                         "nJobsPerWorker": 100
                 },
 ```
-2. If the number of prepared jobs (nPreparedJobs) is larger than nJobsPerWorker, N `(int(nPreparedJobs/nJobsPerWorker)*nJobsPerWorker)` jobs are taken from the DB and M `(N/nJobsPerWorker)` workers are generated. All jobs in each worker come from the same task.
+2. If the number of prepared jobs (nPreparedJobs) is larger than nJobsPerWorker, N `(int(nPreparedJobs/nJobsPerWorker)*nJobsPerWorker)` jobs are taken from the DB and M `(N/nJobsPerWorker)` workers are generated. All jobs in each worker come from the same task by default. If the queue has "allowJobMixture":true in queueu_config, one worker is generated for jobs from multiple tasks.
 1. Each worker makes a directory as an access point and makes a sub directory under the access point for each job. The sub directory path is `$ACCESS_POINT/$PandaID` where `$PandaID` is the PandaID of the job.
 1. JobSpec file, PoolFileCatalog, and symlinks to input files for each job are placed to the corresponding sub directory.
 1. The list of PandaIDs is dumped to a json file `pandaIDsFile` in the access point. The filename is defined in panda_harvester.cfg. The MPI payload should read the file so that N<sup>th</sup> rank gets N<sup>th</sup> PandaID and changes the run directory to `$ACCESS_POINT/$PandaID`.
