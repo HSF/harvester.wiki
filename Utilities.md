@@ -22,4 +22,19 @@ To get the list of identifier strings for the groups of input files. If skip_rea
 
 
 ## Protection against double input file transfers
-If multiple jobs are fetched and they use the same input files, preparatory triggers stage-in only for the first job while keeping the others on hold until input files are successfully transferred. First, file status is set to `to_prepare` for the first job and `preparing` doe the other jobs. Once the check_status method of preparator plugin returns True for a job, file status is changed to `ready`. If the file status changes from `preparing` it inherits the grouping information, which is explained in the above section, of the first job.    
+If multiple jobs are fetched and they use the same input files, preparatory triggers stage-in only for the first job while keeping the others on hold until input files are successfully transferred. First, file status is set to `to_prepare` for the first job and `preparing` doe the other jobs. Once the check_status method of preparator plugin returns True for a job, file status is changed to `ready`. If the file status changes from `preparing` it inherits the grouping information, which is explained in the above section, of the first job.
+
+
+## Logging
+The following parameters are available to optimize logging in etc/panda/panda_common.cfg. 
+
+Name | Description  
+--- | --- 
+log_level | Logging level. See [python doc](https://docs.python.org/2/library/logging.html#logging-levels). Can be CRITICAL, ERROR, WARNING, INFO, DEBUG (default), or NOTSET.
+rotating_policy | Policy for log rotation. Can be time, size, or none. time : rotation at certain timed intervals, size : rotation at a predetermined size, none : no rotation (default).
+rotating_backup_count | How many old log files should be saved. Effective unless rotating_policy=none. 1 by default.
+rotating_max_size | Rotation happens when the file size (in MB) is about to be exceeded. Effective only when rotating_policy=size. 1024 by default.
+rotating_interval | Rotation interval in hours. Effective only when rotating_policy=time. 24 by default.
+
+
+   
