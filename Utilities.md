@@ -42,7 +42,12 @@ Harvester support statistic, deterministic, or thread-aware profiling. Statistic
 ```sh
 $ pip install pprofile
 ```
-Harvester is launched with a profiler if the `--profiler_output` option is given to master.py. The option specifies the filename where the results of the profiler are saved. If profiling is in the deterministic or thread-aware mode and the filename starts with "cachegrind.out", the results are written in the callgrind profile format which allows the file to be browsed with [kcachegrind](https://kcachegrind.github.io/html/Home.html). If profiling is in the statistic mode, the saved file can be analyzed using python's native pstats package. Profiling is in the statistic mode by default, and can be changed with the `--profile_mode` option, "d" for the deterministic mode and "t" for the thread-aware mode. You can find detailed explanations about profiling modes in the [pprofile's page](https://pypi.python.org/pypi/pprofile).  
-
-
+Harvester is launched with a profiler if the `--profiler_output` option is given to master.py. The option specifies the filename where the results of the profiler are dumped. If profiling is in the deterministic or thread-aware mode and the filename starts with "cachegrind.out", the results are written in the callgrind profile format which allows the file to be browsed with [kcachegrind](https://kcachegrind.github.io/html/Home.html). If profiling is in the statistic mode, the dumo file can be analyzed using python's native pstats package. Profiling is in the statistic mode by default, and can be changed with the `--profile_mode` option, "d" for the deterministic mode and "t" for the thread-aware mode. You can find detailed explanations about profiling modes in the [pprofile's page](https://pypi.python.org/pypi/pprofile). Note that the dump file is produced only when harvester is properly terminated with the USR2 or TERM signal, i.e.,
+```sh
+$ kill -USR2 `cat $PWD/tmp.pid`
+```
+or 
+```sh
+$ kill `cat $PWD/tmp.pid`  
+```
    
