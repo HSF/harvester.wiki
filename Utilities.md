@@ -37,4 +37,12 @@ rotating_max_size | Rotation happens when the file size (in MB) is about to be e
 rotating_interval | Rotation interval in hours. Effective only when rotating_policy=time. 24 by default.
 
 
+## Profiling
+Harvester support statistic, deterministic, or thread-aware profiling. Statistic profiling is done with python native profilers, while deterministic or thread-aware profiling is done with the [pprofile](https://pypi.python.org/pypi/pprofile) package which needs to be installed using pip:
+```sh
+$ pip install pprofile
+```
+Harvester is launched with a profiler if the `--profiler_output` option is given to master.py. The option specifies the filename where the results of the profiler is saved. If the filename starts with "cachegrind.out", the file is written in the callgrind profile format which allows the file to be browsed with [kcachegrind](https://kcachegrind.github.io/html/Home.html). Profiling is in the statistic mode by default, and can be changed with the `--profile_mode` option, "d" for the deterministic mode and "t" for the thread-aware mode. You can find detailed explanations for profiling modes are explained in the page of pprofile.  
+
+
    
