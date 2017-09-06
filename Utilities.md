@@ -20,10 +20,13 @@ This method updates status of the group. Status_string is explained in the set_g
 
 To get the list of identifier strings for the groups of input files. If skip_ready is set to True, the method returns group identifiers for input files unless they are already in ready state, which could be useful in the check_status method of preparator plugins.
 
+<br>
 
 ## Protection against double input file transfers
 If multiple jobs are fetched and they use the same input files, preparatory triggers stage-in only for the first job while keeping the others on hold until input files are successfully transferred. First, file status is set to `to_prepare` for the first job and `preparing` doe the other jobs. Once the check_status method of preparator plugin returns True for a job, file status is changed to `ready`. If the file status changes from `preparing` it inherits the grouping information, which is explained in the above section, of the first job.
 
+
+<br>
 
 ## Logging
 The following parameters are available to optimize logging in etc/panda/panda_common.cfg. 
@@ -36,6 +39,7 @@ rotating_backup_count | How many old log files should be saved. Effective unless
 rotating_max_size | Rotation happens when the file size (in MB) is about to be exceeded. Effective only when rotating_policy=size. 1024 by default.
 rotating_interval | Rotation interval in hours. Effective only when rotating_policy=time. 24 by default.
 
+<br>
 
 ## Profiling
 Harvester support statistic, deterministic, or thread-aware profiling. Statistic profiling is done with python native profilers, while deterministic or thread-aware profiling is done with the [pprofile](https://pypi.python.org/pypi/pprofile) package which needs to be installed using pip:
