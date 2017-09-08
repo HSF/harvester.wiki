@@ -56,7 +56,7 @@ The [commit_timestamp.py](https://github.com/PanDAWMS/panda-harvester/blob/maste
 You need to enable the hook by making a symlink in your local clone. i.e.,
 ```sh
 $ cd panda-harvester
-$ rm -f .git/hooks
+$ rm -rf .git/hooks
 $ ln -s git_hooks .git/hooks
 $ chmod +x git_hooks/*
 ```   
