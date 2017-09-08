@@ -45,7 +45,7 @@ $ pip install git+git://github.com/PanDAWMS/panda-harvester.git --upgrade
 to catch up with HEAD.
 
 ### Commit timestamp
-If you work on a local clone of the panda-harvester repository, it is useful to record timestamp of each commit which can be shown using the --version option like
+If you work on a local clone of the panda-harvester repository, it is useful to record timestamp of each commit which can be shown using the `--version` option of master.py.
 ```sh
 $ python lib/python*/site-packages/pandaharvester/harvesterbody/master.py --version 
 Version : 0.0.8
