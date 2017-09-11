@@ -18,7 +18,7 @@ This method updates status of the group. Status_string is explained in the set_g
 
 **`def get_groups_of_input_files(self, skip_ready=False)`**
 
-To get the list of identifier strings for the groups of input files. If skip_ready is set to True, the method returns group identifiers for input files unless they are already in ready state, which could be useful in the check_status method of preparator plugins.
+To get a dictionary of {identifier_string: a dictionary of the group information} for input files. If skip_ready is set to True, the method returns groups of the input files which are not in ready state, which could be useful in the check_status method of preparator plugins. Keys of the group information dictionary are groupStatus and groupUpdateTime which are updated when the `set_groups_to_files` or `update_group_status_in_files` method is called.
 
 <br>
 
