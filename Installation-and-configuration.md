@@ -5,8 +5,8 @@ Harvester can be installed with or without root privilege.
 
 ### Without root privilege
 ```sh
-# # setup virtualenv (N.B. if your system supports conda instead of virtualenv see "How to use conda" in the Misc section) 
-$ virtualenv harvester
+# # setup virtual environment (N.B. if your system supports conda instead of virtualenv see "How to use conda" in the Misc section) 
+$ virtualenv harvester # or python -m venv harvester (for python 3)
 $ cd harvester
 $ . bin/activate
 
