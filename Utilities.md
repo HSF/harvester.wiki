@@ -1,8 +1,8 @@
 ## File grouping for file transfers
 
-JobSpec provides a couple of functions which allow plugins to easily group input or output files and to keep track of status for each group. [This plugin](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterpreparator/dummy_preparator.py) shows how those functions are used.
+JobSpec and DBInterface provide a couple of functions which allow plugins to easily group input or output files and to keep track of status for each group. [This plugin](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterpreparator/dummy_preparator.py) shows how JobSpec functions are used, and [another plugin](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterstager/dummy_bulk_stager.py) shows how DBInterface functions are used.
 
-### Methods
+### JobSpec Methods
 
 **`def get_input_file_attributes(self, skip_ready=False)`**
 
@@ -19,6 +19,32 @@ This method updates status of the group. Status_string is explained in the set_g
 **`def get_groups_of_input_files(self, skip_ready=False)`**
 
 To get a dictionary of {identifier_string: a dictionary of the group information} for input files. If skip_ready is set to True, the method returns groups of the input files which are not in ready state, which could be useful in the check_status method of preparator plugins. Keys of the group information dictionary are groupStatus and groupUpdateTime which are updated when the `set_groups_to_files` or `update_group_status_in_files` method is called.
+
+**`def get_groups_of_output_files(self)`**
+
+This methods works for output files as get_groups_of_input_files(). It doesn't take an extra argument since finished or failed files are automatically removed.
+
+<br>
+
+### DBInterface Methods
+
+Note that plugins can access the DB through the self.dbInterface member which is automatically installed by plugin_factory when plugins are instantiated.  
+
+**`def get_files_with_group_id(self, identifier_string)`**
+
+This method returns the list of FileSpecs which have the same group identifier and may belong to different jobs.
+
+**`def set_file_group(self, file_specs, identifier_string, status_string)`**
+
+This method sets group information (identifier and status) to files.
+
+**`def get_object_lock(self, object_name, lock_interval)`**
+
+This method locks an object for lock_interval sec. This could be useful for plugins to take an action exclusively in multi-threading environment.
+
+**`def release_object_lock(self, object_name)`**
+
+This method releases the lock for an object, so that another thread can take the exclusive action next. 
 
 <br>
 
