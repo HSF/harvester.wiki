@@ -29,7 +29,16 @@ Specifications of plugins and their methods are explained in the following secti
 ### Methods
 **`def trigger_preparation(self, jobspec)`**
 
-Trigger stage-in procedure synchronously or asynchronously for the job. Input file attributes are available through jobspec.get_input_file_attributes() which gives a dictionary. The key of the dictionary is LFN of the input file and the value is a dictionary of file attributes. The attribute names are fsize, guid, checksum, scope, dataset, and endpoint.
+Trigger stage-in procedure synchronously or asynchronously for the job.
+If the return code of this method is True, the job goes to the next step. If it is False,
+preparator immediately gives up the job. If it is None, the job is retried later.
+Input file attributes are available through `jobspec.get_input_file_attributes(skip_ready=True)`
+which gives a dictionary. The key of the dictionary is LFN of the input file
+and the value is a dictionary of file attributes. The attribute names are
+fsize, guid, checksum, scope, dataset, attemptNr, and endpoint. attemptNr shows how many times
+the file was tried so far. Grouping information such as transferID can be set to input files using
+`jobspec.set_group_to_files(id_map)` where id_map is
+`{groupID:'lfns':[lfn1, ...], 'status':status}`, and groupID and status are arbitrary strings.
 
 __Args:__
 
@@ -41,7 +50,7 @@ __Return:__
 
 name | type | description 
 --- | --- | ---
-return code | bool | True for success, False otherwise
+return code | bool | True: success, False: fatal error, None: temporary error
 error dialog | string | Error dialog if any
   
 <br>
@@ -67,7 +76,12 @@ error dialog | string | Error dialog if any
 
 **`def check_status(self, jobspec)`**
 
-Check status of stage-in procedure. If that is done synchronously in trigger_preparation this method should always return True.
+Check status of stage-in procedure.
+If the return code of this method is True, the job goes to the next step. If it is False,
+preparator immediately gives up the job. If it is None, the job is retried later.
+If preparation is done synchronously in trigger_preparation
+this method should always return True. Status of file group can be updated using
+`jobspec.update_group_status_in_files(group_id, group_status)` if necessary.
 
 __Args:__
 
@@ -79,7 +93,7 @@ __Return:__
 
 name | type | description 
 --- | --- | ---
-return code | bool | True for success, False for failure, None if still on-going
+return code | bool | True: transfer success, False: fatal transfer failure, None: on-going or temporary failure
 error dialog | string | Error dialog if any
 
 <br>
@@ -91,11 +105,12 @@ error dialog | string | Error dialog if any
 **`def trigger_stage_out(self, jobspec)`**
 
 Trigger stage-out procedure for the job.
-Output files are available through jobspec.outFiles which gives a list of FileSpecs.
-FileSpec.status should be checked to skip 'finished' or 'failed' files. If this method returns False,
-stager invokes this method again after `triggerInterval` seconds which is defined in the stager section of panda_harvester.cfg. This means that if stage-out is permanently failed for a file, this method should
-set fileSpec.status to 'failed' for the file and return True to give up further reattempts. fileSpec.attemptNr
-is incremented every time the method is invoked, so that plugins can give up based on a large attemptNr. Note that fileSpec.status should be set to 'finished' only when the file is actually transferred to the destination but not when transfer requests are successfully received by 3rd party service. For the latter case, fileSpec.status should be untouched, so that the file will be checked in the check_status method as described in the next section.   
+Output files are available through `jobspec.get_outfile_specs(skip_done=False)` which gives
+a list of FileSpecs not yet done.
+If this method returns None,
+stager retries the job after `triggerInterval` seconds which is defined in the stager section of panda_harvester.cfg. This means that if stage-out is permanently failed for a file, this method should
+returns False to give up further reattempts. fileSpec.attemptNr
+is incremented every time the method is invoked, so that plugins can give up based on a large attemptNr. Note that fileSpec.status should be set to 'finished' only when the file is actually transferred to the destination but not when transfer requests are successfully received by 3rd party service. For the latter case, fileSpec.status should be untouched, so that the file will be checked in the `check_status` method as described in the next section.   
 
 __Args:__
 
@@ -107,14 +122,15 @@ __Return:__
 
 name | type | description 
 --- | --- | ---
-return code | bool | True for success, False otherwise
+return code | bool | True: success, False: fatal failure, None: temporary failure
 error dialog | string | Error dialog if any
 
 <br>
 
 **`def check_status(self, jobspec)`**
 
-Check status of stage-out procedure. If that is done synchronously in trigger_stage_out this method should always return True. Output files are available through jobspec.outFiles which gives a list of FileSpecs. FileSpec.status needs to be set to 'finished' if stage-out was successful for a file, or to 'failed' if it failed. If this method returns False, stager invokes this method again after `checkInterval` seconds.
+Check status of stage-out procedure. If staging-out is done synchronously in trigger_stage_out this method should always return True. Output files are available through jobspec.get_outfile_specs(skip_done=False) which gives a list of FileSpecs not yet done.
+ FileSpec.status needs to be set to 'finished' if stage-out was successful for a file, or to 'failed' if it failed. If this method returns None, stager retries the job after `checkInterval` seconds. If it returns False, stager immediately gives up the job and the job goes to failed.
 
 __Args:__
 
@@ -126,7 +142,7 @@ __Return:__
 
 name | type | description 
 --- | --- | ---
-return code | bool | True for success, False otherwise
+return code | bool | True: transfer success, False: fatal transfer failure, None: on-going or temporary failure
 error dialog | string | Error dialog if any
 
 <br>
