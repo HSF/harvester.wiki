@@ -31,7 +31,7 @@ Specifications of plugins and their methods are explained in the following secti
 
 Trigger stage-in procedure synchronously or asynchronously for the job.
 If the return code of this method is True, the job goes to the next step. If it is False,
-preparator immediately gives up the job. If it is None, the job is retried later.
+preparator immediately gives up the job. If it is None, the job is retried after `triggerInterval` seconds which is defined in the preparator section of panda_harvester.cfg.
 Input file attributes are available through `jobspec.get_input_file_attributes(skip_ready=True)`
 which gives a dictionary. The key of the dictionary is LFN of the input file
 and the value is a dictionary of file attributes. The attribute names are
@@ -78,7 +78,7 @@ error dialog | string | Error dialog if any
 
 Check status of stage-in procedure.
 If the return code of this method is True, the job goes to the next step. If it is False,
-preparator immediately gives up the job. If it is None, the job is retried later.
+preparator immediately gives up the job. If it is None, the job is retried after `checkInterval` seconds which is defined in the preparator section of panda_harvester.cfg.
 If preparation is done synchronously in trigger_preparation
 this method should always return True. Status of file group can be updated using
 `jobspec.update_group_status_in_files(group_id, group_status)` if necessary.
