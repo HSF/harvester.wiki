@@ -142,6 +142,16 @@ agent = agentName()
 ```
 is internally invoked. Other agent attributes are set to the agent instance as instance variables.
 
+### init.d script
+An example of init.d script is available at etc/rc.d/init.d/panda_harvester.rpmnew.template.
+You need change
+`VIRTUAL_ENV` in the script and rename it to panda_harvester-apachectl. Change log and lock files if necessary.
+Then to start/stop harvester 
+```sh
+$ etc/rc.d/init.d/panda_harvester start
+$ etc/rc.d/init.d/panda_harvester stop
+
+
 ## Misc
 
 ### How to setup virtualenv if unavailable by default
