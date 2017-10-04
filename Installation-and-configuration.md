@@ -220,7 +220,7 @@ The command parameter uses the [init.d script](https://github.com/PanDAWMS/panda
 ```
 PROGNAME='python -u '${SITE_PACKAGES_PATH}'/pandaharvester/harvesterbody/master.py --foreground'
 ```
-because applications to be run under supervisord must run in the foreground, i.e., not be daemonized.
+because applications to be run under supervisord must be executed in the foreground, i.e., not be daemonized.
 To start supervisord
 ```
 $ supervisord -c etc/panda/panda_supervisord.cfg
