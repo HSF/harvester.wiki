@@ -210,7 +210,10 @@ $ source activate harvester
 ```
 
 ### Auto restart
-It is possible to automatically restart harvester when it died by using [supervisord](http://supervisord.org/).
+It is possible to automatically restart harvester when it died by using [supervisord](http://supervisord.org/) which can be installed via pip.
+```
+$ pip install supervisor
+```
 An example of supervisord configuration file is available at etc/panda/panda_supervisord.cfg.
 You need to rename it to panda_supervisord.cfg and change logfile, pidfile, and command parameters accordingly.
 The command parameter uses the [init.d script](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#initd-script). `PROGNAME` in the init.d script needs to be changed to
