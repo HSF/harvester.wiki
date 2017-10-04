@@ -150,7 +150,7 @@ Then to start/stop harvester
 ```sh
 $ etc/rc.d/init.d/panda_harvester start
 $ etc/rc.d/init.d/panda_harvester stop
-
+```
 
 ## Misc
 
