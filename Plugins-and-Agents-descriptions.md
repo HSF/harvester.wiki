@@ -44,6 +44,11 @@ The agent throttles submission of workers based on the number of missed workers 
 The [SimpleThrottler](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterthrottler/simple_throttler.py) can have multiple rules in 'rulesForMissed'. Each rule counts the number of missed workers (nMissed) in last 'timeWindow' minutes at a 'level', where 'level' can be 'site', 'pq' (Panda Queue), or 'ce' (Computing Element), and is satisfied when    
 nMissed is larger than 'maxMissed'. 'logicType' should be set to 'OR' if submission should be throttled when one or more rules are satis. Or it should be set to "AND" if submission should be throttled when all rules are satis.
 
+### Watcher
+The agent is watching panda-db_proxy.log, which is the busiest log in harvester log files, to take actions. Actions could be 'kill' to kill the instance and/or 'email' to send alarms to some recipients. Parameters for watcher are defined in the `watcher` section of panda_harvester.cfg. Actions are triggered when the latest log message is older than `maxStalled` seconds or it takes more than `maxDuration` seconds to dump `nMessages` messages. Each condition can be suppressed by setting 0 to the `max*` parameter.
+
+-----
+
 ## Plugins
 
 ### Proxy Cache CredManager
