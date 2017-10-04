@@ -20,6 +20,8 @@ className =
 CredManager maintains three credentials; one credential with the GridCredManager plugin and
 two credentials with the NoVomsCredManager plugin.
 
+----
+
 ### Cacher
 The agent to cache data. It is possible to specify a multi-line parameter in the `data` parameter in the `cacher` section in panda_harvester.cfg. Each line is composed of the main key, the sub key and URI which are concatenated with |, where sub key is optional.
 ```
@@ -29,6 +31,8 @@ data =
  main_key_2|sub_key_2|URI_2
 ```
 Cacher periodically retrieves data from URI and store it in the database. Other agents and plugins can access data through DBProxy with the main key and the sub key as shown in [this example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestertest/cacherTest.py). Currently three schemes are supported for URI, `http`, `file` and `panda_cache`. URI is a URL for `http` and a file URI for `file`, respectively. `panda_cache` scheme allows to retrieve a data pair from panda. URI for `panda_cache` is panda_cache:public_name#secret_name, where public_name is the name of public data like public key and user ID and secret_name is the name of secret data like private key and password. To use `panda_cache`, public and secret data need to be put in the cache directory on the panda server nodes, and the _k_ flag needs to be set in the gridpref field for the user who is running the harvester instance. 
+
+----
 
 ### Throttler
 The agent throttles submission of workers based on the number of missed workers in a time window. The idea is to avoid bombing scheduling systems when submission is problematic. Each queue can define a throttler like
@@ -43,6 +47,8 @@ The agent throttles submission of workers based on the number of missed workers 
 ```
 The [SimpleThrottler](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterthrottler/simple_throttler.py) can have multiple rules in 'rulesForMissed'. Each rule counts the number of missed workers (nMissed) in last 'timeWindow' minutes at a 'level', where 'level' can be 'site', 'pq' (Panda Queue), or 'ce' (Computing Element), and is satisfied when    
 nMissed is larger than 'maxMissed'. 'logicType' should be set to 'OR' if submission should be throttled when one or more rules are satis. Or it should be set to "AND" if submission should be throttled when all rules are satis.
+
+----
 
 ### Watcher
 The agent is watching panda-db_proxy.log, which is the busiest log in harvester log files, to take actions. Actions could be 'kill' to kill the instance and/or 'email' to send alarms to some recipients. Parameters for watcher are defined in the `watcher` section of panda_harvester.cfg. Actions are triggered when the latest log message is older than `maxStalled` seconds or it takes more than `maxDuration` seconds to dump `nMessages` messages. Each condition can be suppressed by setting 0 to the `max*` parameter.
