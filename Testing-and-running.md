@@ -47,3 +47,8 @@ Stop deamon
 ```sh
 $ kill -USR2 `cat $PWD/tmp.pid`
 ```
+If you have [init.d script](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#initd-script)
+```
+$ etc/rc.d/init.d/panda_harvester start
+$ etc/rc.d/init.d/panda_harvester stop
+```
