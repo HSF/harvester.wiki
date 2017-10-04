@@ -209,6 +209,30 @@ $ cd harvester
 $ source activate harvester
 ```
 
+### Auto restart
+It is possible to automatically restart harvester when it died by using [supervisord](http://supervisord.org/).
+An example of supervisord configuration file is available at etc/panda/panda_supervisord.cfg.
+You need to rename it to panda_supervisord.cfg and change logfile, pidfile, and command parameters accordingly.
+The command parameter uses the [init.d script](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#initd-script). `PROGNAME` in the init.d script needs to be changed to
+```
+PROGNAME='python -u '${SITE_PACKAGES_PATH}'/pandaharvester/harvesterbody/master.py --foreground'
+```
+because applications to be run under supervisord must run in the foreground, i.e., not be daemonized.
+To start supervisord
+```
+$ supervisord -c etc/panda/panda_supervisord.cfg
+```
+then harvester is automatically started. To stop/start harvester,
+```
+$ supervisorctl stop panda-harvester
+$ supervisorctl start panda-harvester
+```
+To stop supervisord
+```
+$ supervisorctl shutdown
+```
+Harvester is automatically stopped when supervisord is stopped.
+
 ### High-performance configuration
 It is possible to configure harvester instances with more powerful database backend (MariaDB) and multi-processing
 based on Apache+WSGI. Note that Apache is used to launch multiple harvester processes, so you don't have
