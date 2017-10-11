@@ -77,7 +77,7 @@ original : atlpan
 encrypted: LifaYHRt5Q/KIfmlALNmvvRA2lcPDlAE3Cfw==
 decrypted: atlpan
 ```
-where you can find an encrypted string for atlpan.
+where you can find an encrypted string `LifaYHRt5Q/KIfmlALNmvvRA2lcPDlAE3Cfw==` for atlpan.
 Then you need to set the encrypted string to mailUser or mailPassword in the watcher section of panda_harvester.cfg. E.g.,
 ```
 [watcher]
