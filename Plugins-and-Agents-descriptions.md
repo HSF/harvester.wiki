@@ -66,7 +66,7 @@ On the otherhand, if you have to logon to an email server to send emails the use
 ```
 $ export HARVESTER_WATCHER_PASSPHRASE=<an_arbitrary_string_for_pass_phrase> 
 ```
-This export statement may be included in etc/sysconfig/panda-harvester. Next, you can get an encrypted string for username or password by using encryptForWatcher.py
+The variable may be included in etc/sysconfig/panda-harvester or may be set just before the harvester instance is launched. Next, you can get an encrypted string for username or password by using encryptForWatcher.py
 ```
 $ python lib/python*/site-packages/pandaharvester/harvestertest/encryptForWatcher.py <username or password>
 ```
