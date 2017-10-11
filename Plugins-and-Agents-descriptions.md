@@ -53,7 +53,16 @@ nMissed is larger than 'maxMissed'. 'logicType' should be set to 'OR' if submiss
 ### Watcher
 The agent is watching panda-db_proxy.log, which is the busiest log in harvester log files, to take actions. Actions could be 'kill' to kill the instance and/or 'email' to send alarms to some recipients. Parameters for watcher are defined in the `watcher` section of panda_harvester.cfg. Actions are triggered when the latest log message is older than `maxStalled` seconds or it takes more than `maxDuration` seconds to dump `nMessages` messages. Each condition can be suppressed by setting 0 to the `max*` parameter.
 
-If you have to logon to the email server to send emails, the username and password should be encrypted as follows. First, you need to define a pass phrase in the HARVESTER_WATCHER_PASSPHRASE env variable.
+To send email alarm, if you are allowed to send emails through the smtp daemon running on the node where the harvester instance is launched it would be enough to have the following parameters in the watcher section of panda_harvester.cfg.
+```
+[watcher]
+mailServer = localhost
+mailPort = 25
+mailUser =
+mailPassword =
+mailUseSSL = False
+```
+On the otherhand, if you have to logon to an email server to send emails the username and password should be encrypted as follows. First, you need to define a passphrase in the HARVESTER_WATCHER_PASSPHRASE env variable.
 ```
 $ export HARVESTER_WATCHER_PASSPHRASE=<an_arbitrary_string_for_pass_phrase> 
 ```
