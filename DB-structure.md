@@ -117,6 +117,15 @@ SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual tabl
 'jobFetchTime:timestamp',
 'submitTime:timestamp'
 ```
+### command_table
+```python
+'command_id:integer primary key',
+'command:text',
+'receiver:text',
+'params:blob',
+'ack_requested:integer',
+'processed:integer'
+```
 
 ## Central tables in Oracle
 
