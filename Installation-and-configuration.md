@@ -30,6 +30,7 @@ The python-daemon package has to be **version >= 1.6**.
 ### Setup and system configuration files
 Several parameters need to be adjusted in the setup file (etc/sysconfig/panda_harvester)
 and two config files (etc/panda/panda_common.cfg and etc/panda/panda_harvester.cfg).
+panda_harvester.cfg can be put remotely (see [remote configuration files](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#remote-configuration-files)).
 
 The following parameters need to be modified in etc/sysconfig/panda_harvester.
 
@@ -82,8 +83,8 @@ On the other hand, `xyzInterval` defines how often the objects are processed by 
 ### Queue configuration file
 
 Plug-ins for each PandaQueue is configured in the queue configuration file.
-The filename is defined in **qconf.configFile** and has to be put in the $PANDA_HOME/etc/panda
-directory. This file might be integrated in the information system json in the future, but for
+The filename is defined in **qconf.configFile**. It has to be put in the $PANDA_HOME/etc/panda
+directory and/or at URL (see [remote configuration files](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#remote-configuration-files)). This file might be integrated in the information system json in the future, but for
 now it has to be manually created. Here are examples of the queue configuration file for
 [the grid](https://github.com/PanDAWMS/panda-harvester/blob/master/examples/panda_queueconfig_grid.json)
 and for [HPC](https://github.com/PanDAWMS/panda-harvester/blob/master/examples/panda_queueconfig_hpc.json).
