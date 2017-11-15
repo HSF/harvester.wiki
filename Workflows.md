@@ -43,7 +43,7 @@ This workflow is aka multi-job workflow. Multiple jobs are prefetched to be give
 There could be a new worker_maker if nJobsPerWorker needs to be dynamically defined, e.g. for backfill etc.
 
 ### Job late-binding and push
-This workflow works in combination with other workflows like OneToOne and ManyToOne. In the pull model jobs are dispatched from panda once CPUs become available. On the other hand, with job late-binding and the push model harvester prefetches jobs, i.e., jobs are already dispatched from panda before CPUs become available, and then sends jobs to CPUs once they become available. Typically this is useful for HPCs
+This workflow works in combination with other workflows like OneToOne and ManyToOne. In the pull model jobs are dispatched from panda once CPUs become available. On the other hand, with job late-binding and the push model harvester prefetches jobs, that is, jobs are already dispatched from panda before CPUs become available, and then harvester sends jobs to CPUs once they become available. Typically this is useful for HPCs
 * to fill nodes which became idle since execution time of jobs was shorter than the time length of the batch slot, and/or  
 * to run a variety of jobs, which need different runtime environments, in a single batch slot.
 
