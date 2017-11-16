@@ -66,4 +66,7 @@ File ".../harvestercore/db_proxy.py", line 48, in __init__
 AttributeError: _SectionClass instance has no attribute 'blah'
 ``` 
 > This error implies that your panda_harvester.cfg is incomplete and you need to add the `blah` attribute
-to the `xyz` section. [Here](https://github.com/PanDAWMS/panda-harvester/blob/master/templates/panda_harvester.cfg.rpmnew.template) is an example of the latest config file.        
+to the `xyz` section. [Here](https://github.com/PanDAWMS/panda-harvester/blob/master/templates/panda_harvester.cfg.rpmnew.template) is an example of the latest config file. 
+
+#### How to convert a resource specific Panda Queue to a pseudo Panda Queue to work with unified Panda Queue + pull
+> The name of a pseudo Panda Queues is composed of the name of the unified Panda Queue and the name of the resource type concatenated with a slash. For example, FZK-LCG2/MCORE. Currently 4 resource types are defined such as SCORE, SCORE_HIMEM, MCORE, and MCORE_HIMEM. In the pull mode, harvester works with pseudo Panda Queues,  which means that harvester has 4 pseudo queues for each unified Panda Queue and submits workers for each pseudo queue. Plugins should be aware that names of unified Panda Queues need to be used when retrieving data from the information system. Also names of unified Panda Queues need to be used as argument for the -s option of pilot.py and resource types need to be set as -R \<resourceType\> when getting jobs from Panda.
