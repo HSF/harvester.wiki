@@ -44,4 +44,7 @@ There could be a new worker_maker if nJobsPerWorker needs to be dynamically defi
 
 ### Job late-binding and push
 This workflow works in combination with other workflows like OneToOne and ManyToOne. In the pull model jobs are dispatched from panda once CPUs become available. On the other hand, with job late-binding and the push model harvester prefetches jobs first, that is, jobs are dispatched from panda before CPUs become available, and then harvester sends jobs to CPUs once they become available. Typically this is useful for HPCs to fill nodes which became idle after original jobs were done since execution times of those jobs were shorter than the time length of the batch slot. This could be still relevant for huge jobs if those jobs are shared with other resources.
-Note that with this workflow harvester submits vanilla payloads to the batch system. The payload needs a capability to switch runtime environment and run a new job on CPU.       
+Note that with this workflow harvester submits vanilla payloads to the batch system. The payload needs a capability to switch runtime environment and run a new job on CPU.
+
+### ManyToOne with backfill mode
+The idea is to dynamically change the number of jobs per worker based on real-time information of the batch system, e.g. the number of free slots at that time. For this, a worker maker needs to return a proper number like [dummy_dynamic_worker_maker](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterworkermaker/dummy_dynamic_worker_maker.py). Then harvester picks up jobs accordingly, makes and submits workers. Probably it is good to set a queue config parameter, `maxNewWorkersPerCycle`, to 1, so that all jobs picked up by harvester are given to a single worker.        
