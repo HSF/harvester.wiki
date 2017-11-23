@@ -16,7 +16,6 @@ $ pip install python-daemon
 $ pip install requests
 
 $ # install panda components
-$ pip install git+git://github.com/PanDAWMS/panda-common.git@setuptools
 $ pip install git+git://github.com/PanDAWMS/panda-harvester.git
 
 $ # copy sample setup and config files
