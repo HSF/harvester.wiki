@@ -215,7 +215,7 @@ Submitter plugins can tell bigpandamon the URLs of batch log files, which are pu
 
 **`def set_log_file(self, log_type, stream)`** 
 
-where `log_type` is one of 'batch_log', 'stdout', and 'stderr'. `stream` is a URL with 'http' or 'https' if the  file is available on a web location, or is a local file path if harvester uploads the file. For the latter, panda_harvester.cfg needs to define   
+where `log_type` is one of 'batch_log', 'stdout', and 'stderr'. `stream` is a URL with 'http' or 'https' if the  file is available on a web location, or is a local file path if harvester uploads the file. For the latter, panda_harvester.cfg needs to define something like   
 ```
 # base URL for write access to log cache server
 pandaCacheURL_W = https://aipanda011.cern.ch:25443/server/panda
