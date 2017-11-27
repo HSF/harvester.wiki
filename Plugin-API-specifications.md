@@ -211,7 +211,7 @@ name | type | description
 status and dialog message list | [(bool, string),] | A list of tuples. Each tuple is composed of submission status (True for success, False otherwise) and dialog message
 
 ### Exposing batch logs
-Submitter plugins can put batch log files to local directories where http is running or can let harvester upload those files to a web server, so that they are reachable by using web browsers through bigpandamon. WorkSpec provides the `set_log_file` method to set a log file to the worker:
+Submitter plugins can tell bigpandamon the URLs of batch log files, which are put by scheduling systems like batch systems to local directories where http is running, or submitter plugins can let harvester instances upload those files to a web server (essentially the panda server), so that they are reachable by using web browsers through bigpandamon. In either case, all submitter plugins need to do is to set log file URLs or paths to WorkSpec using the `set_log_file` method :
 
 **`def set_log_file(self, log_type, stream)`** 
 
