@@ -163,7 +163,7 @@ The table for workers submitted by harvesters.
 | BATCHLOG |  VARCHAR2(250) | URL for batch log | 
 
 
-### Harvester_Jobs_Workers_Relation
+### Harvester_Rel_Jobs_Workers
 The table for relationship between jobs and workers.
 
 | Name  | Type | Description |
