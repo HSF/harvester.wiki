@@ -12,8 +12,6 @@ $ . bin/activate
 
 $ # install additional python packages if missing
 $ pip install pip --upgrade
-$ pip install python-daemon
-$ pip install requests
 
 $ # install panda components
 $ pip install git+git://github.com/PanDAWMS/panda-harvester.git
@@ -24,7 +22,6 @@ $ mv etc/panda/panda_common.cfg.rpmnew.template etc/panda/panda_common.cfg
 $ mv etc/panda/panda_harvester.cfg.rpmnew.template etc/panda/panda_harvester.cfg
 
 ```
-The python-daemon package has to be **version >= 1.6**.
 
 ### Setup and system configuration files
 Several parameters need to be adjusted in the setup file (etc/sysconfig/panda_harvester)
