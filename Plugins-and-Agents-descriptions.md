@@ -233,7 +233,7 @@ Parameters for the plugin are as follows:
 ----
 
 #### Go Preparator
-This plugin copies input files using Globus Online. Typically, input files are
+This plugin transfers input files using Globus Online. Typically, input files are
 transferred to a remote RSE/Globus dual endpoint first, and then the plugin copies the input files to a local storage using Globus Online.
 Parameters for the plugin are as follows:
 
@@ -241,8 +241,8 @@ Parameters for the plugin are as follows:
 | ------------- | ------------- |
 | basePath  | The base storage path to where Globus Online transfer input files |
 | Globus_srcPath  | The base storage path from where Globus Online transfer input files |
-| srcEndpoint  | The source Globus endpoint name |
-| dstEndpoint  | The destination Globus endpoint name |
+| srcEndpoint  | The source (remote) Globus endpoint name |
+| dstEndpoint  | The destination (local) Globus endpoint name |
 
 ----
 
@@ -262,3 +262,79 @@ Parameters for the plugin are as follows:
 | basePath  | The base storage path to where PilotMover transfers input files |
 
 ----
+
+### Stager plugins
+
+#### RseDirect Stager
+In the workflow for RseDirectStager, workers directly upload output files to RSE
+and thus there is no data motion in Harvester unless workers die and harvester has to upload log files.
+Parameters for the plugin are as follows:
+
+| Name  | Description |
+| ------------- | ------------- |
+| zipDir  | The directory name where zipped log files are created. ${SRCDIR} should be used if zipped log files are created in the same directory as original log files |
+
+----
+
+#### RucioStagerHPC Stager
+This plugin copies output files to a RSE using Pilot2.0 Data API.
+Parameters for the plugin are as follows:
+
+| Name  | Description |
+| ------------- | ------------- |
+| zipDir  | The directory name where zipped log files are created. ${SRCDIR} should be used if zipped log files are created in the same directory as original log files |
+| dstRSE_Out  | The name of RSE for output files |
+| dstRSE_Log  | The name of RSE for log files |
+
+----
+
+#### Rucio Stager
+This plugin copies output files to a remote RSE from a local RSE using replication rules in rucio.
+Parameters for the plugin are as follows:
+
+| Name  | Description |
+| ------------- | ------------- |
+| zipDir  | The directory name where zipped log files are created. ${SRCDIR} should be used if zipped log files are created in the same directory as original log files |
+| srcRSE  | The name of local RSE
+| dstRSE_Out  | The name of remote RSE for output files |
+| dstRSE_Log  | The name of remote RSE for log files |
+| dstRSE_ES   | The name of remote RSE for pre-merged event service files |
+| srcBasePath | The base storage path from where rucio transfers output files |
+| objStoreID_ES  | The ID of the object store where pre-merged event service files are uploaded |
+
+----
+
+#### Globus Stager
+This plugin transfers output files using Globus Online.  
+Parameters for the plugin are as follows:
+
+| Name  | Description |
+| ------------- | ------------- |
+| basePath  | The base storage path from where Globus Online transfer output files |
+| Globus_dstPath  | The base storage path to where Globus Online transfer output files |
+| srcEndpoint  | The source (local) Globus endpoint name |
+| dstEndpoint  | The destination (remote) Globus endpoint name |
+
+----
+
+#### GlobusBulk Stager
+This plugin transfers output files using Globus Online with bulk transfers. Parameters for the plugin are the same as that for Globus Stager.
+
+---
+
+#### FTS Stager
+This plugin transfers output files using FTS.  
+Parameters for the plugin are as follows:
+
+| Name  | Description |
+| ------------- | ------------- |
+| basePath  | The base storage path from where Globus Online transfer output files |
+| ftsServer  | FTS server name
+| ftsLookupTimeout  | The interval to check transfer status in second |
+| ca_cert  | The certificate of the FTS server |
+| srcEndpointOut  | The base path of the local storage for pre-merged event service files |
+| dstEndpointOut  | The base path of the remote storage for pre-merged event service files |
+| srcEndpointLog  | The base path of the local storage for log files |
+| dstEndpointLog  | The base path of the remote storage for log files |
+| srcEndpointES  | The base path of the local storage for output files |
+| dstEndpointES  | The base path of the remote storage for output files |
