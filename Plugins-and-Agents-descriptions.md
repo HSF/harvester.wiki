@@ -358,6 +358,8 @@ Parameters for the plugin are as follows:
 | nCore  | The number of cores for one worker |
 | nCorePerNode  | The number of cores per node  |
 
+----
+
 #### HTCondor Submitter
 This plugins submits workers with HTCondor.
 Parameters for the plugin are as follows:
