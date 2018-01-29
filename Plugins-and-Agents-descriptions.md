@@ -157,6 +157,11 @@ The worker needs to put a file with `eventRequestFile` to get events. The file i
 ##### Update events and/or stage-out
 The worker needs to put `eventStatusDumpJsonFile` to update events and/or stage-out. The file is a json dump of a dictionary {pandaID_1:[{'eventRangeID':???, 'eventStatus':???, 'path':???, 'type':???, 'chksum':???, 'fsize':???, 'guid':???}, ...], pandaID_2:[...], ...}. 'eventRangeID' and 'eventStatus' are required only to update events, while other file information such as 'path', 'type' 'fsize' and 'chksum' are required in addition if the event produced an output file. The value for 'eventStatus' is a string among 'running', 'finished', 'failed' or 'fatal'. 'type' is the type of the file and it can be 'output', 'es_output', 'zip_output', or 'log'. 'eventRangeID' should be removed unless the type is 'es_output' or 'zip_output'. 'zip_output' is for zipped event service files. A single zipped file can contain multiple event service files from multiple event ranges. In this case, the list of event range dictionaries will contain multiple elements which are identical except 'eventRangeID'. Stager plugins can upload files depending on the 'type'. 'chksum' is calculated using adler32 if omitted. If the output has an intrinsic guid (this is the case for POOL files) 'guid' needs to be set. `eventStatusDumpJsonFile` is deleted once Harvester updates the database.
 
+##### Plugin parameters
+
+| Name  | Description |
+| ------------- | ------------- |
+| accessPoint  | A shared director for the worker to communicate with harvester. ${workerID} is replaced to the real worker identifier, so that one directory is assigned to each worker |
 
 ----
 
@@ -338,3 +343,30 @@ Parameters for the plugin are as follows:
 | dstEndpointLog  | The base path of the remote storage for log files |
 | srcEndpointES  | The base path of the local storage for output files |
 | dstEndpointES  | The base path of the remote storage for output files |
+
+----
+
+### Submitter plugins
+
+#### Slurm Submitter
+This plugins submits workers to SLURM batch systems.
+Parameters for the plugin are as follows:
+
+| Name  | Description |
+| ------------- | ------------- |
+| templateFile  | The template file name to generate batch scripts. Placeholders in the template file like ${blah} is replaced to actual values when being submitted |
+| nCore  | The number of cores for one worker |
+| nCorePerNode  | The number of cores per node  |
+
+#### HTCondor Submitter
+This plugins submits workers with HTCondor.
+Parameters for the plugin are as follows:
+
+| Name  | Description |
+| ------------- | ------------- |
+| templateFile  | The template file name to generate batch scripts. Placeholders in the template file like ${blah} is replaced to actual values when being submitted |
+| logDir  | The log directory for HTCondor log files | 
+| nProcesses  | The number of threads for each bulk submission |
+| nCorePerNode  | The number of cores per node. If omitted, queue or job setting is used  |
+| logBaseURL  | The base URL to access HTCondor log files remotely via http(s)
+ 
