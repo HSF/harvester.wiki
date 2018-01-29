@@ -230,6 +230,8 @@ Parameters for the plugin are as follows:
 | ------------- | ------------- |
 | basePath  | The base storage path to construct full input file paths using LFN and rucio convention |
 
+----
+
 #### Go Preparator
 This plugin copies input files using Globus Online. Typically, input files are
 transferred to a remote RSE/Globus dual endpoint first, and then the plugin copies the input files to a local storage using Globus Online.
@@ -242,8 +244,12 @@ Parameters for the plugin are as follows:
 | srcEndpoint  | The source Globus endpoint name |
 | dstEndpoint  | The destination Globus endpoint name |
 
+----
+
 #### GlobusBulk Preparator
 This plugin copies input files using Globus Online with bulk transfers. Parameters for the plugin are the same as that for Go Preparator.
+
+----
 
 #### PilotMover Preparator
 This plugin copies input files from a RSE using Pilot2.0 Data API. Typically, input files are
@@ -254,3 +260,5 @@ Parameters for the plugin are as follows:
 | Name  | Description |
 | ------------- | ------------- |
 | basePath  | The base storage path to where PilotMover transfers input files |
+
+----
