@@ -134,7 +134,7 @@ to avoid frequent renewal.
 
 ----
 
-### Messenger
+### Messenger plugins
 
 #### Shared File Messenger
 This messenger propagates messages between Harvester and worker using files in a directory (access point) on a shared file system. 
@@ -212,3 +212,31 @@ verbose = False
 ```
 
 Note : The messenger is implemented on top of python's SimpleHTTPServer to be lightweight. Although there is a thread pool to concurrently process multiple requests it will not so scale as other production web servers like Apache. There is another messenger based on Apache which is good for some usages which require more scalability and allow more resource consumption for the harvester instance.   
+
+----
+
+### Preparator plugins
+
+#### RseDirect Preparator
+The workflow for RseDirectPreparator is as follows. First panda makes a rule to
+    transfer files to an RSE which is associated to the resource. Once files are transferred
+    to the RSE, job status is changed to activated from assigned. Then Harvester fetches
+    the job and constructs input file paths that point to pfns in the storage.
+Those paths are given to the job.
+This means that the job directly read input files from the storage without any data motion by Harvester.
+Parameters for the plugin are as follows:
+
+| Name  | Description |
+| ------------- | ------------- |
+| basePath  | The base storage path to construct full input file paths |
+
+
+#### PilotMover Preparator
+This plugin copies input files from a RSE using Pilot2.0 Data API. Typically, input files are
+transferred to a remote RSE first, and then the plugin copies the input files to a local storage
+where rucio cannot directly write into.
+Parameters for the plugin are as follows:
+
+| Name  | Description |
+| ------------- | ------------- |
+| basePath  | The base storage path where input file files are copied with rucio convention |    
