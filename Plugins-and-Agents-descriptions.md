@@ -134,7 +134,9 @@ to avoid frequent renewal.
 
 ----
 
-### Shared File Messenger
+### Messenger
+
+#### Shared File Messenger
 This messenger propagates messages between Harvester and worker using files in a directory (access point) on a shared file system. 
 
 
@@ -143,22 +145,22 @@ This messenger propagates messages between Harvester and worker using files in a
 Filenames are defined in the **payload_interaction** section in harvester_config.cfg.
 In the following, `blah` stands for a filename defined in **harvester_config.payload_interaction.blah**.
 
-#### Get jobs
+##### Get jobs
 The worker (payload) needs to put a file with `jobRequestFile` to get jobs. This file can be empty since Harvester only checks if the file exists. Currently the number of jobs per worker is statically defined in the cfg file. This will be improved to dynamically change the number of jobs, and thus `jobRequestFile` will a json dump of some job request parameters such as nJobs, nCores, wallTime, etc. Once Harvester finds `jobRequestFile`, it makes a file with `jobSpecFile` which is a json dump of a dictionary {pandaID_1:jobSpec.jobParams, pandaID_2: ...}, in order to feed jobs to the worker. A pool file catalog `xmlPoolCatalogFile` is created at the same time. If you want to see an example of jobSpec.jobParams [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Developer-Q&A#how-to-play-with-jobspec-or-workspec-objects) will help. Harvester deletes `jobRequestFile`. 
 
-#### Update jobs
+##### Update jobs
 The worker can update job attributes like coreCount, startTime, endTime, maxPSS, etc, by putting a file `workerAttributesFile`. The file is a json dump of {attribute:value}. Attribute names are defined as arguments of the updateJob method for [JobDispatcher](https://github.com/PanDAWMS/panda-server/blob/master/pandaserver/jobdispatcher/JobDispatcher.py) in the PanDA server. Especially if the job status is different from worker status, {'jobStatus':'blah'} should be added. If the worker puts `jobReportFile` it is sent to PanDA as jobReport.json.
 
-#### Get events
+##### Get events
 The worker needs to put a file with `eventRequestFile` to get events. The file is a json dump of a dictionary {PandaID: {'nRanges':???, 'pandaID':???, 'taskID':???, 'jobsetID':???}}. Harvester makes a file with `eventRangesFile` which is a json dump of a list [{'eventRangeID': ???, 'LFN': ???, 'lastEvent': ???, 'startEvent': ???, 'scope':???, 'GUID':???},], and then deletes `eventRequestFile`.
 
-#### Update events and/or stage-out
+##### Update events and/or stage-out
 The worker needs to put `eventStatusDumpJsonFile` to update events and/or stage-out. The file is a json dump of a dictionary {pandaID_1:[{'eventRangeID':???, 'eventStatus':???, 'path':???, 'type':???, 'chksum':???, 'fsize':???, 'guid':???}, ...], pandaID_2:[...], ...}. 'eventRangeID' and 'eventStatus' are required only to update events, while other file information such as 'path', 'type' 'fsize' and 'chksum' are required in addition if the event produced an output file. The value for 'eventStatus' is a string among 'running', 'finished', 'failed' or 'fatal'. 'type' is the type of the file and it can be 'output', 'es_output', 'zip_output', or 'log'. 'eventRangeID' should be removed unless the type is 'es_output' or 'zip_output'. 'zip_output' is for zipped event service files. A single zipped file can contain multiple event service files from multiple event ranges. In this case, the list of event range dictionaries will contain multiple elements which are identical except 'eventRangeID'. Stager plugins can upload files depending on the 'type'. 'chksum' is calculated using adler32 if omitted. If the output has an intrinsic guid (this is the case for POOL files) 'guid' needs to be set. `eventStatusDumpJsonFile` is deleted once Harvester updates the database.
 
 
 ----
 
-### Http Server Messenger
+#### Http Server Messenger
 This messenger inherits from Shared File Messenger and runs HTTP front-end to communicate with workers.
 
 ![](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Plugin_HttpServerMsgr.png)
