@@ -138,6 +138,8 @@ from agentModle import agentName
 agent = agentName()
 ```
 is internally invoked. Other agent attributes are set to the agent instance as instance variables.
+Parameters for plugins are described in [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Plugins-and-Agents-descriptions).
+
 
 ### init.d script
 An example of init.d script is available at etc/rc.d/init.d/panda_harvester.rpmnew.template.
