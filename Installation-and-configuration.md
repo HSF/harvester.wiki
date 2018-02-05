@@ -123,7 +123,7 @@ Here is the list of queue attributes.
 Name | Description  
 --- | --- 
 prodSourceLabel | Source label of the queue. _managed_ for production
-nQueueLimitJob | The max number of jobs pre-fetched and queued
+nQueueLimitJob | The max number of jobs pre-fetched and queued, i.e. jobs in the stating state
 nQueueLimitWorker | The max number of workers queued in the batch system
 maxWorkers | The max number of workers. maxWorkers-nQueueLimitWorker is the number of running workers
 mapType | Mapping between jobs and workers. NoJob = (workers themselves get jobs directly from Panda after they are submitted). OneToOne = (1 job x 1 worker). OneToMany = (1xN, aka the multiple consumer mode). ManyToOne = (Nx1, aka the multi-job pilot mode). Harvester prefetches jobs except NoJob. 
