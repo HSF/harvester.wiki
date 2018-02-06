@@ -106,7 +106,7 @@ This is typically good for resources like HPCs where harvester is running with u
 
 **`def WorkSpec.set_log_file(self, log_type, path_or_url)`**
 
-This method is used to set a URL or path of a log file to WorkSpec. `log_type` can be `batch_log`, `stdout`, or `stderr`.
+This method is used to set a URL or path of a log file to the WorkSpec. `log_type` can be `batch_log`, `stdout`, or `stderr`.
 If `path_or_url` starts with 'http' or 'https', it is regarded as a URL. Otherwise, it is regarded as a file path.
  
    
