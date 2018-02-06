@@ -84,4 +84,29 @@ or
 ```sh
 $ kill `cat $PWD/tmp.pid`  
 ```
+
+## How to publish batch logs
+Batch logs can be published through pandamon. Two modes to expose batch log files.
+
+![](https://github.com/PanDAWMS/panda-harvester/blob/master/images/BatchLog.png)
+
+### Via local httpd
+The batch system and/or scheduler puts log files in a directory where a local httpd is running.
+The URLs of log files need to be set by each submitter plugin to the WorkSpec using the `set_log_file`
+which is explained below.
+Pandamon exposes logs to users through the local httpd
+Local http or root privilege is required to run httpd and/or open firewall conduit.
+
+### Via special panda server
+There is a Panda server with a large disk where analysis users upload input sandbox, aka pandacache.
+Harvester can periodically upload batch log files. The full paths of log files need to be set to the
+WorkSpec by each submitter plugin. 
+Pandamon exposes the log files to users through the panda server.
+This is typically good for resources like HPCs where harvester is running with user account without httpd or firewall conduit. 
+
+**`def WorkSpec.set_log_file(self, log_type, path_or_url)`**
+
+This method is used to set a URL or path of a log file to WorkSpec. `log_type` can be `batch_log`, `stdout`, or `stderr`.
+If `path_or_url` starts with 'http' or 'https', it is regarded as a URL. Otherwise, it is regarded as a file path.
+ 
    
