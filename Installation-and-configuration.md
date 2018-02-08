@@ -123,7 +123,7 @@ Here is the list of queue attributes.
 Name | Description  
 --- | --- 
 prodSourceLabel | Source label of the queue. _managed_ for production
-nQueueLimitJob | The max number of jobs pre-fetched and queued, i.e. jobs in stating state
+nQueueLimitJob | The max number of jobs pre-fetched and queued, i.e. jobs in starting state
 nQueueLimitWorker | The max number of workers queued in the batch system, i.e. workers in submitted, pending, or idle state
 maxWorkers | The max number of workers. maxWorkers-nQueueLimitWorker is the number of running workers
 maxNewWorkersPerCycle | The max number of workers which can be submitted in a single submission cycle. 0 by default to be unlimited
