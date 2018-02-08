@@ -254,6 +254,9 @@ error dialog | string | Error dialog if any
 **`def sweep_worker(self, workspec)`**
 
 Perform cleanup procedures for a worker, such as deletion of work directory. This method takes a WorkSpec as input argument, and returns a tuple of a return code and a dialog message.
+The list of JobSpecs associated to the worker is available in workspec.get_jobspec_list().
+The list of input and output FileSpecs, which are not used by any active jobs and thus can
+safely be deleted, is available in JobSpec.get_files_to_delete().
 
 __Args:__
 
