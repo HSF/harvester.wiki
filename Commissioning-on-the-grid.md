@@ -16,4 +16,4 @@ To be done at SWT2 or somewhere. The goals are to confirm UPS works properly and
 ----
 
 ### Running a harvester with hundreds of PQs
-To be done. A harvester instance will be configured to submit pilots to hundreds of PQs where APF are submitting pilots. A small number of pilots for each PQ. Pilots from harvester and APF will go to the same PQs, but pilots from harvester can be distinguished with schedulerID=harvester-cern_cloud The goals are to see if there is a performance issue in the harvester instance and to check if pilots are sent with proper attributes to each PQ.
+To be done. A harvester instance will be configured to submit pilots to hundreds of PQs where APF are submitting pilots. A small number of pilots for each PQ. Pilots from harvester and APF will go to the same PQs, but pilots from harvester can be distinguished with schedulerID=harvester-cern_cloud. The goals are to see if there is a performance issue in the harvester instance and to check if pilots are sent with proper attributes to each PQ.
