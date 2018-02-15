@@ -1,5 +1,6 @@
 Getting started
 | :--- | 
+| [Home](Home) |
 | [Installation and configuration](Installation-and-configuration) |
 | [Testing and running](Testing-and-running) |
 
