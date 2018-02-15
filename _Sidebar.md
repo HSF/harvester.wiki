@@ -11,7 +11,7 @@ Developer pages
 | [State and sequence diagrams](State-and-sequence-diagrams) |
 | [Plugin API specifications](Plugin-API-specifications) |
 | [Plugins and Agents descriptions](Plugins-and-Agents-descriptions) |
-| [Utilities for plugins](Utilities) |
+| [Plugin utilities](Utilities) |
 | [Workflows supported by harvester](Workflows) |
 | [Developer Q&A](Developer-Q&A) |
 
