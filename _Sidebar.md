@@ -23,5 +23,5 @@ Development guides
 
 Commissioning
 | :--- |
-| [Condor](Condor-plugin-troubleshooting) |
+| [Condor experiences](Condor-plugin-troubleshooting) |
 | [Commissioning on the grid](Commissioning-on-the-grid) |
