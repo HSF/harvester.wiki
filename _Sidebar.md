@@ -13,6 +13,7 @@ Developer pages
 | [Plugins and Agents descriptions](Plugins-and-Agents-descriptions) |
 | [Utilities for plugins](Utilities) |
 | [Workflows supported by harvester](Workflows) |
+| [Developer Q&A](Developer-Q&A) |
 
 Development guides
 | :--- |
