@@ -33,5 +33,5 @@ To be done
 To see if there is a performance issue in the harvester instance and to check if pilots are automatically submitted with proper attributes to each PQ without any manual intervention.
 #### Preparation
 A harvester instance will be configured to submit pilots to hundreds of PQs where APF are submitting pilots. A small number of pilots for each PQ. Pilots from harvester and APF will go to the same PQs. SchedulerID=harvester-cern_cloud is set to harvester pilots, so that they are distinguished from APF pilots and the summary is available in [a pandamon page](https://bigpanda.cern.ch/jobs/?schedulerid=harvester-cern_cloud). A couple of CondorCE and CreamCE PQs in Aisa, EU and US should be tried before going through all PQs. The same pilot wrapper is used both for all PQs, i.e., no special wrapper for US.  
-#### Resutls
-To be done. 
+#### Results
+To be done.
