@@ -22,7 +22,7 @@ Done at CERN-PROD-DEV_UCORE (Feb 2018).  Multiple flavors of pilots were submitt
 #### Goals
 To confirm UPS works properly and to see if harvester can automatically discover a proper queue limit. 
 #### Preparation
-A new UCORE PQ will be created at SWT2 or somewhere where only harvester submits pilots. Existing PQs will be set offline to let UPS manage all CPU resources.
+A new UCORE PQ will be created at SWT2 or somewhere, where gradually harvester pilot submission rate will be increased. Eventually, existing PQs will be set offline to let UPS manage all CPU resources.
 #### Results  
 To be done
 
