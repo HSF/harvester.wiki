@@ -84,4 +84,26 @@ or
 ```sh
 $ kill `cat $PWD/tmp.pid`  
 ```
+----
+
+## Error propagation
+### Payloads
+Payloads can report errors to Panda by adding 'pilotErrorCode', 'pilotErrorDiag', 'exeErrorCode', and 'exeErrorDiag'
+in the `workerAttributesFile`, which is explained in [this section](https://github.com/PanDAWMS/panda-harvester/wiki/Plugins-and-Agents-descriptions#update-jobs), or something equivalent for each messenger plugin.
+
+### Plugins
+Plugins can report errors in their methods by calling
+```python
+from pandaharvester.harvestercore.pilot_errors import PilotErrors
+jobSpec.set_pilot_error(PilotErrors.ERR_XYZ, diagnostic_message)
+```
+if those methods take JobSpec or a lost of JobSpecs, or
+```python
+workSpec.set_pilot_error(PilotErrors.ERR_XYZ, diagnostic_message)
+```
+if those methods take WorkSpec or a lost of WorkSpecs,
+where `ERR_XYZ` is an error code defined in the [PilotErrors](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/pilot_errors.py) class and `diagnostic_message`
+is a string of a diagnostic message. 
+
+
    
