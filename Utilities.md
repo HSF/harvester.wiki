@@ -88,7 +88,7 @@ $ kill `cat $PWD/tmp.pid`
 
 ## Error propagation
 ### Payloads
-Payloads can report errors to Panda by adding 'pilotErrorCode', 'pilotErrorDiag', 'exeErrorCode', and 'exeErrorDiag'
+Payloads can report errors by adding 'pilotErrorCode', 'pilotErrorDiag', 'exeErrorCode', and 'exeErrorDiag'
 in the `workerAttributesFile`, which is explained in [this section](https://github.com/PanDAWMS/panda-harvester/wiki/Plugins-and-Agents-descriptions#update-jobs), or something equivalent for each messenger plugin.
 
 ### Plugins
