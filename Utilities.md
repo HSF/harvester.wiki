@@ -103,7 +103,8 @@ workSpec.set_pilot_error(PilotErrors.ERR_XYZ, diagnostic_message)
 ```
 if those methods take WorkSpec or a lost of WorkSpecs,
 where `ERR_XYZ` is an error code defined in the [PilotErrors](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/pilot_errors.py) class and `diagnostic_message`
-is a string of a diagnostic message. 
+is a string of a diagnostic message. If a pilot error is set to a WorkSpec, all JobSpecs associated to
+the WorkSpec inherit the pilot error unless they set own pilot errors. 
 
 
    
