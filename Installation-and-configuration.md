@@ -183,7 +183,7 @@ $ pip install --index-url=http://pypi.python.org/simple/ --trusted-host pypi.pyt
 ```sh
 $ cd harvester
 $ . bin/activate
-$ pip install --index-url=http://pypi.python.org/simple/ --trusted-host pypi.python.org rucio-clients
+$ pip install rucio-clients
 $ cat etc/rucio.cfg.atlas.client.template | grep -v ca_cert > etc/rucio.cfg
 $ echo "ca_cert = /etc/pki/tls/certs/CERN-bundle.pem" >> etc/rucio.cfg
 $ echo "auth_type = x509_proxy" >> etc/rucio.cfg
