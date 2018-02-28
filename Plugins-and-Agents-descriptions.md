@@ -366,9 +366,12 @@ Parameters for the plugin are as follows:
 
 | Name  | Description |
 | ------------- | ------------- |
-| templateFile  | The template file name to generate batch scripts. Placeholders in the template file like ${blah} is replaced to actual values when being submitted |
-| logDir  | The log directory for HTCondor log files | 
-| nProcesses  | The number of threads for each bulk submission |
-| nCorePerNode  | The number of cores per node. If omitted, queue or job setting is used  |
-| logBaseURL  | The base URL to access HTCondor log files remotely via http(s)
+| templateFile  | The path of template of SDF (submit description file of HTCondor). Placeholders in the template file like {blah} (python str.format placeholder) is replaced to actual values when being submitted. (default: None)|
+| logDir  | The log directory for HTCondor log files. (mandatory) | 
+| nProcesses  | The number of threads for each bulk submission. (default: 1) |
+| nCorePerNode  | The number of cores per node. If omitted, queue or job setting is used (default: None) |
+| logBaseURL  | The base URL to access HTCondor log files remotely. |
+| x509UserProxy  | The path of x509 proxy file to use. It will be used to substitute for the placeholder {x509UserProxy} in template SDF. (default: OS env $X509_USER_PROXY) |
+| useAtlasGridCE  | The boolean about whether to use ATLAS Grid CEs. If true, CE information will be automatically obtained from AGIS, and substitute for the placeholders in SDF template about CE {ceXXX}. Used in Harvester GRID commissioning. (default: false) |
+| CEtemplateDir | The path of the directory containing SDF template files for different flavors of CEs (Now arc-ce.sdf, cream-ce.sdf, htcondor-ce.sdf). Only works if templateFile is omitted AND useAtlasGridCE is true. If working, harvester chooses the SDF template of corresponding filename under the directory for condor submission. (default: None)  |
  
