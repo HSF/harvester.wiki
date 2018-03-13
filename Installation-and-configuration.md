@@ -241,9 +241,7 @@ $ supervisorctl shutdown
 Harvester is automatically stopped when supervisord is stopped.
 
 ### High-performance configuration
-It is possible to configure harvester instances with more powerful database backend (MariaDB) and multi-processing
-based on Apache+WSGI. Note that Apache is used to launch multiple harvester processes, so you don't have
-to use apache messengers for communication between harvester and workers unless that is needed.
+It is possible to configure harvester instances with more powerful database backend (MariaDB) and multi-processing based on Apache+WSGI (or uWSGI). Note that Apache is used to launch multiple harvester processes, so you don't have to use apache messengers for communication between harvester and workers unless that is needed.
 
 #### MariaDB setup
 First you need to make the HARVESTER database and the harvester account on MariaDB. E.g.  
@@ -270,18 +268,8 @@ Harvester uses mysql-connector to access to MariaDB.
 $ pip install https://dev.mysql.com/get/Downloads/Connector-Python/mysql-connector-python-2.1.6.tar.gz
 ```
 
-#### Apache setup
-First, make sure that httpd and mod_wsgi are installed on your node.
-An example of the httpd config file is available at etc/panda/panda_harvester-httpd.conf.rpmnew.template
-which needs to be renamed to panda_harvester-httpd.conf before being edited. `User` and `Group` need to be modified at least. In the httpd.conf there is a string like
-```
-   WSGIDaemonProcess pandahvst_daemon processes=2 threads=2 home=${VIRTUAL_ENV}
-```
-which defines the number of processes and the number of threads in each process. Those
-numbers may be increased if necessary.
+The following changes are required in panda_harvester.cfg:
 
-#### Changes to panda_harvester.cfg
-The following changes are required in panda_harvester.cfg 
 ```
 [db]
 # engine sqlite or mariadb
@@ -295,6 +283,18 @@ schema = HARVESTER
 ```
 where `engine` should be set to **mariadb** and `password` should be changed accordingly. 
 
+#### Apache setup
+First, make sure that httpd and mod_wsgi are installed on your node.
+An example of the httpd config file is available at etc/panda/panda_harvester-httpd.conf.rpmnew.template
+which needs to be renamed to panda_harvester-httpd.conf before being edited. `User` and `Group` need to be modified at least. In the httpd.conf there is a string like
+```
+   WSGIDaemonProcess pandahvst_daemon processes=2 threads=2 home=${VIRTUAL_ENV}
+```
+which defines the number of processes and the number of threads in each process. Those
+numbers may be increased if necessary.
+
+The following changes are required in panda_harvester.cfg:
+
 ```
 [frontend]
 # type
@@ -303,7 +303,7 @@ type = apache
 where `type` should be set to **apache**. Note that the port number for apache is defined in
 panda_harvester-httpd.conf.
 
-#### How to start/stop harvester
+##### How to start/stop harvester
 Use panda_harvester-apachectl to start or stop harvester. An example of apachectl is available at
 etc/rc.d/init.d/panda_harvester-apachectl.rpmnew.template. You need change
 `VIRTUAL_ENV` in the script and rename it to panda_harvester-apachectl. Then  
@@ -311,11 +311,86 @@ etc/rc.d/init.d/panda_harvester-apachectl.rpmnew.template. You need change
 $ etc/rc.d/init.d/panda_harvester-apachectl start
 $ etc/rc.d/init.d/panda_harvester-apachectl stop
 ```
-To test,
+##### To test Apache messenger
 ```sh
 $ curl http://localhost:26080/entry -H "Content-Type: application/json" -d '{"methodName":"test", "workerID":123, "data":"none"}'
 ```
 it will receive a message like 'workerID=123 not found in DB'. 
+
+#### uWSGI setup
+Another option for multi-processing is uWSGI.
+
+Install uwsgi in the same python environment of harvester:
+```sh
+$ pip install uwsgi
+```
+
+##### How to start/stop harvester
+A template of the service script is available at etc/rc.d/init.d/panda_harvester-uwsgi.rpmnew.template for easy start. Copy the template to new file named etc/rc.d/init.d/panda_harvester-uwsgi. In the CONFIGURATION SECTION, `userName`, `groupName`, `VIRTUAL_ENV`, `LOG_DIR` need to be modified at least. Other variables can be modified as well, say `nProcesses` and `nThreads` defines the number of processes and the number of threads in each process.
+
+Then, one can use this script to start, stop, or reload harvester:  
+```sh
+$ etc/rc.d/init.d/panda_harvester-uwsgi start
+$ etc/rc.d/init.d/panda_harvester-uwsgi stop
+$ etc/rc.d/init.d/panda_harvester-uwsgi reload
+```
+where reload can be used after harvester code or configurations (e.g. harvester.cfg) change.
+
+##### To use Apache messenger
+Apache messenger can also work when harvester running with uWSGI. Once can either let uWSGI spawn an http router process, or setup a frontend web/proxy/router service which can speak in uwsgi protocol (e.g. NGiNX, Apache).
+
+First, the following changes are required in panda_harvester.cfg:
+```
+[frontend]
+# type
+type = apache
+```
+where `type` should be set to **apache**. uWSGI will load apache messenger application after harvester restart. (Note that the port number here is ineffective in this case.)
+
+Next, if one wants the http router by uWSGI itself, the address setup of `httpRouter` is required in etc/rc.d/init.d/panda_harvester-uwsgi . For example:
+```
+httpRouter="127.0.0.1:25080"
+```
+This opens port 25080 on localhost.
+```
+httpRouter=":25080"
+```
+This opens port 25080 to everywhere.
+
+Then, stop and start harvester again with this script, and it's done.
+(Note that using this script to reload does not work here since its own uwsgi configuration changed.)
+
+On the other hand, if one wants http service opened on additional service, in etc/rc.d/init.d/panda_harvester-uwsgi the `httpRouter` must **not** be set. Instead, just configure one's frontend service to proxy or route to the socket uWSGI is running. For example, in etc/rc.d/init.d/panda_harvester-uwsgi say there is
+```
+uwsgiSocket="127.0.0.1:3334"
+```
+where uWSGI running with localhost:3334 open. Say if one has already set up the nginx service and wants a reverse proxy for harvester apache messenger, then just add the following directives in the nginx config
+```
+uwsgi_pass 127.0.0.1:3334;
+include *path_of_uwsgi_params*;
+```
+A complete nginx config may look like
+```
+server {
+  listen  8000;
+    server_name localhost;
+    charset utf-8;
+    access_log /var/log/nginx/app.net_access.log;
+    error_log /var/log/nginx/app.net_error.log;
+
+    location /entry {
+      uwsgi_pass  127.0.0.1:3334;
+      include     /opt/app/extras/uwsgi_params;
+    }
+}
+```
+Note the port nginx listening (8000 in example above) is defined in nginx config `listen` .
+
+Then reload nginx service, and it's done.
+
+
+Apache messenger testing approach: same as https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration/_edit#to-test-apache-messenger
+
 
 ### Remote configuration files
 It is possible to load system and/or queue configuration files via http/https. This is typically useful to have a centralized pool of configuration files, so that it is easy to see with which configuration each harvester instance is running. There are two environment variables *HARVESTER_INSTANCE_CONFIG_URL* and *HARVESTER_QUEUE_CONFIG_URL* to define URLs for system config and queue config files, respectively. If those variable are set, the harvester instance loads config files from those URLs and then overwrites parameters if they are specified in local config files. Sensitive information like database password should be stored only in local config files. System config files are read only when the harvester instance is launched, while queue config files are read every 10 min so that queue configuration can be dynamically changed during the instance is running. Note that remote queue config file is periodically cached in the database by Cacher which automatically gets started when the harvester instance is launched, so you don't have to do anything manually. However, when you edit remote queue config file and then want to run some unit tests which don't run Cacher, you have to manually cache it using cacherTest.py.
