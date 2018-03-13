@@ -378,14 +378,12 @@ server {
     access_log /var/log/nginx/app.net_access.log;
     error_log /var/log/nginx/app.net_error.log;
 
-    location /entry {
+    location /harvester {
       uwsgi_pass  127.0.0.1:3334;
       include     /opt/app/extras/uwsgi_params;
     }
 }
 ```
-Note the port nginx listening (8000 in example above) is defined in nginx config `listen` .
-
 Then reload nginx service, and it's done.
 
 
