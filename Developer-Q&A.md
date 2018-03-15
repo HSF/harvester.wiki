@@ -70,3 +70,11 @@ to the `xyz` section. [Here](https://github.com/PanDAWMS/panda-harvester/blob/ma
 
 #### How to convert a resource specific Panda Queue to a pseudo Panda Queue to work with unified Panda Queue + pull
 > The name of a pseudo Panda Queues is composed of the name of the unified Panda Queue and the name of the resource type concatenated with a slash. For example, FZK-LCG2/MCORE. Currently 4 resource types are defined such as SCORE, SCORE_HIMEM, MCORE, and MCORE_HIMEM. In the pull mode, harvester works with pseudo Panda Queues,  which means that harvester has 4 pseudo queues for each unified Panda Queue and submits workers for each pseudo queue. Plugins should be aware that names of unified Panda Queues need to be used when retrieving data from the information system. Also names of unified Panda Queues need to be used as argument for the -s option of pilot.py and resource types need to be set as -R \<resourceType\> when getting jobs from Panda.
+
+#### CPU load with ManyToOne workflow is too high
+> You should check log files of monitor and propagator agents since generally they are busy. For example, if you see something like 
+```
+2018-03-14 10:45:16,092 panda.log.propagator: DEBUG    run <id=140637210924800> done : took 230.705 sec
+2018-03-14 10:46:06,828 panda.log.propagator: DEBUG    run <id=140637219317504> done : took 226.866 sec
+```
+in the propagator's log, this means that propagator took ~230 sec to process a single cycle. You need to have a larger lockInterval than 230 sec, to prevent another thread from picking the same jobs during a thread is processing them. Concerning lockInterval, see [this section](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#lockinterval-xyzinterval-and-maxjobsxyz). At the same time, you may consider to decrease the number of jobs per cycle, decrease the sleep interval, or increase the number of threads. 
