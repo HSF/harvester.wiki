@@ -87,6 +87,13 @@ mailUser = LifaYHRt5Q/KIfmlALNmvvRA2lcPDlAE3Cfw==
 ```
 Note that if you change the passphrase you need to get new encrypted strings again.
 
+----
+
+### Sweeper
+The agent to kill or cleanup workers through plugins. Each plugin provides concrete actions like sending the kill command to the batch system and deleting working directories from a shared file system. The kill action is triggered when harvester received commands from Panda or workers request to kill themselves through messenger.
+The cleanup action is triggered for each worker after the worker sits in a final status for a certain period. The period can be set for each status in the `sweeper` section in panda_harvester.cfg. There are four parameters; keepFinished for finished workers, keepFailed for failed workers, keepCancelled for cancelled workers, and keepMissed for missed workers. For example, keepFinished=24 means that leftovers of a worker such as working directory is kept for 24 hours after the worker goes to finished.
+
+
 -----
 
 ## Plugins
