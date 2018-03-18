@@ -58,7 +58,8 @@ Name | Description
 --- | --- 
 master.uname | User name of the daemon process
 master.gname | Group name of the daemon process
-db.database_filename | Filename of the local database
+db.database_filename | Filename of the local database. Note that sqlite doesn't like NAS
+db.engine | database engine : sqlite or mariadb
 db.verbose | Set True to dump all SQL queries in the log file
 pandacon.ca_cert | CERN CA certificate file
 pandacon.cert_file | A grid proxy file to access the panda server
