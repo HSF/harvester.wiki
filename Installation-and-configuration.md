@@ -329,6 +329,8 @@ $ pip install uwsgi
 ##### How to start/stop harvester
 A template of the service script is available at etc/rc.d/init.d/panda_harvester-uwsgi.rpmnew.template for easy start. Copy the template to new file named etc/rc.d/init.d/panda_harvester-uwsgi. In the CONFIGURATION SECTION, `userName`, `groupName`, `VIRTUAL_ENV`, `LOG_DIR` need to be modified at least. Other variables can be modified as well, say `nProcesses` and `nThreads` defines the number of processes and the number of threads in each process.
 
+Also, there is option to run uWSGI with an independent configuration file for more configuration flexibility: One can uncomment the line of `uwsgiConfig` In the CONFIGURATION SECTION and set it to be the path of the uWSGI ini configuration file (filename must end in extension ".ini"). A template of uWSGI ini configuration file is available at etc/panda/panda_harvester-uwsgi.ini.rpmnew.template -- one can copy it to etc/panda/panda_harvester-uwsgi.ini (it should be functional before any modification).
+
 Then, one can use this script to start, stop, or reload harvester:  
 ```sh
 $ etc/rc.d/init.d/panda_harvester-uwsgi start
