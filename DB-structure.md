@@ -139,6 +139,9 @@ The table to register harvester instances.
 | STARTTIME | DATE | Start time |
 | OWNER | VARCHAR2(100) | Owner of the instance |
 | HOSTNAME | VARCHAR2(100) | Hostname where the instance is running |
+| LASTUPDATE | DATE | Set when the record is updated |
+| SW_VERSION | VARCHAR2(50) | Software version |
+| COMMIT_STAMP | VARCHAR2(100) | Commit stamp in the repository |
 
 ### Harvester_Workers 
 The table for workers submitted by harvesters.
@@ -161,7 +164,10 @@ The table for workers submitted by harvesters.
 | STDOUT |  VARCHAR2(250) | URL for stdout |
 | STDERR |  VARCHAR2(250) | URL for stderr |
 | BATCHLOG |  VARCHAR2(250) | URL for batch log | 
-
+| RESOURCETYPE | VARCHAR2(56) | Resource type |
+| NATIVEEXITCODE | NUMBER(7) | Exit code in the underlying system |
+| NATIVESTATUS | VARCHAR2(80) | Status in the underlying system |
+| DIAGMESSAGE | VARCHAR2(500) | Error diagnostics |
 
 ### Harvester_Rel_Jobs_Workers
 The table for relationship between jobs and workers.
