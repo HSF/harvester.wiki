@@ -1,5 +1,5 @@
 Although the HEAD version of the master brach should always be deployable, the master branch is tagged to make deployment and operation easier in wide collaboration.
-It is tagged just before adding significant changes which break backward compatibilities, such as adding new tables and/or columns to the DB, changing or adding new attributes to the config file.  Note that bug fixes or adding new plugins wouldn't make new tags since generally they keep backward compatibilities. The versioning string is composed of 'v' and 3 digits like v1.2.3.
+It is tagged just before adding significant changes which break backward compatibilities, such as adding new tables and/or columns to the DB, changing or adding new attributes to the config file.  Note that bug fixes or adding new plugins wouldn't make new tags since generally they keep backward compatibilities. The versioning string is composed of 'v' and 3 digits like v1.2.3. You can find all releases in [this page](https://github.com/PanDAWMS/panda-harvester/releases).
 
 Tags will help to find commits which can be safely merged or rebased. For example, if you have
 
