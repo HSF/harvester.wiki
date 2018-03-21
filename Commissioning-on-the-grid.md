@@ -42,4 +42,4 @@ Completed in the middle of Mar 2018. All types of CEs work fine except GT5 CEs w
 #### Goals
 To establish migration procedures to Harvester from APF.
 #### Results
-Started at BNL on 20th Mar.
+Started at BNL on 20th Mar 2018.
