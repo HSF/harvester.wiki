@@ -1,10 +1,10 @@
-## Running with debugger
-It is possible to launch a debugger after harvester gets started. You need to define on which port the debugger listens in the `master` section in panda_harvester.cfg.
+## Using debugger
+It is possible to launch a debugger while harvester is running. First you need to define on which port the debugger listens in the `master` section in panda_harvester.cfg.
 ```sh
 # port number of debugger
 debugger_port = 19550
 ```
-You can enter the debugger by sending a signal.
+You can enter the debugger by sending a signal to a running harvester process.
 ```
 $ kill -USR1 `cat $PWD/tmp.pid`
 ```
