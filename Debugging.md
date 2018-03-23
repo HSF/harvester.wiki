@@ -4,11 +4,11 @@ It is possible to launch a debugger after harvester gets started. You need to de
 # port number of debugger
 debugger_port = 19550
 ```
-First you need to send a signal to enter the debugger.
+You can enter the debugger by sending a signal.
 ```
 $ kill -USR1 `cat $PWD/tmp.pid`
 ```
-where you need to use your pid file to get the correct process ID. Back to the shell then you can connect to the debugger using the following code snippet.
+where you need to use your pid file to get the correct process ID. Back to the shell, you can then connect to the debugger using the following code snippet.
 ```py
 from trepan import client
 client.start_client({'HOST': '127.0.0.1', 'open': True, 'PORT':19550, 'IO': 'TCP'})
@@ -25,7 +25,7 @@ R=> None
 (trepan2*)
 ```
 
-In the trepan prompt, you can interactively see threads, frames, backtrace, etc. All debug commands are explained in the [trepan's page](http://python2-trepan.readthedocs.io/en/latest/).
+In the trepan prompt, now you can interactively see threads, frames, backtrace, etc. All debug commands are explained in the [trepan's page](http://python2-trepan.readthedocs.io/en/latest/).
 
 ```sh
 (trepan2*) info threads
@@ -56,7 +56,7 @@ R=> None
      called from file '/mnt/tmaeno/harvester/lib/python2.7/site-packages/pandaharvester/harvestercore/core_utils.py' at line 96
 ...
 ```
-To exit from the debugger, Ctl-C. Once the debugger gets started, it replaces signal handlers. You have to kill -9 the harvester process to stop it. 
+To exit from the debugger, Ctl-C. Once the debugger gets started, signal handlers are replaced and thus you have to kill -9 to stop the harvester process. 
 
 ## Profiling
 Harvester support statistic, deterministic, or thread-aware profiling. Statistic profiling is done with python's standard profilers, while deterministic or thread-aware profiling is done with the [pprofile](https://pypi.python.org/pypi/pprofile) package which needs to be installed using pip:
