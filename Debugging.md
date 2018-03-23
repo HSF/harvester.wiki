@@ -25,7 +25,7 @@ R=> None
 (trepan2*)
 ```
 
-In the trepan prompt, now you can interactively see threads, frames, backtrace, etc. All debug commands are explained in the [trepan's page](http://python2-trepan.readthedocs.io/en/latest/).
+Now you can interactively see threads, frames, backtrace, and so on, in the trepan prompt. All debug commands are explained in the [trepan's page](http://python2-trepan.readthedocs.io/en/latest/).
 
 ```sh
 (trepan2*) info threads
