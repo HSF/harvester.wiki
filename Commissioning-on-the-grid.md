@@ -18,16 +18,6 @@ Done at CERN-PROD-DEV_UCORE (Feb 2018).  Multiple flavors of pilots were submitt
 
 ----
 
-### Testing UPS at a large site
-#### Goals
-To confirm UPS works properly and to see if harvester can automatically discover a proper queue limit. 
-#### Preparation
-A new UCORE PQ will be created at SWT2 or somewhere, where gradually harvester pilot submission rate will be increased. Eventually, existing PQs will be set offline to let UPS manage all CPU resources.
-#### Results  
-To be done
-
-----
-
 ### Running a harvester with hundreds of PQs
 #### Goals
 To see if there is a performance issue in the harvester instance and to check if pilots are automatically submitted with proper attributes to each PQ without any manual intervention.
@@ -47,3 +37,21 @@ To setup one more harvester node to avoid single point of failure.
 [Job monitoring](https://bigpanda.cern.ch/jobs/?schedulerid=harvester-cern_cloud) and [Harvester monitoring](https://bigpanda.cern.ch/harvestertest). The latter is under development.
 #### Results
 Started at BNL on 20th Mar 2018. One harvester instance feeding pilots+jobs to BNL_PROD with PUSH to avoid empty pilots, while 4 APFs feeding pilots with PULL to the same PQ. It was confirmed on 27th Mar that harvester was running 800 jobs while APFs are running 900 jobs. Some jobs failed with _Condor HoldReason: CE job in status 1 put on hold by SYSTEM_PERIODIC_HOLD due to non-existent route or entry in JOB_ROUTER_ENTRIES. ; Condor RemoveReason: via condor_rm (by user atlpan)_ since they were HELD for 6 hours and then got killed, but this kind of failure will disappear once the PQ is changed to use PULL. After that, it was decided to have a separate PQ, sharing the same slots allocation with BNL_PROD, which is served only by harvester. TBD: UPS or PULL for the PQ to avoid empty pilots.
+
+----
+
+### Testing UPS at a large site
+#### Goals
+To confirm UPS works properly and to see if harvester can automatically discover a proper queue limit. 
+#### Preparation
+A new UCORE PQ will be created somewhere, where gradually harvester pilot submission rate will be increased. Eventually, existing PQs will be set offline to let UPS manage all CPU resources.
+#### Results  
+To be done
+
+---
+
+### Migration of all PULL PQs to Harvester
+#### Goals
+Full migration from APF to harvester
+#### Results
+To be done.
