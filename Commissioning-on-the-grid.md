@@ -52,6 +52,6 @@ To be done
 
 ### Migration of all PULL PQs to Harvester
 #### Goals
-Full migration from APF to harvester
+Full migration to harvester for PULL PQs which are served by APF now.
 #### Results
 To be done.
