@@ -56,7 +56,9 @@ R=> None
      called from file '/mnt/tmaeno/harvester/lib/python2.7/site-packages/pandaharvester/harvestercore/core_utils.py' at line 96
 ...
 ```
-Use Ctrl + C, to exit from the debugger. Once the debugger gets started, signal handlers are replaced and thus you have to kill -9 to stop the harvester process. 
+Use Ctrl + C, to exit from the debugger. Once the debugger gets started, signal handlers are replaced and thus you have to kill -9 to stop the harvester process.
+
+If gdb and python debugging extensions are available on your system, you can do the same using gdb as explained in [this page](https://wiki.python.org/moin/DebuggingWithGdb).
 
 ## Profiling
 Harvester support statistic, deterministic, or thread-aware profiling. Statistic profiling is done with python's standard profilers, while deterministic or thread-aware profiling is done with the [pprofile](https://pypi.python.org/pypi/pprofile) package which needs to be installed using pip:
