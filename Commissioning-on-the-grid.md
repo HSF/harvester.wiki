@@ -34,7 +34,7 @@ To establish migration procedures to Harvester from APF. To keep enough number o
 #### Preparation
 To setup one more harvester node to avoid single point of failure.
 #### Monitoring
-[Job monitoring](https://bigpanda.cern.ch/jobs/?schedulerid=harvester-cern_cloud) and [Harvester monitoring](https://bigpanda.cern.ch/harvestertest). The latter is under development.
+[Job monitoring](https://bigpanda.cern.ch/jobs/?schedulerid=harvester-cern_cloud), [Harvester monitoring](https://bigpanda.cern.ch/harvestertest), and [Node monitoring](https://meter.cern.ch/public/_plugin/kibana/#/dashboard/elasticsearch/Metrics:%20Host?query=@fields.entity:aipanda170). Harvester monitoring is under development.
 #### Results
 Started at BNL on 20th Mar 2018. One harvester instance feeding pilots+jobs to BNL_PROD with PUSH to avoid empty pilots, while 4 APFs feeding pilots with PULL to the same PQ. It was confirmed on 27th Mar that harvester was running 800 jobs while APFs are running 900 jobs. Some jobs failed with _Condor HoldReason: CE job in status 1 put on hold by SYSTEM_PERIODIC_HOLD due to non-existent route or entry in JOB_ROUTER_ENTRIES. ; Condor RemoveReason: via condor_rm (by user atlpan)_ since they were HELD for 6 hours and then got killed, but this kind of failure will disappear once the PQ is changed to use PULL. After that, it was decided to have a separate PQ, sharing the same slots allocation with BNL_PROD, which is served only by harvester. TBD: UPS or PULL for the PQ to avoid empty pilots.
 
