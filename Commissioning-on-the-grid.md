@@ -44,7 +44,7 @@ Started at BNL on 20th Mar 2018. One harvester instance feeding pilots+jobs to B
 #### Goals
 To confirm UPS works properly and to see if harvester can automatically discover a proper queue limit. 
 #### Preparation
-A new UCORE PQ will be created somewhere, where gradually harvester pilot submission rate will be increased. Eventually, existing PQs will be set offline to let UPS manage all CPU resources.
+A new UCORE PQ will be created somewhere, where gradually harvester pilot submission rate will be increased. Eventually, existing PQs will be set offline to let UPS manage all CPU resources. The underlying batch system needs to be reconfigured if necessary. 
 #### Results  
 To be done
 
