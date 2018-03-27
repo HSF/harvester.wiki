@@ -1,4 +1,4 @@
-This page describes commissioning efforts on the grid.
+This page describes commissioning efforts on the grid with HTCondor plugins which use Condor-C to feed pilots to HTCondor, Cream and ARC CEs. 
 
 ### Running a few thousands of workers on a single Panda queue (PQ)
 #### Goal
@@ -39,7 +39,11 @@ Completed in the middle of Mar 2018. All types of CEs work fine except GT5 CEs w
 ----
 
 ### Switching a big site to Harvester from APF
-#### Goals
-To establish migration procedures to Harvester from APF.
+#### Goal
+To establish migration procedures to Harvester from APF. To keep enough number of running jobs at the site. To check performance of harvester instance such as CPU and memory usage, stability and robustness of the service.
+#### Preparation
+To setup one more harvester node to avoid single point of failure.
+#### Monitoring
+[Job monitoring](https://bigpanda.cern.ch/jobs/?schedulerid=harvester-cern_cloud) and [Harvester monitoring](https://bigpanda.cern.ch/harvestertest). The latter is under development.
 #### Results
-Started at BNL on 20th Mar 2018.
+Started at BNL on 20th Mar 2018. One harvester instance was feeding pilots+jobs to BNL_PROD with PUSH to avoid empty pilots, while 4 APFs were feeding pilots with PULL to the same PQ. It was confirmed on 27th Mar that harvester was running 800 jobs while APFs are running 900 jobs. Some jobs failed with "Condor HoldReason: CE job in status 1 put on hold by SYSTEM_PERIODIC_HOLD due to non-existent route or entry in JOB_ROUTER_ENTRIES. ; Condor RemoveReason: via condor_rm (by user atlpan)" since they were HELD for 6 hours and then got killed, but this kind of failure will disappear once the PQ is changed to use PULL. After that, it was decided to have a separate PQ, sharing the same slots allocation with BNL_PROD, which is served only by harvester. TBD: UPS or PULL for the PQ to avoid empty pilots.
