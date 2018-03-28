@@ -228,6 +228,7 @@ Dialog messages from harvester instances.
 | --- | --- | --- |
 | HARVESTER_ID | NOT NULL VARCHAR2(50) | Identifier of the target harvester instance |
 | DIAGID	| NOT NULL NUMBER(11) | Serial number of the message |
+| MODULENAME |  VARCHAR2(100) | The module name which sent the message |
 | IDENTIFIER |	VARCHAR2(100) | Identifier of the message if any |
 | CREATIONTIME | DATE | Timestamp when the message is sent |
 | MESSAGELEVEL | VARCHAR2(10) | Message level |
