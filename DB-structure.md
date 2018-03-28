@@ -231,4 +231,4 @@ Dialog messages from harvester instances.
 | IDENTIFIER |	VARCHAR2(100) | Identifier of the message if any |
 | CREATIONTIME | DATE | Timestamp when the message is sent |
 | MESSAGELEVEL | VARCHAR2(10) | Message level |
-| DIAGMESSAGE | VARCHAR2(500) | Message contents |
+| DIAGMESSAGE | VARCHAR2(500) | Dialog message |
