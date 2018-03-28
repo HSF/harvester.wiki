@@ -219,3 +219,16 @@ Exclusive locks to send commands to harvester.
 | COMMAND | NOT NULL VARCHAR2(200) | Command string |
 | LOCKEDTIME | DATE | Timestamp when the command is locked |
 | LOCKEDBY | VARCHAR2(40) | Process name which locks the command |
+
+
+### Harvester_Dialogs
+Dialog messages from harvester instances.  
+
+| Name  | Type | Description |
+| --- | --- | --- |
+| HARVESTER_ID | NOT NULL VARCHAR2(50) | Identifier of the target harvester instance |
+| DIAGID	| NOT NULL NUMBER(11) | Serial number of the message |
+| IDENTIFIER |	VARCHAR2(100) | Identifier of the message if any |
+| CREATIONTIME | DATE | Timestamp when the message is sent |
+| MESSAGELEVEL | VARCHAR2(10) | Message level |
+| DIAGMESSAGE | VARCHAR2(500) | Message contents |
