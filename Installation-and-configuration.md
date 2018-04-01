@@ -125,7 +125,10 @@ Here is the list of queue attributes.
 Name | Description  
 --- | --- 
 prodSourceLabel | Source label of the queue. _managed_ for production
-nQueueLimitJob | The max number of jobs pre-fetched and queued, i.e. jobs in starting state
+nQueueLimitJob | The max number of jobs pre-fetched and queued, i.e. jobs in starting state. This attribute is ignored if nQueueLimitJobRatio is used. See [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Plugins-and-Agents-descriptions#jobfetcher) for the details
+nQueueLimitJobRatio | The target ration of the number of starting jobs to the number of running jobs. See [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Plugins-and-Agents-descriptions#jobfetcher) for the details
+nQueueLimitJobMax | Supplemental attribute for nQueueLimitJobRatio to define the upper limit on the number of starting jobs. See [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Plugins-and-Agents-descriptions#jobfetcher) for the details
+nQueueLimitJobMin | Supplemental attribute for nQueueLimitJobRatio to define the lower limit on the number of starting jobs. See [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Plugins-and-Agents-descriptions#jobfetcher) for the details
 nQueueLimitWorker | The max number of workers queued in the batch system, i.e. workers in submitted, pending, or idle state
 maxWorkers | The max number of workers. maxWorkers-nQueueLimitWorker is the number of running workers
 maxNewWorkersPerCycle | The max number of workers which can be submitted in a single submission cycle. 0 by default to be unlimited
