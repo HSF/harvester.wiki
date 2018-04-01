@@ -105,6 +105,6 @@ the WorkSpec inherit the pilot error unless they set own pilot errors.
 <br>
 
 ## Pilot closed
-JobSpec and WorkSpec have the `set_pilot_closed()` method to send jobs into **closed** state instead of **failed** state in the pandaDB. This is typically useful to exclude harmless jobs from accounting, e.g. jobs which were prefetched but were then released since CPU slots were unavailable. Once set_pilot_closed() is called for a WorkSpec, set_pilot_closed() is automatically called for all JobSpecs associated to the WorkSpec. 
+JobSpec and WorkSpec have the `set_pilot_closed()` method to report jobs as **closed** instead of **failed** to PanDA. This is typically useful to exclude harmless jobs from accounting, e.g. jobs which were prefetched but were then released since CPU slots were unavailable. Once set_pilot_closed() is called for a WorkSpec, set_pilot_closed() is automatically called for all JobSpecs associated to the WorkSpec. 
 
    
