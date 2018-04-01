@@ -56,7 +56,9 @@ This method releases the lock for an object, so that another thread can take the
 If multiple jobs are fetched and they use the same input files, preparatory triggers stage-in only for the first job while keeping the others on hold until input files are successfully transferred. First, file status is set to `to_prepare` for the first job and `preparing` doe the other jobs. Once the check_status method of preparator plugin returns True for a job, file status is changed to `ready`. If the file status changes from `preparing` it inherits the grouping information, which is explained in the above section, of the first job.
 
 <br>
+
 ---
+
 <br>
 
 ## Logging
@@ -71,7 +73,9 @@ rotating_max_size | Rotation happens when the file size (in MB) is about to be e
 rotating_interval | Rotation interval in hours. Effective only when rotating_policy=time. 24 by default.
 
 <br>
+
 ---
+
 <br>
 
 ## Error reporting
@@ -95,7 +99,9 @@ is a string of a diagnostic message. If a pilot error is set to a WorkSpec, all 
 the WorkSpec inherit the pilot error unless they set own pilot errors. 
 
 <br>
+
 ---
+
 <br>
 
 ## Pilot closed
