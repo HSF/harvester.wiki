@@ -96,7 +96,7 @@ The cleanup action is triggered for each worker after the worker sits in a final
 -----
 
 ### JobFetcher
-The agent to fetch jobs. Each queue can set `nQueueLimitJob` or `nQueueLimitJobRatio` to define how many jobs are prefetched. `nQueueLimitJob` statically defines the maximum number of jobs in starting state (nStarting) for the queue, so that jobs are prefetched until the number of starting jobs exceeds or is equal to `nQueueLimitJob`. On the other hand, nStarting is dynamically defined and `nQueueLimitJob` is ignored if `nQueueLimitJobRatio` is used, which works together with `nQueueLimitJobMax` and `nQueueLimitJobMin`. `nQueueLimitJobRatio` is the target ratio of nStarting to the number of running jobs as a percent. nStarting is not less than `nQueueLimitJobMin` which is 1 by default, and is not more than `nQueueLimitJobMax` if it is defined.
+The agent to fetch jobs. Each queue can set `nQueueLimitJob` or `nQueueLimitJobRatio` to define how many jobs are prefetched. `nQueueLimitJob` statically defines the maximum number of jobs in starting state (nStarting) for the queue, so that jobs are prefetched until the number of starting jobs exceeds or is equal to `nQueueLimitJob`. On the other hand, nStarting is dynamically defined and `nQueueLimitJob` is ignored if `nQueueLimitJobRatio` is used, which works together with `nQueueLimitJobMax` and `nQueueLimitJobMin`. `nQueueLimitJobRatio` is the target ratio of nStarting to the number of running jobs (nRunning) as a percent. nQueueLimitJobRatio=100 if nStarting:nRunning = 1:1. nStarting is not less than `nQueueLimitJobMin` which is 1 by default, and is not more than `nQueueLimitJobMax` if it is defined.
 
 -----
 
