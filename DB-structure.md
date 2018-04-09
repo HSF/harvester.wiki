@@ -168,6 +168,8 @@ The table for workers submitted by harvesters.
 | NATIVEEXITCODE | NUMBER(7) | Exit code in the underlying system |
 | NATIVESTATUS | VARCHAR2(80) | Status in the underlying system |
 | DIAGMESSAGE | VARCHAR2(500) | Error diagnostics |
+| COMPUTINGELEMENT | VARCHAR2(128) | Gateway of the batch system |
+| nJOBS | NUMBER(6) | The number of associated jobs |
 
 ### Harvester_Rel_Jobs_Workers
 The table for relationship between jobs and workers.
