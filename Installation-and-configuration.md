@@ -1,9 +1,10 @@
+## Requirements
+Python 2.7 or higher. sqlite3 3.7.0 or higher if the database backend is sqlite3.
+
 ## Installation
-Harvester can be installed with or without root privilege.
+Harvester can be installed without root privilege.
 
-### With root privilege
-
-### Without root privilege
+### Installation procedures
 ```sh
 # # setup virtual environment (N.B. if your system supports conda instead of virtualenv see "How to use conda" in the Misc section) 
 $ virtualenv harvester # or python -m venv harvester (for python 3)
