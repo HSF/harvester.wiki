@@ -259,7 +259,18 @@ MariaDB > GRANT ALL PRIVILEGES ON HARVESTER.* TO 'harvester'@'localhost';
 ```
 
 Note that harvester tables are automatically made when the harvester instance gets started,
-so you don't have make them by yourself. Then edit /etc/my.cnf if need to optimize the database by yourself,
+so you don't have make them by yourself. Make sure that you don't have STRICT_TRANS_TABLES.
+```
+MariaDB [(none)]> SELECT REPLACE(@@SQL_MODE, ',', '\n');
++--------------------------------+
+| REPLACE(@@SQL_MODE, ',', '\n') |
++--------------------------------+
+|                                |
++--------------------------------+
+1 row in set (0.01 sec)
+```
+
+Then edit /etc/my.cnf if need to optimize the database by yourself,
 e.g., 
 
 ```
