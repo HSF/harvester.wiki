@@ -72,6 +72,8 @@ rotating_backup_count | How many old log files should be saved. Effective unless
 rotating_max_size | Rotation happens when the file size (in MB) is about to be exceeded. Effective only when rotating_policy=size. 1024 by default.
 rotating_interval | Rotation interval in hours. Effective only when rotating_policy=time. 24 by default.
 
+Also it is possible to set logging level for each logger in the `log_level` section in panda_harvester.cfg.
+
 <br>
 
 ---
