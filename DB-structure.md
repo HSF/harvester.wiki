@@ -235,3 +235,16 @@ Dialog messages from harvester instances.
 | CREATIONTIME | DATE | Timestamp when the message is sent |
 | MESSAGELEVEL | VARCHAR2(10) | Message level |
 | DIAGMESSAGE | VARCHAR2(500) | Dialog message |
+
+
+### Harvester_Slots
+The table for workload provisioning.
+
+| Name  | Type | Description |
+| --- | --- | --- |
+| PANDAQUEUENAME | NOT NULL VARCHAR2(128) | Panda Queue name |
+| GSHARE |  VARCHAR2(32) | Global share |
+| RESOURCETYPE |  VARCHAR2(56) | Resource type |
+| NUMSLOTS | NOT NULL NUMBER(11) | The number of slots |
+| MODIFICATIONTIME | NOT NULL DATE | When the record was updated |
+| EXPIRATIONTIME | DATE | When the record expires |
