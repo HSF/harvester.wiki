@@ -22,7 +22,7 @@ Development guides
 | [Development workflow](Development-workflow) |
 | [Tagging](Tagging) |
 
-Commissioning & Production
+Production
 | :--- |
 | [Condor experiences](Condor-plugin-troubleshooting) |
 | [Commissioning on the grid](Commissioning-on-the-grid) |
