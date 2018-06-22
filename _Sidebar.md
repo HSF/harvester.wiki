@@ -12,7 +12,7 @@ Developer pages
 | [DB structure](DB-structure) |
 | [State and sequence diagrams](State-and-sequence-diagrams) |
 | [Plugin API specifications](Plugin-API-specifications) |
-| [Plugins and Agents descriptions](Plugins-and-Agents-descriptions) |
+| [Agents and Plugins descriptions](Agents-and-Plugins-descriptions) |
 | [Plugin utilities](Utilities) |
 | [Workflows supported by harvester](Workflows) |
 | [Developer Q&A](Developer-Q&A) |
