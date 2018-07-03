@@ -47,4 +47,11 @@ This workflow works in combination with other workflows like OneToOne and ManyTo
 Note that with this workflow harvester submits vanilla payloads to the batch system. The payload needs a capability to switch runtime environment and run a new job on CPU.
 
 ### Many-to-1 with backfill mode
-The idea is to dynamically change the number of jobs per worker based on real-time information such as the number of free slots in the batch system at that time. For this, a worker maker needs to return a proper number like [dummy_dynamic_worker_maker](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterworkermaker/dummy_dynamic_worker_maker.py) for the `get_num_jobs_per_worker()` method. Then harvester picks up jobs accordingly, makes and submits workers. Probably it is good to set a queue config parameter, `maxNewWorkersPerCycle`, to 1, so that all jobs picked up by harvester are given to a single worker.        
+The idea is to dynamically change the number of jobs per worker based on real-time information such as the number of free slots in the batch system at that time. For this, a worker maker needs to return a proper number like [dummy_dynamic_worker_maker](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterworkermaker/dummy_dynamic_worker_maker.py) for the `get_num_jobs_per_worker()` method. Then harvester picks up jobs accordingly, makes and submits workers. Probably it is good to set a queue config parameter, `maxNewWorkersPerCycle`, to 1, so that all jobs picked up by harvester are given to a single worker.
+
+### Proactive job assignment
+The PanDA brokerage assigns jobs to PQs to keep (nAssignedJobs + nActivatedJobs) &#x2243; (nRunningJobs + nStartingJobs) &times; 2, where nRunningJobs = max(nRunningJobs, 20). This doesn't work well for spiky resources if nRunningJobs is so fluctuated. Each PQ can define the number of slots to address the issue using PanDA API
+```
+$ curl --capath $X509_CERT_DIR --cacert $X509_USER_PROXY --cert $X509_USER_PROXY http://pandaserver.cern.ch:25443/server/panda/setNumSlotsForWP?pandaQueueName=XYZ&numSlots=N(&gshare=blah)(&resourceType=blah)(&validPeriod=M)
+```
+The brokerage internally uses N as nRunningJobs = max(nRunningJobs, N) so that the PQ can get jobs even if there is not so many jobs running. When N=0, N is dynamically converted to nStartingJobs. The gshare and/or resourceType can be optionally specified when setting the number of slots. The validPeriod should be specified if the slots are available only in M days.       
