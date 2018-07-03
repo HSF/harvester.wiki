@@ -238,7 +238,7 @@ Dialog messages from harvester instances.
 
 
 ### Harvester_Slots
-The table for workload provisioning.
+The table defines the number of available slots at Panda Queues mainly for workload provisioning.
 
 | Name  | Type | Description |
 | --- | --- | --- |
