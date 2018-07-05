@@ -27,3 +27,4 @@ Production & commissioning
 | [Condor experiences](Condor-plugin-troubleshooting) |
 | [Commissioning on the grid](Commissioning-on-the-grid) |
 | [Production servers](Production-server-info) |
+| [GCE setup](GCE-setup-instruction) |
