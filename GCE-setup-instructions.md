@@ -1,0 +1,1 @@
+1. Setup the standard Harvester server following [the general instructions] in this Wiki(https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration)
