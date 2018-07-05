@@ -1,2 +1,0 @@
-1. Setup the standard Harvester server following [the general instructions](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration) in this Wiki
-2. Install and configure the [NGINX side service](https://github.com/PanDAWMS/panda-harvester/wiki/Production-server-info#nginx). The ports specified in the ngingx.conf template, **need to be accessible from GCE**.
