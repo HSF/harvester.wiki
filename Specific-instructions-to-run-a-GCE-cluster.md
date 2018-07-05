@@ -22,4 +22,16 @@ image = <URL to the CernVM4 image in your project>
 # harvester frontend
 harvester_frontend = your_server_name:nginx_listening_port
 ```
-1. Add the queue configuration for your queue in the [harvester queueconfig]()
+8. Add your queue configuration to the harvester queueconfig. One example for a cloud queue can be found [here](https://github.com/PanDAWMS/panda-harvester/blob/master/examples/panda_queueconfig_cloud.json). Pay attention to the submitter parameters **ram_per_core, disk_size and preemptible**, which are optional and can be used to tune your VMs.
+```
+...
+        "submitter": {
+			"name": "GoogleSubmitter",
+			"module": "pandaharvester.harvestersubmitter.cloud_google_submitter",
+			"logBaseURL": "https://aipanda011.cern.ch:25443/cache/",
+                        "ram_per_core": 4,
+                        "disk_size": 100,
+			"preemptible": true
+		},
+...
+```
