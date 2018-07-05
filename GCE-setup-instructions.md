@@ -1,1 +1,2 @@
 1. Setup the standard Harvester server following [the general instructions](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration) in this Wiki
+2. Install the [NGINX side service](https://github.com/PanDAWMS/panda-harvester/wiki/Production-server-info)
