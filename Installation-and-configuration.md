@@ -212,10 +212,9 @@ If your system supports conda instead of virtualenv, setup conda before using pi
 * For Cori@NERSC
 ```sh
 $ module load python
-$ conda create --name harvester python
 $ mkdir harvester
-$ cd harvester
-$ source activate harvester
+$ conda create -p ~/harvester python
+$ source activate ~/harvester
 ```
 
 ### Auto restart
