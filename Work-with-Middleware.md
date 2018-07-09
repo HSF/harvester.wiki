@@ -1,5 +1,5 @@
 ## Introduction
-It is possible to run a core-part of harvester on a local host and a peripheral-part on a remote host. This is typically useful to have a central harvester instance for multiple resources which have limited operational policies, e.g., HPCs where outbound network connections are forbidden, only ssh-access is allowed, and so on.
+It is possible to run a core-part of harvester on a local host and a peripheral-part on a remote host, separately. This is typically useful to have a central harvester instance for multiple resources which have limited operational policies, e.g., HPCs where outbound network connections are forbidden, only ssh-access is allowed, and so on.
 The following diagram shows normal sequence for an agent, a plugin, and a resource, 
 
 <img src="https://github.com/PanDAWMS/panda-harvester/blob/master/images/Seq_wo_MW.png" width="500"> 
