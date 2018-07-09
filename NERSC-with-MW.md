@@ -1,3 +1,8 @@
+<img src="https://github.com/PanDAWMS/panda-harvester/blob/master/images/Seq_wo_MW.png" width="500"> 
+
+<img src="https://github.com/PanDAWMS/panda-harvester/blob/master/images/Seq_with_MW.png" width="800"> 
+
+
 ```sh
 $ module load python/2.7-anaconda-4.4
 $ conda create -p ~/harvester python=2
