@@ -5,6 +5,7 @@ Getting started
 | [Installation and configuration](Installation-and-configuration) |
 | [Testing and running](Testing-and-running) |
 | [Debugging](Debugging) |
+| [Work with Middleware](Work-with-Middleware) |
 
 Developer pages
 | :--- |
