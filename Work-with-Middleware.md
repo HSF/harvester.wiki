@@ -67,18 +67,39 @@ $ python lib/python*/site-packages/pandaharvester/harvestertest/sshTunnelTest.py
 Next, you need to install harvester on the remote host. One of typical situations at HPCs is that only ssh-access is allowed to the remote host, no outbound network connection is allowed from the remote node, and thus pip cannot be used for harvester installation out of the box. For such a situation, harvester can be offline-installed. First you need to manually setup virtual env on the remote host if necessary. Here is an example with conda at NERSC/Cori.
  
 ```sh
+$ ssh remote_host
 $ module load python/2.7-anaconda-4.4
 $ conda create -p ~/harvester python=2
 ```
 
-Then you can install harvester to the remote host by running the following command **on the local host**.
+Then you can install harvester to the remote host by running the following command on **the local host**.
 
+```sh
+$ python lib/python*/site-packages/pandaharvester/harvesterscripts/remote_install.py --queueName=your_queue_name --remotePythonSetup "module load python/2.7-anaconda-4.4;source activate ~/harvester"
 ```
-$ python lib/python2.7/site-packages/pandaharvester/harvesterscripts/remote_install.py --queueName=PUSH_MODEL --remotePythonSetup "module load python/2.7-anaconda-4.4;source activate ~/harvester"
-```
+where `--remotePythonSetup` specifies how to setup python on the remote host. In this example, it loads python2.7 and goes into a virtual environment.
 
+Once harvester is installed to the remote node, you need to make panda_common.cfg and panda_harvester.cfg, and edit the former on **the remote node**.
+```sh
+$ ssh remote_host
+$ cd ~/harvester
+$ mv etc/sysconfig/panda_harvester.rpmnew.template  etc/sysconfig/panda_harvester
+$ mv etc/panda/panda_common.cfg.rpmnew.template etc/panda/panda_common.cfg
 ```
+Then change **logdir** in etc/panda/panda_common.cfg and do mkdir for the logdir if necessary.  
+
+Now you can launch a bot on the remote host. Technically it should be possible to launch bots on demand from the local host, but for now you have to do it manually.  
+```
+$ ssh remote_host
 $ module load python/2.7-anaconda-4.4
 $ source activate ~/harvester
-$ python lib/python2.7/site-packages/pandaharvester/harvestermiddleware/rpc_bot.py
+$ python lib/python*/site-packages/pandaharvester/harvestermiddleware/rpc_bot.py
 ```
+To stop the bot
+```
+$ kill `cat /var/tmp/harvester_rpc.pid`
+```
+
+### Testing and running
+There is noting special to test or run. Just follow instructions in [this section](https://github.com/PanDAWMS/panda-harvester/wiki/Testing-and-running).
+
