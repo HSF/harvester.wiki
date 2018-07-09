@@ -79,7 +79,7 @@ $ python lib/python*/site-packages/pandaharvester/harvesterscripts/remote_instal
 ```
 where `--remotePythonSetup` specifies how to setup python on the remote host. In this example, it loads python2.7 and goes into a virtual environment.
 
-Once harvester is installed to the remote node, you need to make panda_common.cfg and panda_harvester.cfg, and edit the former on **the remote node**.
+Once harvester is installed to the remote host, you need to make panda_common.cfg and panda_harvester.cfg, and edit the former on **the remote host**.
 ```sh
 $ ssh remote_host
 $ cd ~/harvester
