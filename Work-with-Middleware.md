@@ -13,7 +13,7 @@ The sequence can be split using an RPC middleware as shown in the next picture,
 where MW_Herder is a part of
 the middleware running locally to manipulate MW_Bot. MW_Bot is also a part of the middleware running remotely to access the resource through the plugin. MW_Herder and MW_Bot communicate with each other though SSH tunnels. The MW_Herder behaves like the plugin from the agent point of view, while the plugin receives function calls from the MW_Bot. So the same agent and plugin can be used for both use-cases. Moreover, note that in the core/peripheral use-case, completely identical software stack is installed locally and remotely, so additional development is required for remote operation.
 
-There is one caveat: the local and remote hosts have the same major version of python. E.g., it is impossible to have python2 on the local host and python3 on the remote host, or vise-versa, since internal data model is so different between them.   
+There is one caveat: local and remote hosts must have the same major version of python. E.g., it is impossible to have python2 on the local host and python3 on the remote host, or vise-versa, since internal data model is so different between them.   
 
 ## Example at NERSC
 This section describes how to configure harvester with the RPC middleware using NERSC/Cori as an example.
