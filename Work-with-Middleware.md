@@ -41,7 +41,7 @@ you need to add an element with the `rpc` key and `"middleware": "rpc"` to agent
                         "module": "pandaharvester.harvestermiddleware.rpc_herder",
                         "remoteHost": "cori04",
                         "remoteBindPort": 18861,
-                        "numTunnels": 1,
+                        "numTunnels": 3,
                         "sshUserName": "your_username",
                         "sshPassword": "your_password",
                         "jumpHost": "cori.nersc.gov"
