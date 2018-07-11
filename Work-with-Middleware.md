@@ -71,7 +71,7 @@ $ ssh remote_host
 $ module load python/2.7-anaconda-4.4
 $ conda create -p ~/harvester python=2
 ```
-Note that python2.7 is loaded since python2 is used on the local host for this example.
+Note that python2.7 is loaded since python2 is used on the local host in this example.
 Then you can install harvester to the remote host by running the following command on **the local host**.
 
 ```sh
