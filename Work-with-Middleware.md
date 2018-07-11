@@ -58,7 +58,7 @@ you need to add an element with the `rpc` key and `"middleware": "rpc"` to agent
                 },
 ```
 In this example, cori.nersc.gov is used as a jump host to login to cori04. cori.nersc.gov is a LB and cori04 is the remote host where the peripheral-part will run.
-`numTunnels` is the number of SSH tunnels to the remote host. At this stage, you can check if the configuration is good to establish SSH tunnels after setting up test environment as described in the [Testing and running](https://github.com/PanDAWMS/panda-harvester/wiki/Testing-and-running) section
+`numTunnels` is the number of SSH tunnels to the remote host. At this stage, you can check if the configuration is good to establish SSH tunnels, after setting up test environment as described in the [Testing and running](https://github.com/PanDAWMS/panda-harvester/wiki/Testing-and-running) section
 ```
 $ python lib/python*/site-packages/pandaharvester/harvestertest/sshTunnelTest.py
 ```
