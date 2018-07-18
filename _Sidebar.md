@@ -6,6 +6,7 @@ Getting started
 | [Testing and running](Testing-and-running) |
 | [Debugging](Debugging) |
 | [Work with Middleware](Work-with-Middleware) |
+| [Admin FAQ](Admin-FAQ) |
 
 Developer pages
 | :--- |
