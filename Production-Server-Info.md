@@ -8,6 +8,13 @@ Information of production harvester servers at CERN are recorded here.
 * 4 cores, 8 GB RAM
 
 ***
+# Special setups
+
+## FIFO
+FIFO is used on production node on motinor agent cycle.
+
+
+***
 
 # Side services
 
