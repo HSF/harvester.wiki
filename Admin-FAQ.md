@@ -1,21 +1,23 @@
-## Harvester Admin Tool
+# Harvester Admin Tool
 
 Harvester Admin Tool is available since Harvester version 0.0.20, which provides the command for harvester administrative operations.
 
-### Setup
+## Setup
 
 After installation of Harvester, under {harvester_venv}/local/bin/ there is a script template harvester-admin.rpmnew.template . Copy it to be **harvester-admin** and modify it: Set the `userName` and `VIRTUAL_ENV` according to the user to run the admin tool and the harvester venv respectively. E.g. when venv directory is /usr :
 
     # cp /usr/local/bin/harvester-admin.rpmnew.template /usr/local/bin/harvester-admin
     # vim /usr/local/bin/harvester-admin
 
-### Usage
+One may also want to make **harvester-admin** a default command (rather than executable file) in the shell by modifying `$PATH` .
 
-One can then run harvester-admin command. Option -h after any command/sub-command provides help message. Some examples below.
+## Usage
+
+Run **harvester-admin** . Option -h after any command/sub-command provides help message. Some examples below.
 
 Show help:
 
-    # /usr/local/bin/harvester-admin -h
+    # harvester-admin -h
     usage: harvester-admin [-h] [-v] {test,qconf,fifo} ...
 
     positional arguments:
@@ -31,7 +33,7 @@ Show help:
 
 Admin tool test:
 
-    # /usr/local/bin/harvester-admin -v test
+    # harvester-admin -v test
     [2018-07-19 10:25:59,287 CRITICAL] Harvester Admin Tool: test CRITICAL
     [2018-07-19 10:25:59,287 ERROR] Harvester Admin Tool: test ERROR
     [2018-07-19 10:25:59,287 WARNING] Harvester Admin Tool: test WARNING
@@ -43,7 +45,7 @@ Admin tool test:
 
 Show help of qconf (queue configuration) sub-command:
 
-    # /usr/local/bin/harvester-admin qconf -h
+    # harvester-admin qconf -h
     usage: harvester-admin qconf [-h] {purge,list,dump} ...
 
     positional arguments:
@@ -58,7 +60,7 @@ Show help of qconf (queue configuration) sub-command:
 
 List all queue configurations in harvester:
 
-    # /usr/local/bin/harvester-admin qconf list -a
+    # harvester-admin qconf list -a
     configID : queue name
     --------- ------------
            2 : BNL_PROD
@@ -68,9 +70,9 @@ List all queue configurations in harvester:
     ...
                                                                                                                                    
 
-## FIFO
+# FIFO
 
-### What is FIFO ?
+## What is FIFO ?
 
 FIFO in harvester is an optional feature that harvester agents can take advantage of message queue data structure. Main purpose FIFO is to reduce DB polling frequency and lower CPU usage of the node.
 
@@ -79,7 +81,7 @@ Different plugins can be chosen as fifo backend. Existing plugins: SQLite, Redis
 
 So far, only monitor agent has option to enable FIFO. The monitor FIFO allow configurable priority of each PQ. Worker chunks with shorter fifoCheckInterval has higher priority and will be checked more frequently.
 
-### How to set up FIFO ?
+## How to set up FIFO ?
 
 Choose a FIFO backend and set up related service. Then, configure in harvester.
 
@@ -121,7 +123,29 @@ Harvester configuration:
 
 
 
-Test and benchmark:
+## How to test / benchmark FIFO ?
 
 _(TODO)_
 
+
+## How to set up and configure Monitor FIFO ?
+
+Here it shows the steps to configure and enable FIFO in for harvester monitor agent.
+
+### Configurations
+
+_(TODO)_
+
+### Repopulate monitor fifo
+
+The monitor FIFO is empty (or not existing) when being set up for the first time or reset (say, sqlite db in ramdisk after node reboot). To let monitor agent utilize the monitor fifo, one needs to (re)populate monitor fifo (with active worker chunks).
+
+[Harvester Admin Tool](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ/_edit#harvester-admin-tool) allows one to do this in one line:
+
+    # harvester-admin fifo repopulate monitor
+    Repopulated monitor fifo
+
+Voila.
+
+_N.B.: This operation removes everything from monitor FIFO first, and then populates it with active worker chunks queried from Harvester DB_
+_N.B.: It is recommended to repopulate monitor fifo when harvester service stops; i.e. when the FIFO is not accessed by other processes. And restart harvester service afterwards.  (Though it is possible to repopulate monitor fifo when harvester service running)_
