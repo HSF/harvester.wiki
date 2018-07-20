@@ -14,6 +14,8 @@ $ condor_q -p <ce-endpoint> -g | grep Schedd
 grid_resource = condor <schedd> <ce-endpoint>
 ```
 
+# Troubleshooting
+
 ## When job/worker submission stops...
 
 Harvester may stop submitting workers for many reasons. But it may also relate to abnormal events on condor schedd.
