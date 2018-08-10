@@ -15,6 +15,14 @@ Jobs are prefetched while workers are submitted to scheduling systems asynchrono
 ### 1-to-many and push
 This workflow is aka multi-worker workflow. Each job is prefetched to be bound to multiple workers. Harvester collects and combines information from all workers to send heartbeats for the job.
 Typically this workflow is used for HPCs with backfill mode and jumbo jobs.
+Note that nWorkersPerJob is defined in panda_queueconfig.json like
+```sh
+                "workerMaker": {
+                        "name": "SimpleWorkerMaker",
+                        "module": "pandaharvester.harvesterworkermaker.simple_worker_maker",
+                        "nWorkersPerJob": 10
+                },
+```
 
 ### 1-to-many and push and job late-binding
 This workflow is similar to the above, but the job is given to workers once they get compute resources.
