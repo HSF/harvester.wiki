@@ -125,6 +125,8 @@ Harvester configuration:
 
 ## How to test / benchmark FIFO ?
 
+(Available after "14-08-2018 12:51:14 on contrib_cern (by fahui)")
+
 One may wonder whether the FIFO works and how good it is.
 
 [Harvester Admin Tool](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ/_edit#harvester-admin-tool) provides a FIFO benchmark command:
@@ -162,7 +164,26 @@ Here it shows the steps to configure and enable FIFO in for harvester monitor ag
 
 ### Configurations
 
-_(TODO)_
+(Available after "14-08-2018 12:51:14 on contrib_cern (by fahui)")
+
+To enable monitor FIFO, at least `fifoEnable = True` and `fifoCheckInterval` line need to be added in monitor section of harvester.cfg .
+
+Besides, it is reasonable to adjust some existing variables in monitor section. Typically when monitor fifo is enabled, one may want to decrease the frequency of worker check in DB cycles (because almost all checks can now be done in fifo cycles) via increasing `sleepTime` (and maybe `checkInterval` as well).
+
+A minimal configuration may look like this:
+
+    [monitor]
+
+    nThreads = 3
+    maxWorkers = 500
+    lockInterval = 600
+    checkInterval = 900
+    sleepTime = 1800
+    checkTimeout = 3600
+    
+    fifoEnable = True
+    fifoCheckInterval = 300
+
 
 ### Repopulate monitor fifo
 
