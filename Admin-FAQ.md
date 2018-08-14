@@ -125,7 +125,35 @@ Harvester configuration:
 
 ## How to test / benchmark FIFO ?
 
-_(TODO)_
+One may wonder whether the FIFO works and how good it is.
+
+[Harvester Admin Tool](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ/_edit#harvester-admin-tool) provides a FIFO benchmark command:
+
+    # harvester-admin fifo benchmark
+    Start fifo benchmark ...
+    Cleared fifo
+    Put 500 objects by 1 threads : took 0.237 sec
+    Now fifo size is 500
+    Get 500 objects by 1 threads : took 0.392 sec
+    Now fifo size is 0
+    Put 500 objects by 1 threads : took 0.210 sec
+    Now fifo size is 500
+    Get 500 objects protective dequeue by 1 threads : took 0.433 sec
+    Now fifo size is 0
+    Put 500 objects by 1 threads : took 0.222 sec
+    Now fifo size is 500
+    Cleared fifo : took 0.001 sec
+    Now fifo size is 0
+    Finished fifo benchmark
+    Summary:
+    FIFO plugin is: RedisFifo
+    Benchmark with 500 objects by 1 threads
+    Put            : 0.447 ms / obj
+    Get            : 0.786 ms / obj
+    Get protective : 0.867 ms / obj
+    Clear          : 0.002 ms / obj
+
+One can also specify the number of objects to benchmark with `-n` option.
 
 
 ## How to set up and configure Monitor FIFO ?
