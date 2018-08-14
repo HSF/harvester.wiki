@@ -70,6 +70,8 @@ List all queue configurations in harvester:
     ...
                                                                                                                                    
 
+***
+
 # FIFO
 
 ## What is FIFO
@@ -199,6 +201,8 @@ Voila.
 _N.B.: This operation removes everything from monitor FIFO first, and then populates it with active worker chunks queried from Harvester DB_
 _N.B.: It is recommended to repopulate monitor fifo when harvester service stops; i.e. when the FIFO is not accessed by other processes. And restart harvester service afterwards.  (Though it is possible to repopulate monitor fifo when harvester service running)_
 
+
+***
 
 # PanDA Queue management
 
