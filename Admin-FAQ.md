@@ -72,7 +72,7 @@ List all queue configurations in harvester:
 
 # FIFO
 
-## What is FIFO ?
+## What is FIFO
 
 FIFO in harvester is an optional feature that harvester agents can take advantage of message queue data structure. Main purpose FIFO is to reduce DB polling frequency and lower CPU usage of the node.
 
@@ -81,7 +81,7 @@ Different plugins can be chosen as fifo backend. Existing plugins: SQLite, Redis
 
 So far, only monitor agent has option to enable FIFO. The monitor FIFO allow configurable priority of each PQ. Worker chunks with shorter fifoCheckInterval has higher priority and will be checked more frequently.
 
-## How to set up FIFO ?
+## How to set up FIFO
 
 Choose a FIFO backend and set up related service. Then, configure in harvester.
 
@@ -123,7 +123,7 @@ Harvester configuration:
 
 
 
-## How to test / benchmark FIFO ?
+## How to test / benchmark FIFO
 
 (Available after "14-08-2018 12:51:14 on contrib_cern (by fahui)")
 
@@ -158,7 +158,7 @@ One may wonder whether the FIFO works and how good it is.
 One can also specify the number of objects to benchmark with `-n` option.
 
 
-## How to set up and configure Monitor FIFO ?
+## How to set up and configure Monitor FIFO
 
 Here it shows the steps to configure and enable FIFO in for harvester monitor agent.
 
@@ -202,7 +202,7 @@ _N.B.: It is recommended to repopulate monitor fifo when harvester service stops
 
 # PanDA Queue management
 
-## How to offline a PQ from harvester ?
+## How to offline a PQ from harvester
 
 If one just wants the harvester not to submit more workers of the PQ, as temporary manual offline, it suffices to add the following line in the object of the PQ in harvester local queue configuration file. E.g.
 
@@ -211,7 +211,7 @@ If one just wants the harvester not to submit more workers of the PQ, as tempora
         ...
     }
 
-## How to remove a PQ from harvester ?
+## How to remove a PQ from harvester
 
 If one wants to remove the PQ completely from harvester (e.g. the PQ is renamed or no longer used), then:
 
