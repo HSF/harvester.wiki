@@ -198,3 +198,29 @@ Voila.
 
 _N.B.: This operation removes everything from monitor FIFO first, and then populates it with active worker chunks queried from Harvester DB_
 _N.B.: It is recommended to repopulate monitor fifo when harvester service stops; i.e. when the FIFO is not accessed by other processes. And restart harvester service afterwards.  (Though it is possible to repopulate monitor fifo when harvester service running)_
+
+
+# PanDA Queue management
+
+## How to offline a PQ from harvester ?
+
+If one just wants the harvester not to submit more workers of the PQ, as temporary manual offline, it suffices to add the following line in the object of the PQ in harvester local queue configuration file. E.g.
+
+    "CERN-EXTENSION_GOOGLE_HARVESTER": {
+        "queueStatus": "OFFLINE",
+        ...
+    }
+
+## How to remove a PQ from harvester ?
+
+If one wants to remove the PQ completely from harvester (e.g. the PQ is renamed or no longer used), then:
+
+0. Be sure that one really does not need anything jobs/workers/configs of the PQ any longer.
+1. Modify the pilot_manager to be "local" of the PQ on AGIS and/or make sure harvester does not grab information about this PQ from AGIS anymore.
+2. Remove all lines of the PQ in harvester local queue configuration file.
+3. Run qconf purge with harvester admin tool in order to delete all records of this PQ in DB. E.g.:
+
+        # harvester-admin qconf purge UKI-LT2-IC-HEP_SL6
+        Purged UKI-LT2-IC-HEP_SL6 from harvester DB
+
+KaBOOM!
