@@ -68,7 +68,7 @@ One can stop, stop, or reload the nginx service via the following commands respe
 ### For CERN Central Harvester Instances Only:
 CERN CSOps already has a puppet module to build up an instance as central production harvester server.
 
-The harvester instance from CSOps has already done almost all the installation steps. After getting the instance, one only need to run this script to initialize:
+The harvester instance from CSOps has already done almost all the installation steps. After getting the instance, one can skip the nginx installation steps above, and only need to run this script to initialize:
 ```
 # /cephfs/atlpan/harvester/scripts/nginx-init.sh
 ```
