@@ -13,12 +13,22 @@ Information of production harvester servers at CERN are recorded here.
 ## FIFO
 FIFO is used on production node on motinor agent cycle.
 
+See [here](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-set-up-and-configure-monitor-fifo) for setup and configuration of monitor FIFO.
+
 
 ***
 
 # Side services
 
 ## HTCondor
+
+Currently, HTCondor 8.6.11 is installed on CERN production harvesters.
+
+Also, the HTCondor Python binding (>= 8.7.8) is installed on CERN production harvesters with pip:
+```
+# pip install htcondor
+```
+Note that the python binding from condor-all yum package CANNOT work properly in harvester. Thus, pip htcondor is necessary.
 
 ## NGINX
 NGINX (openresty) is running on production node to serve as http gateway with token authentication of Harvester apache messenger.
@@ -59,7 +69,6 @@ One can stop, stop, or reload the nginx service via the following commands respe
 CERN CSOps already has a puppet module to build up an instance as central production harvester server.
 
 The harvester instance from CSOps has already done almost all the installation steps. After getting the instance, one only need to run this script to initialize:
-
 ```
 # /cephfs/atlpan/harvester/scripts/nginx-init.sh
 ```
