@@ -280,13 +280,9 @@ max_allowed_packet=1024M
 Harvester uses mysql-connector by default to access to MariaDB.
 
 ```
-$ pip install mysql-connector-python
+$ pip install mysql-connector-python<=8.0.11
 ```
-
-If you want to use MySQLdb instead
-```
-$ pip install mysqlclient
-```
+(Warning: Is was tested that mysql-connector-python 8.0.12 does not work)
 
 The following changes are required in panda_harvester.cfg:
 
@@ -302,7 +298,15 @@ password = FIXME
 schema = HARVESTER 
 ```
 where `engine` should be set to **mariadb** and `password` should be changed accordingly.
-If you use MySQLdb, in addition you need 
+
+
+If you want to use mysqlclient (whose python module is called MySQLdb) to access to MariaDB instead,
+```
+$ pip install mysqlclient
+```
+(Note: Since mysqlclient requires compilation from MySQL lib, one may need to install additional package in advance: `yum install mysql-devel` or `yum install MariaDB-devel MariaDB-shared`)
+
+In addition, you need to enable `useMySQLdb` under `[db]` in panda_harvester.cfg :
 
 ```
 useMySQLdb = True
