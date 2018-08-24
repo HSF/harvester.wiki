@@ -54,3 +54,15 @@ One can stop, stop, or reload the nginx service via the following commands respe
       /opt/nginx.service stop
       /opt/nginx.service reload
 
+
+### For CERN Central Harvester Instances Only:
+CERN CSOps already has a puppet module to build up an instance as central production harvester server.
+
+The harvester instance from CSOps has already done almost all the installation steps. After getting the instance, one only need to run this script to initialize:
+
+```
+# /cephfs/atlpan/harvester/scripts/nginx-init.sh
+```
+If successful, the instance will run the nginx service binding with port 25443.
+
+After that, one can ask CSOps to open the port to outside CERN.
