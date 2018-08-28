@@ -273,3 +273,80 @@ error dialog | string | Error dialog if any
 
 <br>
 
+## WorkerMaker
+
+[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterworkermaker/simple_worker_maker.py)
+
+**`def make_worker(self, jobspec_list, queue_config, resource_type)`**
+
+Make a single worker for a set of jobs. This method takes a list of JobSpecs, queue configuration, and a string of resource type as input arguments, and returns a WorkSpec if successful or None otherwise. When None is returned corresponding job is flagged as failed, or it is retried if the WorkerMaker sets skipOnFail=True.  
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+jobspec_list | [JorkSpec,] | a list of job specification instances
+queue_config | QueueConfig | queue configuration instance
+resource_type | string | resource type
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+work_spec | WorkSpec | a work specification if successful or None otherwise
+
+<br>
+
+**`def get_num_jobs_per_worker(self, n_workers)`**
+
+Get the number of jobs per worker. 
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+n_workers | int | the number of workers to be generated at most
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+n_jobs_per_worker | int | the number of jobs per worker
+
+<br>
+
+**`def get_num_workers_per_job(self, n_workers)`**
+
+Get the number of jobs per worker. 
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+n_workers | int | the number of workers to be generated at most
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+n_workers_per_job | int | the number of workers per job
+
+<br>
+
+**`def is_resource_ready(self)`**
+
+Check if the resource is ready. This method is called only when the WorkerMaker sets dynamicSizing=True.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+is_ready | bool | True if ready, or False otherwise
+
+<br>
+
