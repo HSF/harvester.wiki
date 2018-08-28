@@ -1,6 +1,7 @@
 ## General notes
 Most of plugin methods take instances of [JobSpec](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/job_spec.py) class or [WorkSpec](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/WorkSpec.py) class as input. The dictionary of job specifications given by the PanDA server is available in JobSpec.jobParams. Each worker communicates with Harvester through the access point which is specified in WorkSpec.getAccessPoint().
-Some plugins need to access [FileSpec](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/file_spec.py) objects for their actions like staging in or out.
+Some plugins need to access [FileSpec](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/file_spec.py) objects for their actions like staging in or out. Generally one plugin instance is instantiated for each agent action, e.g., one Submitter and one WorkerMaker
+instances for a single submission cycle.
 
 Plugins can be configured per panda queue in $PANDA_HOME/etc/panda/panda_queueconfig.json. Here is an example of [panda_queueconfig.json](https://github.com/PanDAWMS/panda-harvester/blob/master/examples/panda_queueconfig.json).
 For example,
