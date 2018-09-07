@@ -364,12 +364,12 @@ __Args:__
 
  name | type | description 
 --- | --- | ---
-site_name | string | the site name where computing resources are assigned
-node_name | string | the name of the node which retrieves the jobs
-prod_source_label | string | the label of jobs, such as production and analysis
-computing_element | string | the computing element to which jobs are sent
-n_jobs | int | the number of jobs to be got
-additional_criteria | dict | additional criteria for job selection  
+site_name | string | The site name where computing resources are assigned
+node_name | string | The name of the node which retrieves the jobs
+prod_source_label | string | The label of jobs, such as production and analysis
+computing_element | string | The computing element to which jobs are sent
+n_jobs | int | The number of jobs to be got
+additional_criteria | dict | Additional criteria for job selection  
 __Return:__
 
 name | type | description 
@@ -386,7 +386,7 @@ __Args:__
 
  name | type | description 
 --- | --- | ---
-jobspec_list [JorkSpec,] | a list of job specification instances
+jobspec_list [JorkSpec,] | A list of job specification instances
 id | string | the process identifier
 
 __Return:__
@@ -404,7 +404,7 @@ __Args:__
 
  name | type | description 
 --- | --- | ---
-data_map | {jobID:data,} | a dictionary to request events. The key of the dictionary is the identifier of a job and the value is a dictionary of request parameters for the job
+data_map | {jobID:data,} | A dictionary to request events. The key of the dictionary is the identifier of a job and the value is a dictionary of request parameters for the job
 scattered | bool | True to get events randomly
 
 __Return:__
@@ -416,7 +416,7 @@ return_list | [dict,] | A list of return dictionaries. Each dictionary is compos
 <br>
 
 
-**`update_event_ranges(self, event_ranges, tmp_log)`**
+**`def update_event_ranges(self, event_ranges, tmp_log)`**
 
 This method is used to update events in WMS. It takes a logging instance to feed messages to the caller's log.
 
@@ -424,8 +424,8 @@ __Args:__
 
  name | type | description 
 --- | --- | ---
-event_ranges | {jobID:data,} | a dictionary to event data. The key of the dictionary is the identifier of a job and the value is a list of event dictionaries.
-tmp_log | logging instance | a logging instance of the caller
+event_ranges | {jobID:data,} | A dictionary to event data. The key of the dictionary is the identifier of a job and the value is a list of event dictionaries.
+tmp_log | logging instance | A logging instance of the caller
 
 __Return:__
 
@@ -435,7 +435,7 @@ return_map | dict | A dictionary composed of StatusCode:int and ErrorDiag:string
 <br>
 
 
-**`get_commands(self, n_commands)`**
+**`def get_commands(self, n_commands)`**
 
 This method is used to get commands from WMS. Each command is described in a dictionary which is composed of command_id:int, unique identifier of the command, command:string, the command string, params:string, the parameter string, ack_requested:char, Y if the command requires an acknowledge, and creation_date:datetime, creation time of the command.
 
@@ -443,17 +443,17 @@ __Args:__
 
  name | type | description 
 --- | --- | ---
-n_commands | int | the max number of commands
+n_commands | int | The max number of commands
 
 __Return:__
 
 name | type | description 
 --- | --- | ---
-command_list | [dict,] | a list of command dictionaries
+command_list | [dict,] | A list of command dictionaries
 <br>
 
 
-**`ack_commands(self, command_ids)`**
+**`def ack_commands(self, command_ids)`**
 
 This method sends acknowledge of commands to WMS. 
 
@@ -461,7 +461,7 @@ __Args:__
 
  name | type | description 
 --- | --- | ---
-command_ids | [int,] | a list of command IDs
+command_ids | [int,] | A list of command IDs
 
 __Return:__
 
@@ -471,7 +471,7 @@ return code | bool | True for success, False otherwise
 <br>
 
 
-**`update_workers(self, workspec_list)`**
+**`def update_workers(self, workspec_list)`**
 
 This method updates workers in WMS. 
 
@@ -479,7 +479,25 @@ __Args:__
 
  name | type | description 
 --- | --- | ---
-command_ids | [int,] | a list of command IDs
+workspec_list | [WorkSpec,] | A list of Work specifications instances
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return code list | [bool,] | A list of return codes. Nth return code corresponds to Nth WorkSpec. True for success, False otherwise
+error dialog | string | Error dialog if update request is failed
+<br>
+
+**`def is_alive(self, data)`**
+
+This method sends heartbeat message of the harvester instance to WMS. Heartbeat message is a dictionary which is composed of startTime:datetime, start time of the instance, sw_version:string, software version number of the instance, and commit_stamp:string, commit timestamp of the instance.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+data | dict | Heartbeat message
 
 __Return:__
 
@@ -487,3 +505,24 @@ name | type | description
 --- | --- | ---
 return code | bool | True for success, False otherwise
 <br>
+
+
+**`def update_worker_stats(self, site_name, stats)`**
+
+This method sends statistics of workers at a site to WMS. The statistics is described as a dictionary of worker_status:n_workers.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+site_name | string | The site name
+stats | dict | statistics of workers
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return code | bool | True for success, False otherwise
+error dialog | string | Error dialog if any
+<br>
+
