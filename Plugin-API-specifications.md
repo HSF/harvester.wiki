@@ -437,7 +437,7 @@ return_map | dict | A dictionary composed of StatusCode:int and ErrorDiag:string
 
 **`get_commands(self, n_commands)`**
 
-This method is used to get commands from WMS. Each command is described in a dictionary which is composed of command_id:int, unique identifier of the command, command:string, the command string, params:string, the parameter string, ack_requested:char, Y if harvester needs to send an acknowledge for the command, and creation_date:datetime, creation time of the command.
+This method is used to get commands from WMS. Each command is described in a dictionary which is composed of command_id:int, unique identifier of the command, command:string, the command string, params:string, the parameter string, ack_requested:char, Y if the command requires an acknowledge, and creation_date:datetime, creation time of the command.
 
 __Args:__
 
@@ -455,7 +455,7 @@ command_list | [dict,] | a list of command dictionaries
 
 **`ack_commands(self, command_ids)`**
 
-This method acknowledge of commands to WMS. 
+This method sends acknowledge of commands to WMS. 
 
 __Args:__
 
@@ -471,3 +471,19 @@ return code | bool | True for success, False otherwise
 <br>
 
 
+**`update_workers(self, workspec_list)`**
+
+This method updates workers in WMS. 
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+command_ids | [int,] | a list of command IDs
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return code | bool | True for success, False otherwise
+<br>
