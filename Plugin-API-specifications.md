@@ -526,3 +526,38 @@ return code | bool | True for success, False otherwise
 error dialog | string | Error dialog if any
 <br>
 
+**`def check_jobs(self, jobspec_list)`**
+
+This method checks if jobs are still active in WMS.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+jobspec_list | [JorkSpec,] | A list of job specification instances
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return list | [dict,] | A list of dictionaries. Each dictionary is composed of StatusCode:int, 0 if the job is active, ErrorDiag:string, dialog message if any 
+<br>
+
+
+**`send_dialog_messages(self, dialog_list)`**
+
+This method sends dialog messages of the harvester instance to WMS.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+dialog_list | [DiagSpec,] | A list of dialog instances
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return code | bool | True for success, False otherwise
+error dialog | string | Error dialog if any
+<br>
