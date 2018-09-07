@@ -351,3 +351,123 @@ is_ready | bool | True if ready, or False otherwise
 
 <br>
 
+
+## Communicator
+Communicator takes care of communication with workload management system (WMS).
+
+**`def get_jobs(self, site_name, node_name, prod_source_label, computing_element, n_jobs, additional_criteria)`**
+
+This method is used to get jobs from WMS based on matchmaking with various parameters.
+Jobs are described as dictionaries and they are converted to JobSpecs in the JobFetcher agent. 
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+site_name | string | the site name where computing resources are assigned
+node_name | string | the name of the node which retrieves the jobs
+prod_source_label | string | the label of jobs, such as production and analysis
+computing_element | string | the computing element to which jobs are sent
+n_jobs | int | the number of jobs to be got
+additional_criteria | dict | additional criteria for job selection  
+__Return:__
+
+name | type | description 
+--- | --- | ---
+job_dict_list | [dict,] | A list of job specification dictionaries
+error dialog | string | Error dialog if any
+<br>
+
+**`def update_jobs(self, jobspec_list, id)`**
+
+This methods updates job information in WMS, and returns a list of dictionaries. Each dictionary is composed of StatusCode:int and ErrorDiag:string. The StatusCode is 0 if the job is successfully updated in WMS.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+jobspec_list [JorkSpec,] | a list of job specification instances
+id | string | the process identifier
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return_list | [dict,] | A list of return dictionaries. Each dictionary is {'StatusCode':int, 'ErrorDiag':string}
+<br>
+
+**`def get_event_ranges(self, data_map, scattered)`**
+
+This method is used to get events from WMS for jobs with fine-grained bookkeeping. The scattered flag is set to True to get events randomly, which is useful to avoid concurrent access to the same file from many ranks, for example.   
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+data_map | {jobID:data,} | a dictionary to request events. The key of the dictionary is the identifier of a job and the value is a dictionary of request parameters for the job
+scattered | bool | True to get events randomly
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return code | bool | True for success, False otherwise
+return_list | [dict,] | A list of return dictionaries. Each dictionary is composed of StatusCode:int and ErrorDiag:string
+<br>
+
+
+**`update_event_ranges(self, event_ranges, tmp_log)`**
+
+This method is used to update events in WMS. It takes a logging instance to feed messages to the caller's log.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+event_ranges | {jobID:data,} | a dictionary to event data. The key of the dictionary is the identifier of a job and the value is a list of event dictionaries.
+tmp_log | logging instance | a logging instance of the caller
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return_map | dict | A dictionary composed of StatusCode:int and ErrorDiag:string. The StatusCode is 0 if successful
+<br>
+
+
+**`get_commands(self, n_commands)`**
+
+This method is used to get commands from WMS. Each command is described in a dictionary which is composed of command_id:int, unique identifier of the command, command:string, the command string, params:string, the parameter string, ack_requested:char, Y if harvester needs to send an acknowledge for the command, and creation_date:datetime, creation time of the command.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+n_commands | int | the max number of commands
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+command_list | [dict,] | a list of command dictionaries
+<br>
+
+
+**`ack_commands(self, command_ids)`**
+
+This method acknowledge of commands to WMS. 
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+command_ids | [int,] | a list of command IDs
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return code | bool | True for success, False otherwise
+<br>
+
+
