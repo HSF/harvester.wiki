@@ -171,6 +171,8 @@ error dialog | string | Error dialog if any
 
 [Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestermonitor/dummy_monitor.py)
 
+### Methods
+
 **`def check_workers(self, workspec_list)`**
 
 Check status of workers. This method takes a list of WorkSpecs as input argument
@@ -194,6 +196,8 @@ status list | [string,] | a list of worker's statuses
 ## Submitter
 
 [Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestersubmitter/dummy_submitter.py)
+
+### Methods
 
 **`def submit_workers(self, workspec_list)`**
 
@@ -232,6 +236,8 @@ pandaCacheURL_R = https://aipanda011.cern.ch:25443/cache
 ## Sweeper
 
 [Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestersweeper/dummy_sweeper.py)
+
+### Methods
 
 **`def kill_worker(self, workspec)`**
 
@@ -277,6 +283,8 @@ error dialog | string | Error dialog if any
 ## WorkerMaker
 
 [Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterworkermaker/simple_worker_maker.py)
+
+### Methods
 
 **`def make_worker(self, jobspec_list, queue_config, resource_type)`**
 
@@ -356,6 +364,8 @@ is_ready | bool | True if ready, or False otherwise
 Communicator takes care of communication with workload management system (WMS). It can inherit from [a base class](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercommunicator/base_communicator.py), to that it is enough ti implement only methods useful for the WMS and/or use-case. 
 
 [Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercommunicator/panda_communicator.py)
+
+### Methods
 
 **`def get_jobs(self, site_name, node_name, prod_source_label, computing_element, n_jobs, additional_criteria)`**
 
@@ -562,4 +572,17 @@ name | type | description
 --- | --- | ---
 return code | bool | True for success, False otherwise
 error dialog | string | Error dialog if any
+
+### Using Communicator plugin
+Communicator plugin is configured in the communicator section in etc/panda/panda_harvester.cfg like
+```
+[communicator]
+# module name of Communicator
+moduleName = pandaharvester.harvestercommunicator.your_communicator
+# class name of Communicator
+className = XyzCommunicator
+# number of connections
+nConnections = 5
+```
+where you can define module and class names of the plugin and the number of connections to WMS.
 <br>
