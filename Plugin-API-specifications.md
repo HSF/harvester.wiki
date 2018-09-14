@@ -574,7 +574,7 @@ return code | bool | True for success, False otherwise
 error dialog | string | Error dialog if any
 
 ### Using Communicator plugin
-Communicator plugin is configured in the communicator section in etc/panda/panda_harvester.cfg like
+Communicator plugin is configured in the `communicator` section in etc/panda/panda_harvester.cfg like
 ```
 [communicator]
 # module name of Communicator
