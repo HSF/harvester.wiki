@@ -353,7 +353,9 @@ is_ready | bool | True if ready, or False otherwise
 
 
 ## Communicator
-Communicator takes care of communication with workload management system (WMS).
+Communicator takes care of communication with workload management system (WMS). It can inherit from [a base class](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercommunicator/base_communicator.py), to that it is enough ti implement only methods useful for the WMS and/or use-case. 
+
+[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercommunicator/panda_communicator.py)
 
 **`def get_jobs(self, site_name, node_name, prod_source_label, computing_element, n_jobs, additional_criteria)`**
 
