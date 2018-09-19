@@ -13,6 +13,7 @@ $ . bin/activate
 
 $ # install additional python packages if missing
 $ pip install pip --upgrade
+$ pip install setuptools>=39.0.1
 
 $ # install panda components
 $ pip install git+git://github.com/PanDAWMS/panda-harvester.git
