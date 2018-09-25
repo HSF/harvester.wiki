@@ -30,3 +30,4 @@ Production & commissioning
 | [Commissioning on the grid](Commissioning-on-the-grid) |
 | [Production servers](Production-server-info) |
 | [GCE setup](Specific-instructions-to-run-a-GCE-cluster) |
+| [Kubernetes setup](Specific-instructions-to-run-with-Kubernetes-cluster) |
