@@ -24,9 +24,9 @@ See [here](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-set
 
 Currently, HTCondor 8.6.11 is installed on CERN production harvesters.
 
-Also, the HTCondor Python binding (>= 8.7.8) is installed on CERN production harvesters with pip:
+Also, the HTCondor Python binding 8.7.8 is installed on CERN production harvesters with pip:
 ```
-# pip install htcondor
+# pip install --upgrade htcondor==8.7.8
 ```
 Note that the python binding from condor-all yum package CANNOT work properly in harvester. Thus, pip htcondor is necessary.
 
