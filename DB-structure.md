@@ -170,6 +170,8 @@ The table for workers submitted by harvesters.
 | DIAGMESSAGE | VARCHAR2(500) | Error diagnostics |
 | COMPUTINGELEMENT | VARCHAR2(128) | Gateway of the batch system |
 | NJOBS | NUMBER(6) | The number of associated jobs |
+| SUBMISSIONHOST | VARCHAR2(128) | The host name of submission node |
+
 
 ### Harvester_Rel_Jobs_Workers
 The table for relationship between jobs and workers.
