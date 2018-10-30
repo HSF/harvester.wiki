@@ -10,6 +10,34 @@ Information of production harvester servers at CERN are recorded here.
 ***
 # Special setups
 
+## UPS (Unified Pilot Streaming)
+Requirements of UPS.
+
+In harvester.cfg, the key `resource_types.json` should be contained in `[cacher] data`  :
+```
+[cacher]
+data =
+ ...
+ resource_types.json||panda_server:get_resource_types
+ ...
+```
+
+In harvester queue configuration file, the following lines are necessary in the queue object:
+```
+                "runMode": "slave",
+                "mapType": "NoJob",
+```
+
+On AGIS, the PQ must at least have SchedConfig parameters:
+```
+Capability: ucore
+catchall: ...,Pull,...
+pilot manager: Harvester
+```
+
+Also see [here](https://github.com/PanDAWMS/panda-harvester/wiki/Commissioning-on-the-grid#testing-unified-pilot-streaming-ups-with-a-small-number-of-workers) for more info.
+
+
 ## FIFO
 FIFO is used on production node on motinor agent cycle.
 
