@@ -124,6 +124,39 @@ Harvester configuration:
       fifoClass = RedisFifo
 
 
+#### MySQL
+
+Note:
+* One can use the same MySQL DB server of Harvester DB for FIFO backend, but this is reasonable if and only if the Harvester DB is shared across multiple Harvester nodes (thus FIFO should be shared as well).
+* FIFO with MySQL has less performance than that with SQLite with ramdisk. If the harvester node is standalone, use SQLite or Redis FIFO.
+
+Backend setup:
+* An empty database must created and grated to specific db user beforehand.
+* Make sure harvester node has rw access as the db user to a database of MySQL/MariaDB.
+
+Harvester configuration:
+
+* In panda_harvester.cfg, `[fifo]` section, one should set `fifoModule = pandaharvester.harvesterfifo.mysql_fifo` and `fifoClass = MysqlFifo` to use the MysqlFifo fifo plugin.
+* The `db_host`, `db_port`, `db_user`, `db_password`, `db_schema` should be specified properly to access backend DB. This can (and had better) be different from main Harvester DB and other fifo DBs if using MySQL.
+
+* E.g. (Say a database named "HARVESTER_FIFO" was created and granted to db user "harvester_fifo" in advance)
+
+```
+[fifo]
+
+fifoModule = pandaharvester.harvesterfifo.mysql_fifo
+fifoClass = MysqlFifo
+
+# database attributes for MySQL
+db_host = db-server@cern.ch
+db_port = 12345
+db_user = harvester_fifo
+db_password = paswordforfifo
+db_schema = HARVESTER_FIFO
+
+```
+
+
 
 ## How to test / benchmark FIFO
 
