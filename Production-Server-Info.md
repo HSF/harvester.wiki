@@ -39,10 +39,22 @@ Also see [here](https://github.com/PanDAWMS/panda-harvester/wiki/Commissioning-o
 
 
 ## FIFO
-FIFO is used on production node on motinor agent cycle.
+FIFO is currently used on production node on motinor agent cycle and Cache of condor_q.
 
-See [here](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-set-up-and-configure-monitor-fifo) for setup and configuration of monitor FIFO.
+### Global Setup
+See [here](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-set-up-fifo) for setup and configuration of global FIFO backend of harvester node.
 
+On Harvester nodes sharing same DB, we use [MySQL fifo](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ/_edit#mysql) (can also be Redis fifo, but CERN provides MySQL DB on demand service already) to share the FIFO across harvester nodes as well.
+
+On Harvester nodes with local DB (or remote DB but single node only), we use [SQLite fifo](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#sqlite) with ramdisk for better performance.
+
+### Monitor FIFO
+Finish [Global Setup](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-set-up-fifo) mentioned above.
+
+And see [here](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-set-up-and-configure-monitor-fifo) for setup and configuration of monitor FIFO.
+
+### Cache of condor_q
+See here.
 
 ***
 
@@ -52,11 +64,25 @@ See [here](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-set
 
 Currently, HTCondor 8.6.11 is installed on CERN production harvesters.
 
-Also, the HTCondor Python binding 8.7.8 is installed on CERN production harvesters with pip:
+### Python Binding
+
+The HTCondor Python binding 8.7.8 is installed on CERN production harvesters with pip:
 ```
 # pip install --upgrade htcondor==8.7.8
 ```
 Note that the python binding from condor-all yum package CANNOT work properly in harvester. Thus, pip htcondor is necessary.
+
+### Cache of condor_q
+Cache of condor_q is enabled on production Harvester nodes to reduce condor_q queries and loading on schedd nodes. The cache is implemented with Harvester FIFO.
+
+To enable cache of condor_q, one need to do [Global Setup](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-set-up-fifo) of FIFO first.
+
+Make sure HTCondor system is running well, of course.
+
+Then, set up [monitor plugin cache](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-setup-plugin-cache). 
+
+Done. HTCondor monitor plugin will work with cache in Harvester FIFO.
+
 
 ## NGINX
 NGINX (openresty) is running on production node to serve as http gateway with token authentication of Harvester apache messenger.
