@@ -235,6 +235,21 @@ _N.B.: This operation removes everything from monitor FIFO first, and then popul
 _N.B.: It is recommended to repopulate monitor fifo when harvester service stops; i.e. when the FIFO is not accessed by other processes. And restart harvester service afterwards.  (Though it is possible to repopulate monitor fifo when harvester service running)_
 
 
+## How to setup plugin cache
+Some monitor plugins (e.g. HTCondor monitor) have cache functionality utilizing Harvester FIFO.
+
+To enable and configure it, modify pluginCache* in [monitor] section in harvester.cfg . E.g.:
+
+```
+[monitor]
+
+# plugin cache parameters (used if monitor plugin supports)
+pluginCacheEnable = True
+pluginCacheRefreshInterval = 300
+```
+
+
+
 ***
 
 # PanDA Queue management
