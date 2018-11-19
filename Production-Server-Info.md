@@ -9,6 +9,9 @@ Information of production harvester servers at CERN are recorded here.
 ***
 # Special setups
 
+## High Performance setup
+Production nodes use [MySQL (MariaDB)](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#mariadb-setup) as backend and [uWSGI](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#uwsgi-setup) to run python (click the links for details).
+
 ## UPS (Unified Pilot Streaming)
 Requirements of UPS.
 
