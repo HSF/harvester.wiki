@@ -5,7 +5,6 @@ Information of production harvester servers at CERN are recorded here.
 ##  Specifications of node
 * CERN Openstack VM managed by CSOps
 * OS: CC7
-* 4 cores, 8 GB RAM
 
 ***
 # Special setups
