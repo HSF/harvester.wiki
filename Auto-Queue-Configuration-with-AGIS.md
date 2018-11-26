@@ -36,14 +36,20 @@ In Harvester queue configurations, an object (~JSON object) can be either a queu
 #### Acronyms
 * **LT**: Local template, written in local queueconfig file (panda_queueconfig.json)
 * **RT**: Remote template, on http source fetched by cacher (e.g. on GitHub)
-* **FT**: Final template
+* **FT**: Final template derived from RT and LT.
 * **LQ**: Local queue configuration, written in local queueconfig file (panda_queueconfig.json)
-* **RQ**: Remote queue congiguration, on http source fetched by cacher, static (e.g. on GitHub)
+* **RQ**: Remote queue configuration, on http source fetched by cacher, static (e.g. on GitHub)
 * **DQ**: Dynamic queue configuration, configured with information from resolver (e.g. coming from AGIS)
-* **FQ**: Final queue configuration of a PanDA queue
+* **FQ**: Final queue configuration of a PanDA queue derived from RQ, DQ, and LQ.
 
-### Algorithm to handle configurations from multiple sources
+### How does Harvester handle configurations from multiple sources
 
+1. Collect configurations from all sources:
+    * Get RTs and RQs from remote resource (e.g. GitHub, http URL)
+    * Get LTs and LQs from local queueconfig file
+    * From remote resource (e.g. GitHub, http URL) 
     Relations:
     FT = LT if existing else RT
     FQ = FT updated with RQ, then updated with DQ, then updated with LQ
+
+...to be continued
