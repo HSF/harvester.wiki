@@ -77,7 +77,7 @@ Here explains how a configuration A will be "updated" with another configuration
 2. Generate final templates (FTs) via the rules:
     * If a RT (among RTs) and a LT (among LTs) have the same name, only the LT will be added to FTs. (following the priority rule)
     * Otherwise, all RTs and LTs without duplication in name will all be added to FTs.
-    * That is, for any specific template name, `FT = LT if LT exists else RT` .
+    * That is, for any specific template name, FT = LT if LT exists else RT .
 
 3. Define the template of each queue among all queues (RQ, DQ, LQ). Rules:
     * The template name for a queue will be defined by the queue with highest priority among all existing queue/queues among RQ, DQ, LQ with the same name AND taking a template. (following the priority rule)
@@ -90,7 +90,7 @@ Here explains how a configuration A will be "updated" with another configuration
     2. If RQ exists, update the configuration object with RQ.
     3. If DQ exists, update the configuration object with DQ (only associate parameters count here).
     4. If LQ exists, update the configuration object with LQ.
-    5. Then the configuration object is the FQ. In short, `FQ = (template defined among RQ,DQ,LQ) updated with RQ, next updated with DB, then updated with LQ.`
+    5. Then the configuration object is the FQ. In short, FQ = (template defined among RQ,DQ,LQ) updated with RQ, next updated with DB, then updated with LQ .
     6. Go through some sanity checks, addition adjustments of FQ. If FQ ever gets checked as invalid (e.g. missing mandatory attributes like `submitter`), this queue will be skipped/unavailable in harvester.
     7. If FQ survives, it will be updated to harvester DB and harvester will submit workers for it.
 
