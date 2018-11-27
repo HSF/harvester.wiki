@@ -31,6 +31,16 @@ In Harvester queue configurations, an object (~JSON object) can be either a queu
 * Nested templates is not allowed (and not possible) according to rules above.
 
 
+### Attributes in Configurations
+There are two types of attributes in harvester queue configurations:
+
+#### Generic attributes
+For general setup of the PQ. E.g. `maxWorkers`, `mapType`, etc.
+
+#### Plugin attributes
+For certain harvester plugin of the PQ. Contain subkey, subvalues. E.g. `monitor`, `submitter`, etc. and `common` (which applies to all plugins)
+
+
 ## Advanced
 
 ### Sources of queue configurations
@@ -49,12 +59,7 @@ In Harvester queue configurations, an object (~JSON object) can be either a queu
 
 This priority rule for templates/queues with the same name from multiple sources will be taken in following steps.
 
-### Attributes in Configurations:
-There are two types of attributes in harvester queue configurations:
-* Generic attributes: For general setup of the PQ. E.g. `maxWorkers`, `mapType`, etc.
-* Plugin attributes: For certain harvester plugin of the PQ. Contain subkey, subvalues. E.g. `monitor`, `submitter`, etc. and `common` (which applies to all plugins)
-
-### "Update" of a configuration
+### Update of a configuration
 Here explains how a configuration A will be "updated" with another configuration B:
 * For generic attributes in B but not in A: Add the attribute/value of B to A
 * For generic attributes in both: Take the value of the same attribute in B
