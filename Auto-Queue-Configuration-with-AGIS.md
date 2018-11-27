@@ -60,6 +60,7 @@ Here explains how a configuration A will be "updated" with another configuration
 * For generic attributes in both: Take the value of the same attribute in B
 * For plugin attributes in B but not in A: Add the attribute and all keys/values of this attribute of B to A
 * For plugin attributes in both: "Update" the attribute with B. That is, for all keys/values in the attribute of B, add the key/value to the attributes of A if the key does not exist in A's, or take the value of B's for the key if the key exists in A's.
+* Some special attributes (say `isTemplateQueue`, `templateQueueName`) will be handled separately and not included during the update process (i.e. skipped).
 
 ### How does Harvester handle configurations from multiple sources
 
@@ -79,13 +80,17 @@ Here explains how a configuration A will be "updated" with another configuration
     * That is, for any specific template name, its template name will be defined by... `LQ if LQ exists and LQ takes template else (DQ if DQ exists and DQ takes template else LQ)`
     
 4. Generate configuration of each queue via steps:
-    0. Start from an empty object (say a JSON object `{}`)
-    1. If the queue takes a template (decided in 3. above), then [update](https://github.com/PanDAWMS/panda-harvester/wiki/Auto-Queue-Configuration-with-AGIS#update-of-a-configuration) the object with the configurations of the template. Otherwise, skip.
-    2. If ...
+    0. Start from an empty configuration object (say a JSON object `{}`)
+    1. If the queue takes a template (decided in 3. above), then update (see [update](https://github.com/PanDAWMS/panda-harvester/wiki/Auto-Queue-Configuration-with-AGIS#update-of-a-configuration)) the configuration object with the configurations of the template. If the queue takes an invalid template (not in FTs), then this queue will be skipped/unavailable in harvester. Otherwise, if no template taken, skip this step.
+    2. If RQ exists, update the configuration object with RQ.
+    3. If DQ exists, update the configuration object with DQ (only associate parameters count here).
+    4. If LQ exists, update the configuration object with LQ.
+    5. Then the configuration object is the FQ. In short, `FQ = (template defined among RQ,DQ,LQ) updated with RQ, next updated with DB, then updated with LQ.`
+    6. Go through some sanity checks, addition adjustments of FQ. If FQ ever gets checked as invalid (e.g. missing mandatory attributes like `submitter`), this queue will be skipped/unavailable in harvester.
+    7. If FQ survives, it will be updated to harvester DB and harvester will submit workers for it.
 
-From remote resource (e.g. GitHub, http URL) 
-    Relations:
-    FT = LT if existing else RT
-    FQ = FT updated with RQ, then updated with DQ, then updated with LQ
+
+# FAQ
+See Related Doc
 
 ...to be continued
