@@ -1,14 +1,10 @@
-# Introduction
-
-See "Related Doc" for now.
-Documents will be moved here.
-
-
 # Related Doc
 
 https://docs.google.com/document/d/1E97LoQNWgukV0dUatCbIOxnZROJjMPV36LLwt6t0-90/edit?usp=sharing
 
+# Introduction
 
+See [here](https://docs.google.com/document/d/1E97LoQNWgukV0dUatCbIOxnZROJjMPV36LLwt6t0-90/edit#heading=h.hd9dji3ysx14).
 
 # Details
 
@@ -58,6 +54,10 @@ For certain harvester plugin of the PQ. Contain subkey, subvalues. E.g. `monitor
 * Queues: LQ > DQ > RQ
 
 This priority rule for templates/queues with the same name from multiple sources will be taken in following steps.
+
+
+### Dynamic Queues (DQ) set on AGIS
+...to be continued...
 
 ### Update of a configuration
 Here explains how a configuration A will be "updated" with another configuration B:
