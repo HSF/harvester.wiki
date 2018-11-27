@@ -24,7 +24,8 @@ In Harvester queue configurations, an object (~JSON object) can be either a queu
 
 #### Rules
 * The object is a template if its name (key) ends up in "_TEMPLATE" or it has attribute `isTemplateQueue` set to be `True`. Otherwise, the object is a queue.
-* A queue takes a template with the attribute `templateQueueName` of the queue set to be the name of the template.
+* A queue written in local or remote file takes a template with the attribute `templateQueueName` of the queue set to be the name of the template.
+* A queue set on AGIS takes a template with name from PQ field `harvester_template`, or a default template name `<type>.<workflow>` (e.g. `production.push`) if field `harvester_template` is blank.
 * Queue and template are exclusive to each others. A queue cannot be a template simultaneously and vice versa.
 * A queue will be invalid if its `templateQueueName` is set to be an non-existing template or another queue. Harvester will ignore invalid queues.
 * Nested templates is not allowed (and not possible) according to rules above.
@@ -42,12 +43,47 @@ In Harvester queue configurations, an object (~JSON object) can be either a queu
 * **DQ**: Dynamic queue configuration, configured with information from resolver (e.g. coming from AGIS)
 * **FQ**: Final queue configuration of a PanDA queue derived from RQ, DQ, and LQ.
 
+#### Priority rule
+* Templates: LT > RT
+* Queues: LQ > DQ > RQ
+
+This priority rule for templates/queues with the same name from multiple sources will be taken in following steps.
+
+### Attributes in Configurations:
+There are two types of attributes in harvester queue configurations:
+* Generic attributes: For general setup of the PQ. E.g. `maxWorkers`, `mapType`, etc.
+* Plugin attributes: For certain harvester plugin of the PQ. Contain subkey, subvalues. E.g. `monitor`, `submitter`, etc. and `common` (which applies to all plugins)
+
+### "Update" of a configuration
+Here explains how a configuration A will be "updated" with another configuration B:
+* For generic attributes in B but not in A: Add the attribute/value of B to A
+* For generic attributes in both: Take the value of the same attribute in B
+* For plugin attributes in B but not in A: Add the attribute and all keys/values of this attribute of B to A
+* For plugin attributes in both: "Update" the attribute with B. That is, for all keys/values in the attribute of B, add the key/value to the attributes of A if the key does not exist in A's, or take the value of B's for the key if the key exists in A's.
+
 ### How does Harvester handle configurations from multiple sources
 
 1. Collect configurations from all sources:
     * Get RTs and RQs from remote resource (e.g. GitHub, http URL)
     * Get LTs and LQs from local queueconfig file
-    * From remote resource (e.g. GitHub, http URL) 
+    * Get DQs (only queue name, its template, and associate parameters) from AGIS
+
+2. Generate final templates (FTs) via the rules:
+    * If a RT (among RTs) and a LT (among LTs) have the same name, only the LT will be added to FTs. (following the priority rule)
+    * Otherwise, all RTs and LTs without duplication in name will all be added to FTs.
+    * That is, for any specific template name, `FT = LT if LT exists else RT` .
+
+3. Define the template of each queue among all queues (RQ, DQ, LQ). Rules:
+    * The template name for a queue will be defined by the queue with highest priority among all existing queue/queues among RQ, DQ, LQ with the same name AND taking a template. (following the priority rule)
+    * If none of the queues with the same name takes template, then no template for this queue name.
+    * That is, for any specific template name, its template name will be defined by... `LQ if LQ exists and LQ takes template else (DQ if DQ exists and DQ takes template else LQ)`
+    
+4. Generate configuration of each queue via steps:
+    0. Start from an empty object (say a JSON object `{}`)
+    1. If the queue takes a template (decided in 3. above), then [update](https://github.com/PanDAWMS/panda-harvester/wiki/Auto-Queue-Configuration-with-AGIS#update-of-a-configuration) the object with the configurations of the template. Otherwise, skip.
+    2. If ...
+
+From remote resource (e.g. GitHub, http URL) 
     Relations:
     FT = LT if existing else RT
     FQ = FT updated with RQ, then updated with DQ, then updated with LQ
