@@ -1,6 +1,9 @@
-# Related Doc
-
+# Related Materials
+#### Docs
 https://docs.google.com/document/d/1E97LoQNWgukV0dUatCbIOxnZROJjMPV36LLwt6t0-90/edit?usp=sharing
+
+#### Slides
+https://docs.google.com/presentation/d/1dt2Fe2pkN-3F3xYJJ-HBVZyCCrvmKzOGFiXVky86VFc/edit?usp=sharing
 
 # Introduction
 
