@@ -121,7 +121,7 @@ Here explains how a configuration A will be "updated" with another configuration
 3. Define the template of each queue among all queues (RQ, DQ, LQ). Rules:
     * The template name for a queue will be defined by the queue with highest priority among all existing queue/queues among RQ, DQ, LQ with the same name AND taking a template. (following the priority rule)
     * If none of the queues with the same name takes template, then no template for this queue name.
-    * That is, for any specific template name, its template name will be defined by... LQ if LQ exists and LQ takes template else (DQ if DQ exists and DQ takes template else LQ)
+    * That is, for any specific template name, its template name will be defined by: LQ if LQ exists and LQ takes template else (DQ if DQ exists and DQ takes template else LQ)
     
 4. Generate configuration of each queue via steps:
     0. Start from an empty configuration object (say a JSON object `{}`)
