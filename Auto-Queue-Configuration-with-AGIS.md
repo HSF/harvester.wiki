@@ -72,6 +72,13 @@ For certain harvester plugin of the PQ. Contain subkey, subvalues. E.g. `monitor
 ## Advanced
 
 ### Sources of queue configurations
+
+Queue configurations can come from three kinds of sources:
+
+* Local: Static JSON in a local file on harvester, say panda_queueconfig.json (filename defined in harvester.cfg)
+* Remote: Static JSON in a remote file shared with HTTP URL (URL and related setup defined in harvester.cfg . See [how](https://github.com/PanDAWMS/panda-harvester/wiki/Auto-Queue-Configuration-with-AGIS#configuration-on-harvester))
+* Dynamic: Generated according to information on AGIS (related setup defined in harvester.cfg . See [how](https://github.com/PanDAWMS/panda-harvester/wiki/Auto-Queue-Configuration-with-AGIS#configuration-on-harvester))
+
 #### Acronyms
 * **LT**: Local template, written in local queueconfig file (panda_queueconfig.json)
 * **RT**: Remote template, on http source fetched by cacher (e.g. on GitHub)
