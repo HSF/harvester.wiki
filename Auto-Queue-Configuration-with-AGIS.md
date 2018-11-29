@@ -121,7 +121,7 @@ Here explains how a configuration A will be "updated" with another configuration
 3. Define the template of each queue among all queues (RQ, DQ, LQ). Rules:
     * The template name for a queue will be defined by the queue with highest priority among all existing queue/queues among RQ, DQ, LQ with the same name AND taking a template. (following the priority rule)
     * If none of the queues with the same name takes template, then no template for this queue name.
-    * That is, for any specific template name, its template name will be defined by: LQ if LQ exists and LQ takes template else (DQ if DQ exists and DQ takes template else LQ)
+    * That is, for any specific template name, its template name will be defined by: LQ if LQ exists and LQ takes template else (DQ if DQ exists and DQ takes template else RQ)
     
 4. Generate configuration of each queue via steps:
     0. Start from an empty configuration object (say a JSON object `{}`)
@@ -129,7 +129,7 @@ Here explains how a configuration A will be "updated" with another configuration
     2. If RQ exists, update the configuration object with RQ.
     3. If DQ exists, update the configuration object with DQ (only associate parameters count here).
     4. If LQ exists, update the configuration object with LQ.
-    5. Then the configuration object is the FQ. In short, FQ = (template defined among RQ,DQ,LQ) updated with RQ, next updated with DB, then updated with RQ .
+    5. Then the configuration object is the FQ. In short, FQ = (template defined among RQ,DQ,LQ) updated with RQ, next updated with DQ, then updated with LQ .
     6. Go through some sanity checks, addition adjustments of FQ. If FQ ever gets checked as invalid (e.g. missing mandatory attributes like `submitter`), this queue will be skipped/unavailable in harvester.
     7. If FQ survives, it will be updated to harvester DB and harvester will submit workers for it.
 
