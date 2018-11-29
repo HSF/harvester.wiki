@@ -6,6 +6,38 @@ https://docs.google.com/document/d/1E97LoQNWgukV0dUatCbIOxnZROJjMPV36LLwt6t0-90/
 
 See [here](https://docs.google.com/document/d/1E97LoQNWgukV0dUatCbIOxnZROJjMPV36LLwt6t0-90/edit#heading=h.hd9dji3ysx14).
 
+# Configuration on Harvester
+
+Configuration on Harvester
+To make harvester work with auto queue configuration, one needs some lines in harvester.cfg:
+```
+[qconf]
+
+configFromCacher = True
+
+queueList =
+ DYNAMIC
+
+resolverModule = pandaharvester.harvestermisc.info_utils
+
+resolverClass = PandaQueuesDict
+
+
+[cacher]
+
+data =
+ ...
+ panda_queues.json||(URL of remote schedconfig JSON)
+ queues_config_file||(URL of remote queueconfig JSON)
+```
+
+On CERN_central_A,B these URLs are:
+* http://atlas-agis-api.cern.ch/request/ddmendpoint/query/list/?json&state=ACTIVE&site_state=ACTIVE&preset=dict&json_pretty=1&type[]=OS_LOGS&type[]=OS_ES
+* https://raw.githubusercontent.com/PanDAWMS/harvester_configurations/master/GRID/common_grid_queueconfig_template.json
+
+One can skip the line of “queues_config_file” if no remote queueconfig needed.
+
+
 # Details
 
 ## Basics
