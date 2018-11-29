@@ -7,7 +7,7 @@ https://docs.google.com/presentation/d/1dt2Fe2pkN-3F3xYJJ-HBVZyCCrvmKzOGFiXVky86
 
 # Introduction
 
-See [here](https://docs.google.com/document/d/1E97LoQNWgukV0dUatCbIOxnZROJjMPV36LLwt6t0-90/edit#heading=h.hd9dji3ysx14).
+See [docs](https://docs.google.com/document/d/1E97LoQNWgukV0dUatCbIOxnZROJjMPV36LLwt6t0-90/edit#heading=h.hd9dji3ysx14).
 
 # Configuration on Harvester
 
@@ -136,8 +136,11 @@ Here explains how a configuration A will be "updated" with another configuration
     6. Go through some sanity checks, addition adjustments of FQ. If FQ ever gets checked as invalid (e.g. missing mandatory attributes like `submitter`), this queue will be skipped/unavailable in harvester.
     7. If FQ survives, it will be updated to harvester DB and harvester will submit workers for it.
 
+## Examples
+See [slides](https://github.com/PanDAWMS/panda-harvester/wiki/Auto-Queue-Configuration-with-AGIS#slides) for some examples.
+
 
 # FAQ
-See Related Doc
+See [docs](https://github.com/PanDAWMS/panda-harvester/wiki/Auto-Queue-Configuration-with-AGIS#docs).
 
 ...to be continued
