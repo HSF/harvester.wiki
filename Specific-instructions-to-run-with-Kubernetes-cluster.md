@@ -1,7 +1,10 @@
+
 # Kubernetes Plugin
 
-## Kubernetes nodes
-Install CVMFS on every Kubernetes node and mount.
+## Handle CVMFS
+A few possible ways:
+* Install CVMFS on every Kubernetes node and mount.
+* At CERN, use cvmfs-csi as a k8s pvc and sc to mount in container.
 
 ## Harvester server
 ### Installation procedures
@@ -199,8 +202,12 @@ Also some parameters need to be adjusted:
     <th>Description</th>
   </tr>
   <tr>
+    <td>proxySecretPath</td>
+    <td>Path of the proxy file inside container. Can work with the k8s secret managing proxy</td>
+  </tr>
+  <tr>
     <td>x509UserProxy</td>
-    <td>Proxy file path</td>
+    <td>Proxy file path on Harvester node to pass to container. Only works if proxySecretPath NOT set</td>
   </tr>  
   <tr>
     <td>cpuAdjustRatio</td>
@@ -250,3 +257,8 @@ For example,
                 }
         },
 ```
+
+
+
+***
+_Authored by Mandy Yang, FaHui Lin_
