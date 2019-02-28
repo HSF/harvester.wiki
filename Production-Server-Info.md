@@ -76,9 +76,9 @@ Currently, HTCondor 8.6.11 is installed on CERN production harvesters.
 
 ### Python Binding
 
-The HTCondor Python binding 8.7.8 is installed on CERN production harvesters with pip:
+The HTCondor Python binding 8.9.0 is installed on CERN production harvesters with pip:
 ```
-# pip install --upgrade htcondor==8.7.8
+# pip install --upgrade htcondor==8.9.0
 ```
 Note that the python binding from condor-all yum package CANNOT work properly in harvester. Thus, pip htcondor is necessary.
 
