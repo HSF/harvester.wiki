@@ -83,7 +83,7 @@ Also it is possible to set logging level for each logger in the `log_level` sect
 ## Error reporting
 ### Payloads
 Payloads can report errors by adding 'pilotErrorCode', 'pilotErrorDiag', 'exeErrorCode', and 'exeErrorDiag'
-in the `workerAttributesFile`, which is explained in [this section](https://github.com/PanDAWMS/panda-harvester/wiki/Plugins-and-Agents-descriptions#update-jobs), or something equivalent for each messenger plugin.
+in the `workerAttributesFile`, which is explained in [this section](https://github.com/PanDAWMS/panda-harvester/wiki/Agents-and-Plugins-descriptions#update-jobs), or something equivalent for each messenger plugin.
 
 ### Plugins
 Plugins can report errors in their methods by calling
