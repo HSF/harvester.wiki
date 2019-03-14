@@ -1,6 +1,10 @@
 ### Intro
 Information of production harvester servers at CERN are recorded here.
 
+### Twiki
+
+Twiki page about central Harvester servers is [here](https://twiki.cern.ch/twiki/bin/view/PanDA/CentralHarvesterInstances).
+
 ***
 ##  Specifications of node
 * CERN Openstack VM managed by CSOps
