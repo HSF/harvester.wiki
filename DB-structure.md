@@ -171,6 +171,8 @@ The table for workers submitted by harvesters.
 | COMPUTINGELEMENT | VARCHAR2(128) | Gateway of the batch system |
 | NJOBS | NUMBER(6) | The number of associated jobs |
 | SUBMISSIONHOST | VARCHAR2(128) | The host name of submission node |
+| SUPERRORCODE | NUMBER(7) | Supplemental error code in any |
+| SUPERRORDIAG | VARCHAR2(500) | Supplemental error diagnostics |
 
 
 ### Harvester_Rel_Jobs_Workers
