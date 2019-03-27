@@ -91,16 +91,21 @@ Plugins can report errors in their methods by calling
 from pandaharvester.harvestercore.pilot_errors import PilotErrors
 jobSpec.set_pilot_error(PilotErrors.ERR_XYZ, diagnostic_message)
 ```
-if those methods take JobSpec or a lost of JobSpecs, or
+if those methods take JobSpec or a list of JobSpecs as input(s), or
 ```python
 workSpec.set_pilot_error(PilotErrors.ERR_XYZ, diagnostic_message)
 ```
-if those methods take WorkSpec or a lost of WorkSpecs,
+if those methods take WorkSpec or a list of WorkSpecs as input(s),
 where `ERR_XYZ` is an error code defined in the [PilotErrors](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/pilot_errors.py) class and `diagnostic_message`
 is a string of a diagnostic message. If a pilot error is set to a WorkSpec, all JobSpecs associated to
-the WorkSpec inherit the pilot error unless they set own pilot errors. 
+the WorkSpec inherit the pilot error unless they set own pilot errors.
 
+Plugins can provide supplemental information of worker errors to jobs even if those jobs have own error codes.
+```python
+workSpec.set_supplemental_error(WorkerErrors.error_codes[ERROR_CODE], diagnostic_message)
+```
 <br>
+which is propagated to jobSpec.supErrorCode and jobSpec.supErrorDiag. This is typically useful to give to jobs additional information of errors which may or may not be directly related to the jobs.
 
 ---
 
