@@ -1,3 +1,4 @@
+# Configuration of the Harvester agent to collect metrics
 Harvester service metrics can be pushed out. **It requires psutil >= 5.4.8 and harvester code after 12 Feb 2019**
 ```
 [service_monitor]
@@ -7,6 +8,16 @@ pidfile = /var/log/harvester/panda_harvester.pid
 ```
 * disk_volumes is optional, and supports a comma separated list of volumes
 * pidfile is only mandatory when using uwsgi
+
+The logs will be written to `panda-service_monitor.log`. A healthy snippet is:
+```
+2019-03-28 03:36:15,559 panda.log.service_monitor: DEBUG    Running service monitor
+2019-03-28 03:36:15,576 panda.log.service_monitor: DEBUG    Memory usage: 178.6640625 MiB/2.5024127947056387%, CPU usage: 0.0
+2019-03-28 03:36:15,589 panda.log.service_monitor: DEBUG    Disk usage of data: 69.0 %
+...
+```
+
+# Configuration of the central alerting agent
 
 Once harvester is pushing out service metrics, you need to configure the thresholds and alerts on the [alerting agent](https://github.com/PanDAWMS/harvester_service_monitoring). The completed xml file will have to be added to the configuration directory(send it to the service managers):
 ```
