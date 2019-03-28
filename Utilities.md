@@ -104,7 +104,7 @@ Plugins can provide supplemental information of worker errors to jobs even if th
 ```python
 workSpec.set_supplemental_error(WorkerErrors.error_codes[ERROR_CODE], diagnostic_message)
 ```
-which is propagated to jobSpec.supErrorCode and jobSpec.supErrorDiag. This is typically useful to give to jobs additional information of errors which may or may not be directly related to the jobs. Error codes are defined in [WorkerErrors](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/worker_errors.py).
+which is propagated to jobSpec.supErrorCode and jobSpec.supErrorDiag. This is typically useful to give to jobs additional diagnostic information which may or may not be directly related to the jobs. Error codes are defined in [WorkerErrors](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/worker_errors.py).
 
 <br>
 
