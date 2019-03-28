@@ -1,4 +1,4 @@
-Harvester service metrics can be pushed out. **It requires psutil >= 5.4.8**
+Harvester service metrics can be pushed out. **It requires psutil >= 5.4.8 and harvester code after 12 Feb 2019**
 ```
 [service_monitor]
 active = True
