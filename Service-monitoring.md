@@ -8,7 +8,7 @@ pidfile = /var/log/harvester/panda_harvester.pid
 * disk_volumes is optional, and supports a comma separated list of volumes
 * pidfile is only mandatory when using uwsgi
 
-Once harvester is pushing out service metrics, you need to configure the thresholds and alerts (https://github.com/PanDAWMS/harvester_service_monitoring). The completed xml file will have to be added to the configuration directory:
+Once harvester is pushing out service metrics, you need to configure the thresholds and alerts on the [alerting agent](https://github.com/PanDAWMS/harvester_service_monitoring). The completed xml file will have to be added to the configuration directory(send it to the service managers):
 ```
 <?xml version="1.0"?>
 <instances>
