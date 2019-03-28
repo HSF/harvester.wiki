@@ -45,3 +45,5 @@ Once harvester is pushing out service metrics, you need to configure the thresho
     </instance>
 </instances>
 ```
+* lastsubmittedworker and lastheartbeat examples: 30 (minutes), 60d... (you can disable the metric in cases where you don't expect regular worker submission)
+* disk_warning/critical, cpu_warning/critical, memory_warning/critical: 50 (expressed in %)
