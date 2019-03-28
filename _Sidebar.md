@@ -29,6 +29,7 @@ Production & commissioning
 | [Condor experiences](Condor-plugin-troubleshooting) |
 | [Commissioning on the grid](Commissioning-on-the-grid) |
 | [Production servers](Production-server-info) |
+| [Service monitoring](Service-monitoring) |
 | [Auto Queue Configuration with AGIS](Auto-Queue-Configuration-with-AGIS) |
 | [GCE setup](Specific-instructions-to-run-a-GCE-cluster) |
 | [Kubernetes setup](Specific-instructions-to-run-with-Kubernetes-cluster) |
