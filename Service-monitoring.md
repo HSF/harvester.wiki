@@ -1,5 +1,5 @@
 # Configuration of the Harvester agent to collect metrics
-Harvester service metrics can be pushed out. **It requires psutil >= 5.4.8 and harvester code after 12 Feb 2019**
+Harvester service metrics can be pushed out. You need to enable it in your harvester configuration file. **It requires psutil >= 5.4.8 and harvester code after 12 Feb 2019**
 ```
 [service_monitor]
 active = True
