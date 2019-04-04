@@ -235,7 +235,7 @@ _N.B.: This operation removes everything from monitor FIFO first, and then popul
 _N.B.: It is recommended to repopulate monitor fifo when harvester service stops; i.e. when the FIFO is not accessed by other processes. And restart harvester service afterwards.  (Though it is possible to repopulate monitor fifo when harvester service running)_
 
 
-## How to setup plugin cache
+## How to setup monitor plugin cache
 Some monitor plugins (e.g. HTCondor monitor) have cache functionality utilizing Harvester FIFO.
 
 To enable and configure it, modify pluginCache* in [monitor] section in harvester.cfg . E.g.:
@@ -246,6 +246,60 @@ To enable and configure it, modify pluginCache* in [monitor] section in harveste
 # plugin cache parameters (used if monitor plugin supports)
 pluginCacheEnable = True
 pluginCacheRefreshInterval = 300
+```
+
+
+## How to setup monitor event-based check mechanism
+(Available since Harvester version 0.1.0-rc)
+
+Beside periodic polling the resource for status update all workers, now monitor agent can also check only partial workers at a time where the monitor agent gets the workers' update "event". (Note here the "event" means an update event of the worker, including batch status change etc. so it can be checked; **nothing to do with** PanDA job events.)
+
+
+
+A complete configuration of monitor section may look like: 
+
+```
+[monitor]
+nThreads = 6 
+maxWorkers = 750
+lockInterval = 300
+checkInterval = 3600
+sleepTime = 2400
+workerQueueTimeLimit = 172800
+
+fifoEnable = True
+fifoSleepTimeMilli = 5000
+fifoCheckInterval = 1800
+fifoCheckDuration = 15
+checkTimeout = 3600
+#fifoMaxWorkersToPopulate = 10000
+fifoMaxWorkersPerChunk = 500
+fifoForceEnqueueInterval = 10800
+fifoMaxPreemptInterval = 60
+
+pluginCacheEnable = True
+pluginCacheRefreshInterval = 300
+
+eventBasedEnable = True
+eventBasedPlugins = 
+  [
+    {
+      "module": "pandaharvester.harvestermonitor.htcondor_monitor",
+      "name": "HTCondorMonitor",
+      "submissionHost_list": [
+          "aipanda023.cern.ch,aipanda023.cern.ch:19618",
+          "aipanda024.cern.ch,aipanda024.cern.ch:19618",
+          "aipanda183.cern.ch,aipanda183.cern.ch:19618",
+          "aipanda184.cern.ch,aipanda184.cern.ch:19618"
+        ]
+    }
+  ]
+eventBasedCheckInterval = 300
+eventBasedTimeWindow = 450
+eventBasedCheckMaxEvents = 500
+eventBasedEventLifetime = 1800
+eventBasedRemoveMaxEvents = 2000
+
 ```
 
 
