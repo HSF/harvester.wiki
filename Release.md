@@ -1,3 +1,11 @@
+### Intro
+Currently only admins of Harvester repository can make releases.
+
+Harvester has a file `pandaharvester/panda_pkg_info.py` in code to mark the version. From v0.1.0-rc , code of all commits except in "release" branch need to have the "-rc" (release candidate) suffix in version.
+
+When a commit is tested to be stable, repository admin can mark the version without "-rc" suffix, and tag the release version in git.
+
+
 ### Procedure to Make New Release
 
 On local host, one must fetch remote branches from Harvester repository (say named "cern_official" on local host). At least "master" and "release" branch must exist.
