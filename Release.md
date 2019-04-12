@@ -55,4 +55,4 @@ For example of v0.1.0, type "v0.1.0" in "**Tag version**" and "**Release title**
 
 Then click on "**Publish release**" button.
 
-Done. We will have a new release like [this](https://github.com/PanDAWMS/panda-harvester/releases/tag/v0.1.0) .
+Done. We will have a new release like [this](https://github.com/PanDAWMS/panda-harvester/releases/tag/v0.1.0)
