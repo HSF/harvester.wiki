@@ -18,6 +18,7 @@ Developer pages
 | [Plugin utilities](Utilities) |
 | [Workflows supported by harvester](Workflows) |
 | [Developer Q&A](Developer-Q&A) |
+| [Release](Release) |
 
 Development guides
 | :--- |
