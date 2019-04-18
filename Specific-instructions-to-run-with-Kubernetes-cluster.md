@@ -461,8 +461,38 @@ Example of queue configuration json file:
                 }
     }
 ```
+# K8s scheduling: packing nodes rather than spreading
+K8s default scheduling spreads the pods across the nodes with a Round Robin algorithm. This can cause single core pods to spread across all nodes and preventing multi core pods to be scheduled. You can define a custom scheduling policy. Here is the example that worked for us:
 
+* On the master node define the policy file, including priority stratagy "{"name" : "MostRequestedPriority", "weight" : 1}" at /etc/kubernetes/scheduler-policy.json
 
+```
+{
+  "kind" : "Policy",
+  "apiVersion" : "v1",
+  "predicates" : [
+    {"name" : "GeneralPredicates"},
+    {"name" : "MatchInterPodAffinity"},
+    {"name" : "NoDiskConflict"},
+    {"name" : "NoVolumeZoneConflict"},
+    {"name" : "PodToleratesNodeTaints"}
+    ],
+  "priorities" : [
+    {"name" : "MostRequestedPriority", "weight" : 1},
+    {"name" : "InterPodAffinityPriority", "weight" : 2}
+    ]
+  }
+```
+
+* In /etc/kubernetes/scheduler refer to the policy config file in KUBE_SCHEDULER_ARGS:
+```
+  KUBE_SCHEDULER_ARGS="--leader-elect=true --policy-config-file /etc/kubernetes/scheduler-policy.json"
+```
+
+* Then restart scheduler to make the changes take effect:
+```
+  $ systemctl restart kube-scheduler.service
+```
 
 ***
 _Authored by Mandy Yang, FaHui Lin_
