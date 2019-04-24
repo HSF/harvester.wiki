@@ -254,6 +254,8 @@ pluginCacheRefreshInterval = 300
 
 Beside periodic polling the resource for status update all workers, now monitor agent can also check only partial workers at a time where the monitor agent gets the workers' update "event". (Note here the "event" means an update event of the worker, including batch status change etc. so it can be checked; **nothing to do with** PanDA job events.)
 
+Note the monitor event-based check mechanism has to run with monitor fifo mechanism enabled.
+
 #### Requirements on monitor plugin
 
 To run harvester monitor agent with event-based check mechanism, the monitor plugin needs to have the method `report_updated_workers` which reports the workers just updated and their update timestamp (Check DummyMonitor for details of this method).
@@ -264,7 +266,7 @@ Harvester monitor agent calls `report_updated_workers` of the plugin periodicall
 
 #### Harvester configuration
 
-In harvester configuration `[monitor]` section, one needs to have `eventBasedEnable` to be `True`, and specify which plugin(s) in `eventBasedPlugins` in json format (array of objects).
+In harvester configuration `[monitor]` section, one needs to have `fifoEnable` and `eventBasedEnable` to be `True`, and specify which plugin(s) in `eventBasedPlugins` in json format (array of objects).
 
 Besides, specify the parameters: `eventBasedCheckInterval`, `eventBasedTimeWindow`, `eventBasedCheckMaxEvents`, `eventBasedEventLifetime`, `eventBasedRemoveMaxEvents`.
 
