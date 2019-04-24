@@ -254,7 +254,19 @@ pluginCacheRefreshInterval = 300
 
 Beside periodic polling the resource for status update all workers, now monitor agent can also check only partial workers at a time where the monitor agent gets the workers' update "event". (Note here the "event" means an update event of the worker, including batch status change etc. so it can be checked; **nothing to do with** PanDA job events.)
 
+#### Requirements on monitor plugin
 
+To run harvester monitor agent with event-based check mechanism, the monitor plugin needs to have the method `report_updated_workers` which reports the workers just updated and their update timestamp (Check DummyMonitor for details of this method).
+
+Note that the method should report the `workerID` (NOT `batchID` !!) of the workers. Thus, it is the batch/resource-facing system that has the responsibility to record the workerID in the batch jobs, which the monitor plugin can access.
+
+Harvester monitor agent calls `report_updated_workers` of the plugin periodically to get all newly updated workers in a shot.
+
+#### Harvester configuration
+
+In harvester configuration `[monitor]` section, one needs to have `eventBasedEnable` to be `True`, and specify which plugin(s) in `eventBasedPlugins` in json format (array of objects).
+
+Besides, specify the parameters: `eventBasedCheckInterval`, `eventBasedTimeWindow`, `eventBasedCheckMaxEvents`, `eventBasedEventLifetime`, `eventBasedRemoveMaxEvents`.
 
 A complete configuration of monitor section may look like: 
 
