@@ -34,3 +34,4 @@ Production & commissioning
 | [Auto Queue Configuration with AGIS](Auto-Queue-Configuration-with-AGIS) |
 | [GCE setup](Specific-instructions-to-run-a-GCE-cluster) |
 | [Kubernetes setup](Specific-instructions-to-run-with-Kubernetes-cluster) |
+| [SSH+RPC middleware setup](Specific-instructions-to-run-harvester-with-ssh-rpc-middleware) |
