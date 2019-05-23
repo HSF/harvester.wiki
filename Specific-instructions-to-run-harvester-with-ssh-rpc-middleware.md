@@ -4,7 +4,7 @@ Basic description of SSH RPC middleware: see [here](https://github.com/PanDAWMS/
 The queue configuration depends on the architecture of the cluster (HPC) and the use case.
 
 ### Limitations
-The plugins to run remotely through SSH + RPC (by rpc_bot) should be able run independently of harvester server. That is, the plugins cannot not access Harvester DB (cannot call `dbInterface` methods) or access file paths on the harvester server (when there is no shared file system across harvester server and HPC).
+The plugins to run remotely through SSH + RPC (by rpc_bot) should be able run independently of harvester server. That is, the plugins to run remotely **CANNOT** access Harvester DB (cannot call `dbInterface` methods) or access file paths on the harvester server (when there is no shared file system across harvester server and HPC).
 
 ### Generic use case
 Consider an HPC:
@@ -79,4 +79,4 @@ The queue configuration (partial) may look like this:
                         "jumpPort": 22
                 }
 ```
-Note that the paths set for the plugin with rpc (e.g. messenger `accessPoint`) are the *remote* ones; i.e. on the HPC side.
+Note that the paths set for the plugin with rpc (e.g. messenger `accessPoint`) are the **remote** ones; i.e. on the HPC side.
