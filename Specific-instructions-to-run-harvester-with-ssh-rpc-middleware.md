@@ -24,4 +24,56 @@ That is, harvester runs the following plugins remotely:
 * preparator
 * stager
 
+The queue configuration (partial) may look like this:
 
+```
+                "preparator": {
+                        "name": "SomePreparator",
+                        "module": "pandaharvester.harvesterpreparator.some_preparator",
+                        "basePath": "/some/remote/base/path",
+                        "middleware": "rpc"
+                },
+                "submitter": {
+                        "name":"SlurmSubmitter",
+                        "module":"pandaharvester.harvestersubmitter.slurm_submitter",
+                        "nCore": 9600,
+                        "nCorePerNode": 48,
+                        "templateFile": "/some/remote/template.sh",
+                        "middleware": "rpc"
+                },
+                "messenger": {
+                        "name": "SharedFileMessenger",
+                        "module": "pandaharvester.harvestermessenger.shared_file_messenger",
+                        "accessPoint": "/some/remote/path/${workerID}",
+                        "middleware": "rpc"
+                },
+                "stager": {
+                        "name":"SomeStager",
+                        "module":"pandaharvester.harvesterstager.some_stager",
+                        "middleware": "rpc"
+                },
+                "monitor": {
+                        "name":"SlurmMonitor",
+                        "module":"pandaharvester.harvestermonitor.slurm_monitor",
+                        "middleware": "rpc"
+                },
+                "sweeper": {
+                        "name": "SlurmSweeper",
+                        "module": "pandaharvester.harvestersweeper.slurm_sweeper",
+                        "middleware": "rpc"
+                },
+                "rpc": {
+                        "name": "RpcHerder",
+                        "module": "pandaharvester.harvestermiddleware.rpc_herder",
+                        "remoteHost": "some.remote.host",
+                        "remoteBindPort": 18861,
+                        "numTunnels": 3,
+                        "sshUserName": "someusername",
+                        "sshPassword": null,
+                        "privateKey": "/some/private/key",
+                        "passPhrase": "somepassphrase",
+                        "jumpHost": "some.jump.host",
+                        "jumpPort": 22
+                }
+```
+Note that the paths set for the plugin with rpc (e.g. messenger `accessPoint`) are the *remote* ones; i.e. on the HPC side.
