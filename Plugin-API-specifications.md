@@ -171,7 +171,7 @@ error dialog | string | Error dialog if any
 
 Zip output files asynchronously. Asynchronous zipping is enabled when `usePostZipping` is set to True in the stager section in panda_harvester.cfg. This method is followed by post_zip_output(), which is typically
         useful to trigger an asynchronous zipping mechanism such as batch job.
-This method loops over jobspec.outFiles, which is a list of zip file's FileSpecs, to make a zip file for each zip file's FileSpec. FileSpec.associatedFiles is a list of FileSpecs of associated files to be zipped. The path of each associated file is available in associated file's FileSpec.path.
+This method loops over jobspec.outFiles, which is a list of zip file's FileSpecs, to make a zip file for each zip file's FileSpec. FileSpec.associatedFiles is a list of FileSpecs for associated files to be zipped. The path of each associated file is available in associated file's FileSpec.path.
 
 __Args:__
 
