@@ -150,7 +150,48 @@ error dialog | string | Error dialog if any
 
 **`def zip_output(self, jobspec)`**
 
-Zip output files. This method loops over jobspec.outFiles to make a zip file for each outFileSpec from FileSpec.associatedFiles which is a list of toZipFileSpec to be zipped. The file path is available in toZipFileSpec. One zip files are made, their toZipFileSpec.path and toZipFileSpec.fsize need to be set.
+Zip output files. This method loops over jobspec.outFiles, which is a list of zip file's FileSpecs, to make a zip file for each zip file's FileSpec. FileSpec.associatedFiles is a list of FileSpecs of associated files to be zipped. The path of each associated file is available in associated file's FileSpec.path. Once zip files are made, their FileSpec.path, FileSpec.fsize and FileSpec.chksum need to be set.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+jobspec | JobSpec | Job specifications
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return code | bool | True for success, False otherwise
+error dialog | string | Error dialog if any
+
+<br>
+
+**`def async_zip_output(self, jobspec)`**
+
+Zip output files asynchronously. This method is followed by post_zip_output(), which is typically
+        useful to trigger an asynchronous zipping mechanism such as batch job.
+This method loops over jobspec.outFiles, which is a list of zip file's FileSpecs, to make a zip file for each zip file's FileSpec. FileSpec.associatedFiles is a list of FileSpecs of associated files to be zipped. The path of each associated file is available in associated file's FileSpec.path.
+
+__Args:__
+
+ name | type | description 
+--- | --- | ---
+jobspec | JobSpec | Job specifications
+
+__Return:__
+
+name | type | description 
+--- | --- | ---
+return code | bool | True for success, False otherwise
+error dialog | string | Error dialog if any
+
+<br>
+
+**`def post_zip_output(self, jobspec)`**
+
+This method is executed after async_zip_output(), to do post-processing for zipping.
+        Once zip files are made, this method need to look over jobspec.outFiles to set their FileSpec.path, FileSpec.fsize, and FileSpec.chksum.
 
 __Args:__
 
