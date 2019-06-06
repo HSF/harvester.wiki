@@ -148,6 +148,10 @@ error dialog | string | Error dialog if any
 
 <br>
 
+## Zipping
+[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterzipper/dummy_zipper.py)
+
+### Methods
 **`def zip_output(self, jobspec)`**
 
 Zip output files. This method loops over jobspec.outFiles, which is a list of zip file's FileSpecs, to make a zip file for each zip file's FileSpec. FileSpec.associatedFiles is a list of FileSpecs of associated files to be zipped. The path of each associated file is available in associated file's FileSpec.path. Once zip files are made, their FileSpec.path, FileSpec.fsize and FileSpec.chksum need to be set.
