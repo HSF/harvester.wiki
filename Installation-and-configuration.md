@@ -129,6 +129,7 @@ Here is the list of queue attributes.
 Name | Description  
 --- | --- 
 prodSourceLabel | Source label of the queue. _managed_ for production
+prodSourceLabelRandomWeightsPermille | The probability distribution (in permille) to randomize the source label of the jobs that job_fetcher fetches. E.g. `"prodSourceLabelRandomWeightsPermille": {"rc_test":150, "rc_test2":200, "rc_alrb":250}` makes job_fetcher to fetch rc_test jobs in 15% probability, rc_test2 in 20%, rc_alrb in 25%, and jobs of `prodSourceLabel` (defined above) in the rest 40%
 nQueueLimitJob | The max number of jobs pre-fetched and queued, i.e. jobs in starting state. This attribute is ignored if nQueueLimitJobRatio is used. See [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Agents-and-Plugins-descriptions#jobfetcher) for the details
 nQueueLimitJobRatio | The target ration of the number of starting jobs to the number of running jobs. See [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Agents-and-Plugins-descriptions#jobfetcher) for the details
 nQueueLimitJobMax | Supplemental attribute for nQueueLimitJobRatio to define the upper limit on the number of starting jobs. See [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Agents-and-Plugins-descriptions#jobfetcher) for the details
