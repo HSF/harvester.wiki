@@ -385,4 +385,19 @@ Parameters for the plugin are as follows:
 | x509UserProxy  | The path of x509 proxy file to use. It will be used to substitute for the placeholder {x509UserProxy} in template SDF. (default: OS env $X509_USER_PROXY) |
 | useAtlasGridCE  | The boolean about whether to use ATLAS Grid CEs. If true, CE information will be automatically obtained from AGIS, and substitute for the placeholders in SDF template about CE {ceXXX}. Used in Harvester GRID commissioning. (default: false) |
 | CEtemplateDir | The path of the directory containing SDF template files for different flavors of CEs (Now arc-ce.sdf, cream-ce.sdf, htcondor-ce.sdf). Only works if templateFile is omitted AND useAtlasGridCE is true. If working, harvester chooses the SDF template of corresponding filename under the directory for condor submission. (default: None)  |
- 
+
+
+### Extractor and Auxiliary preparator plugins
+There are two types of special plugins to handle auxiliary files of jobs, which are not normal input files, such as sandbox files for analysis, container images, and transformations. Extractor plugins are used in JobFetcher to extract information about auxiliary files from jobs. For example, [AnalysisExtractor](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterextractor/analysis_extractor.py) parses job attributes and parameters to get URLs of sandbox file, container image, and transformation. Auxiliary preparator plugins are used in Preparator in addition to primary preparator plugins. Auxiliary preparator plugins take care of only auxiliary files while primary preparator plugins take care of normal input files. It is possible to use the same plugins for normal input and auxiliary files if they can be transferred using the same protocol and/or machinery. Extractor and auxiliary preparator plugins need to be defined in queue_config.json with `extractor` and `aux_preparator` keys for each queue. For example,
+```python
+                "aux_preparator": {
+                        "name": "AnalysisAuxPreparator",
+                        "module": "pandaharvester.harvesterpreparator.analysis_aux_preparator",
+                        "localBasePath":"/data/aux/rucio"
+                },
+                "extractor": {
+                        "name": "AnalysisExtractor",
+                        "module": "pandaharvester.harvesterextractor.analysis_extractor"
+                }
+```
+which uses AnalysisExtractor to extract information and [AnalysisAuxPreparator](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterpreparator/analysis_aux_preparator.py) to transfer auxiliary files.
