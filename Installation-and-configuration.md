@@ -16,7 +16,7 @@ $ pip install pip --upgrade
 $ pip install --upgrade setuptools>=39.0.1
 
 $ # install panda components
-$ pip install git+git://github.com/PanDAWMS/panda-harvester.git
+$ pip install git+git://github.com/HSF/harvester.git
 
 $ # copy sample setup and config files
 $ mv etc/sysconfig/panda_harvester.rpmnew.template  etc/sysconfig/panda_harvester
@@ -28,7 +28,7 @@ $ mv etc/panda/panda_harvester.cfg.rpmnew.template etc/panda/panda_harvester.cfg
 ### Setup and system configuration files
 Several parameters need to be adjusted in the setup file (etc/sysconfig/panda_harvester)
 and two config files (etc/panda/panda_common.cfg and etc/panda/panda_harvester.cfg).
-panda_harvester.cfg can be put remotely (see [remote configuration files](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#remote-configuration-files)).
+panda_harvester.cfg can be put remotely (see [remote configuration files](https://github.com/HSF/harvester/wiki/Installation-and-configuration#remote-configuration-files)).
 
 The following parameters need to be modified in etc/sysconfig/panda_harvester.
 
@@ -43,7 +43,7 @@ export PANDA_HOME=$VIRTUAL_ENV
 export PYTHONPATH=$VIRTUAL_ENV/lib/python2.7/site-packages/pandacommon:$VIRTUAL_ENV/lib/python2.7/site-packages
 ```
 
-The **logdir** needs to be set in etc/panda/panda_common.cfg. It is recommended to use a non-NFS directory to avoid buffering. [Here](https://github.com/PanDAWMS/panda-harvester/wiki/Utilities#logging) are additional explanations for logging parameters.
+The **logdir** needs to be set in etc/panda/panda_common.cfg. It is recommended to use a non-NFS directory to avoid buffering. [Here](https://github.com/HSF/harvester/wiki/Utilities#logging) are additional explanations for logging parameters.
 
 Name | Description 
 --- | --- 
@@ -84,10 +84,10 @@ On the other hand, `xyzInterval` defines how often the objects are processed by 
 
 Plug-ins for each PandaQueue is configured in the queue configuration file.
 The filename is defined in **qconf.configFile**. It has to be put in the $PANDA_HOME/etc/panda
-directory and/or at URL (see [remote configuration files](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#remote-configuration-files)). This file might be integrated in the information system json in the future, but for
+directory and/or at URL (see [remote configuration files](https://github.com/HSF/harvester/wiki/Installation-and-configuration#remote-configuration-files)). This file might be integrated in the information system json in the future, but for
 now it has to be manually created. Here are examples of the queue configuration file for
-[the grid](https://github.com/PanDAWMS/panda-harvester/blob/master/examples/panda_queueconfig_grid.json)
-and for [HPC](https://github.com/PanDAWMS/panda-harvester/blob/master/examples/panda_queueconfig_hpc.json).
+[the grid](https://github.com/HSF/harvester/blob/master/examples/panda_queueconfig_grid.json)
+and for [HPC](https://github.com/HSF/harvester/blob/master/examples/panda_queueconfig_hpc.json).
 The contents is a json dump of 
 
 ```python
@@ -130,10 +130,10 @@ Name | Description
 --- | --- 
 prodSourceLabel | Source label of the queue. _managed_ for production
 prodSourceLabelRandomWeightsPermille | The probability distribution (in permille) to randomize the source label of the jobs that job_fetcher fetches. E.g. `"prodSourceLabelRandomWeightsPermille": {"rc_test":150, "rc_test2":200, "rc_alrb":250}` makes job_fetcher to fetch rc_test jobs in 15% probability, rc_test2 in 20%, rc_alrb in 25%, and jobs of `prodSourceLabel` (defined above) in the rest 40%
-nQueueLimitJob | The max number of jobs pre-fetched and queued, i.e. jobs in starting state. This attribute is ignored if nQueueLimitJobRatio is used. See [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Agents-and-Plugins-descriptions#jobfetcher) for the details
-nQueueLimitJobRatio | The target ration of the number of starting jobs to the number of running jobs. See [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Agents-and-Plugins-descriptions#jobfetcher) for the details
-nQueueLimitJobMax | Supplemental attribute for nQueueLimitJobRatio to define the upper limit on the number of starting jobs. See [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Agents-and-Plugins-descriptions#jobfetcher) for the details
-nQueueLimitJobMin | Supplemental attribute for nQueueLimitJobRatio to define the lower limit on the number of starting jobs. See [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Agents-and-Plugins-descriptions#jobfetcher) for the details
+nQueueLimitJob | The max number of jobs pre-fetched and queued, i.e. jobs in starting state. This attribute is ignored if nQueueLimitJobRatio is used. See [this page](https://github.com/HSF/harvester/wiki/Agents-and-Plugins-descriptions#jobfetcher) for the details
+nQueueLimitJobRatio | The target ration of the number of starting jobs to the number of running jobs. See [this page](https://github.com/HSF/harvester/wiki/Agents-and-Plugins-descriptions#jobfetcher) for the details
+nQueueLimitJobMax | Supplemental attribute for nQueueLimitJobRatio to define the upper limit on the number of starting jobs. See [this page](https://github.com/HSF/harvester/wiki/Agents-and-Plugins-descriptions#jobfetcher) for the details
+nQueueLimitJobMin | Supplemental attribute for nQueueLimitJobRatio to define the lower limit on the number of starting jobs. See [this page](https://github.com/HSF/harvester/wiki/Agents-and-Plugins-descriptions#jobfetcher) for the details
 nQueueLimitWorker | The max number of workers queued in the batch system, i.e. workers in submitted, pending, or idle state
 maxWorkers | The max number of workers. maxWorkers-nQueueLimitWorker is the number of running workers
 maxNewWorkersPerCycle | The max number of workers which can be submitted in a single submission cycle. 0 by default to be unlimited
@@ -152,7 +152,7 @@ from agentModle import agentName
 agent = agentName()
 ```
 is internally invoked. Other agent attributes are set to the agent instance as instance variables.
-Parameters for plugins are described in [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Plugins-and-Agents-descriptions).
+Parameters for plugins are described in [this page](https://github.com/HSF/harvester/wiki/Plugins-and-Agents-descriptions).
 
 
 ### init.d script
@@ -228,7 +228,7 @@ $ pip install supervisor
 ```
 An example of supervisord configuration file is available at etc/panda/panda_supervisord.cfg.
 You need to rename it to panda_supervisord.cfg and change logfile, pidfile, and command parameters accordingly.
-The command parameter uses the [init.d script](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#initd-script). `PROGNAME` in the init.d script needs to be changed to
+The command parameter uses the [init.d script](https://github.com/HSF/harvester/wiki/Installation-and-configuration#initd-script). `PROGNAME` in the init.d script needs to be changed to
 ```
 PROGNAME='python -u '${SITE_PACKAGES_PATH}'/pandaharvester/harvesterbody/master.py --foreground'
 ```
@@ -422,7 +422,7 @@ server {
 Then reload nginx service, and it's done.
 
 
-Apache messenger testing approach: same as https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration/_edit#to-test-apache-messenger
+Apache messenger testing approach: same as https://github.com/HSF/harvester/wiki/Installation-and-configuration/_edit#to-test-apache-messenger
 
 
 ### Remote configuration files
