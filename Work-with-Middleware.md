@@ -2,13 +2,13 @@
 It is possible to separately run a core-part of harvester on a local host and a peripheral-part on a remote host. This is typically useful to have a central harvester instance for multiple resources which have limited operational policies, e.g., some HPCs where outbound network connections are forbidden, only ssh-access is allowed, and so on.
 The following diagram shows normal sequence with an agent, plugin, and resource, 
 
-<img src="https://github.com/PanDAWMS/panda-harvester/blob/master/images/Seq_wo_MW.png" width="500"> 
+<img src="https://github.com/HSF/harvester/blob/master/images/Seq_wo_MW.png" width="500"> 
 
 where the agent accesses the resource through the plugin. All of them run locally. Note that the resource in the picture essentially represents local API to the resource.    
 <br/>
 The sequence can be split using an RPC middleware as shown in the next picture,
 
-<img src="https://github.com/PanDAWMS/panda-harvester/blob/master/images/Seq_with_MW.png" width="800"> 
+<img src="https://github.com/HSF/harvester/blob/master/images/Seq_with_MW.png" width="800"> 
 
 where MW_Herder is a part of
 the middleware running locally to manipulate MW_Bot. MW_Bot is also a part of the middleware running remotely to access the resource through the plugin. MW_Herder and MW_Bot communicate with each other though SSH tunnels. The MW_Herder behaves like the plugin from the agent point of view, while the plugin receives function calls from the MW_Bot. So the same agent and plugin can be used both for the normal and core/peripheral use-cases. Moreover, note that in the core/peripheral use-case completely identical software stack is installed locally and remotely, so additional development is not required for remote operation.
@@ -66,7 +66,7 @@ you need to add an element with the `rpc` key and `"middleware": "rpc"` to agent
 It is possible to set a list of function names to `bareFunctions`, so that those functions are locally executed using bare plugins, which is typically useful to execute only a few functions on the remote host. 
 
 In this example, cori.nersc.gov is used as a jump host to login to cori04. cori.nersc.gov is a LB and cori04 is the remote host where the peripheral-part will run.
-`numTunnels` is the number of SSH tunnels to the remote host. At this stage, you can check if the configuration is good to establish SSH tunnels, after setting up test environment as described in the [Testing and running](https://github.com/PanDAWMS/panda-harvester/wiki/Testing-and-running) section
+`numTunnels` is the number of SSH tunnels to the remote host. At this stage, you can check if the configuration is good to establish SSH tunnels, after setting up test environment as described in the [Testing and running](https://github.com/HSF/harvester/wiki/Testing-and-running) section
 ```
 $ python lib/python*/site-packages/pandaharvester/harvestertest/sshTunnelTest.py
 ```
@@ -109,5 +109,5 @@ $ kill `cat /var/tmp/harvester_rpc.pid`
 ```
 
 ### Testing and running
-There is noting special to test or run. Just follow instructions in [this section](https://github.com/PanDAWMS/panda-harvester/wiki/Testing-and-running).
+There is noting special to test or run. Just follow instructions in [this section](https://github.com/HSF/harvester/wiki/Testing-and-running).
 

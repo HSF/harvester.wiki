@@ -8,7 +8,7 @@ A few possible ways:
 
 ## Harvester server
 ### Installation procedures
-After finished [Installation and Configuration](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration), please install kubernetes python client:
+After finished [Installation and Configuration](https://github.com/HSF/harvester/wiki/Installation-and-configuration), please install kubernetes python client:
 ```
 pip install kubernetes
 ```
@@ -376,7 +376,7 @@ spec:
               echo -e "export computingSite=$computingSite\nexport pandaQueueName=$pandaQueueName\nexport proxySecretPath=$proxySecretPath\nexport proxyContent='$proxyContent'\nexport workerID=$workerID\nexport logs_frontend_w=$logs_frontend_w\nexport logs_frontend_r=$logs_frontend_r\nexport PANDA_JSID=$PANDA_JSID\nexport resourceType=$resourceType\n" > /etc/profile.d/job-setup.sh;
               groupadd -g 1308 atlasprd;
               useradd -u 41000 -g 1308 atlasprd;
-              su - atlasprd -c "cd /home/atlasprd; curl -4 https://raw.githubusercontent.com/PanDAWMS/panda-harvester/flin/pandaharvester/harvestercloud/k8s_startup_script.py -o /home/atlasprd/k8s_startup_script.py; python /home/atlasprd/k8s_startup_script.py";
+              su - atlasprd -c "cd /home/atlasprd; curl -4 https://raw.githubusercontent.com/HSF/harvester/flin/pandaharvester/harvestercloud/k8s_startup_script.py -o /home/atlasprd/k8s_startup_script.py; python /home/atlasprd/k8s_startup_script.py";
           securityContext:
             allowPrivilegeEscalation: false
 

@@ -1,9 +1,9 @@
 ## General notes
-Most of plugin methods take instances of [JobSpec](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/job_spec.py) class or [WorkSpec](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/WorkSpec.py) class as input. The dictionary of job specifications given by the PanDA server is available in JobSpec.jobParams. Each worker communicates with Harvester through the access point which is specified in WorkSpec.getAccessPoint().
-Some plugins need to access [FileSpec](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/file_spec.py) objects for their actions like staging in or out. Generally one plugin instance is instantiated for each agent action, e.g., one Submitter and one WorkerMaker
+Most of plugin methods take instances of [JobSpec](https://github.com/HSF/harvester/blob/master/pandaharvester/harvestercore/job_spec.py) class or [WorkSpec](https://github.com/HSF/harvester/blob/master/pandaharvester/harvestercore/WorkSpec.py) class as input. The dictionary of job specifications given by the PanDA server is available in JobSpec.jobParams. Each worker communicates with Harvester through the access point which is specified in WorkSpec.getAccessPoint().
+Some plugins need to access [FileSpec](https://github.com/HSF/harvester/blob/master/pandaharvester/harvestercore/file_spec.py) objects for their actions like staging in or out. Generally one plugin instance is instantiated for each agent action, e.g., one Submitter and one WorkerMaker
 instances for a single submission cycle.
 
-Plugins can be configured per panda queue in $PANDA_HOME/etc/panda/panda_queueconfig.json. Here is an example of [panda_queueconfig.json](https://github.com/PanDAWMS/panda-harvester/blob/master/examples/panda_queueconfig.json).
+Plugins can be configured per panda queue in $PANDA_HOME/etc/panda/panda_queueconfig.json. Here is an example of [panda_queueconfig.json](https://github.com/HSF/harvester/blob/master/examples/panda_queueconfig.json).
 For example,
 
     "BNL_HARVESTER_TEST": {
@@ -25,7 +25,7 @@ Then “host” and “port” can be used in the plugin as instance variables, 
 Specifications of plugins and their methods are explained in the following sections.
 
 ## Stage-in
-[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterpreparator/dummy_preparator.py)
+[Example](https://github.com/HSF/harvester/blob/master/pandaharvester/harvesterpreparator/dummy_preparator.py)
 
 ### Methods
 **`def trigger_preparation(self, jobspec)`**
@@ -100,7 +100,7 @@ error dialog | string | Error dialog if any
 <br>
 
 ## Stage-out
-[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterstager/dummy_stager.py)
+[Example](https://github.com/HSF/harvester/blob/master/pandaharvester/harvesterstager/dummy_stager.py)
 
 ### Methods
 **`def trigger_stage_out(self, jobspec)`**
@@ -149,7 +149,7 @@ error dialog | string | Error dialog if any
 <br>
 
 ## Zipping
-[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterzipper/dummy_zipper.py)
+[Example](https://github.com/HSF/harvester/blob/master/pandaharvester/harvesterzipper/dummy_zipper.py)
 
 ### Methods
 **`def zip_output(self, jobspec)`**
@@ -214,7 +214,7 @@ error dialog | string | Error dialog if any
 
 ## Monitor
 
-[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestermonitor/dummy_monitor.py)
+[Example](https://github.com/HSF/harvester/blob/master/pandaharvester/harvestermonitor/dummy_monitor.py)
 
 ### Methods
 
@@ -240,7 +240,7 @@ status list | [string,] | a list of worker's statuses
 
 ## Submitter
 
-[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestersubmitter/dummy_submitter.py)
+[Example](https://github.com/HSF/harvester/blob/master/pandaharvester/harvestersubmitter/dummy_submitter.py)
 
 ### Methods
 
@@ -261,7 +261,7 @@ name | type | description
 status and dialog message list | [(bool, string),] | A list of tuples. Each tuple is composed of submission status (True for success, False otherwise) and dialog message
 
 ### Exposing batch logs
-![](https://github.com/PanDAWMS/panda-harvester/blob/master/images/BatchLog.png)
+![](https://github.com/HSF/harvester/blob/master/images/BatchLog.png)
 
 Submitter plugins can tell bigpandamon the URLs of batch log files, which are put by scheduling systems like batch systems to local directories where http is running, or submitter plugins can let harvester instances upload those files to a web server (essentially the panda server), so that they are reachable by using web browsers through bigpandamon. In either case, all submitter plugins need to do is to set log file URLs or paths to WorkSpec using the `set_log_file` method :
 
@@ -280,7 +280,7 @@ pandaCacheURL_R = https://aipanda011.cern.ch:25443/cache
 
 ## Sweeper
 
-[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestersweeper/dummy_sweeper.py)
+[Example](https://github.com/HSF/harvester/blob/master/pandaharvester/harvestersweeper/dummy_sweeper.py)
 
 ### Methods
 
@@ -327,7 +327,7 @@ error dialog | string | Error dialog if any
 
 ## WorkerMaker
 
-[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterworkermaker/simple_worker_maker.py)
+[Example](https://github.com/HSF/harvester/blob/master/pandaharvester/harvesterworkermaker/simple_worker_maker.py)
 
 ### Methods
 
@@ -406,9 +406,9 @@ is_ready | bool | True if ready, or False otherwise
 
 
 ## Communicator
-Communicator takes care of communication with workload management system (WMS). It can inherit from [a base class](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercommunicator/base_communicator.py), to that it is enough ti implement only methods useful for the WMS and/or use-case. 
+Communicator takes care of communication with workload management system (WMS). It can inherit from [a base class](https://github.com/HSF/harvester/blob/master/pandaharvester/harvestercommunicator/base_communicator.py), to that it is enough ti implement only methods useful for the WMS and/or use-case. 
 
-[Example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercommunicator/panda_communicator.py)
+[Example](https://github.com/HSF/harvester/blob/master/pandaharvester/harvestercommunicator/panda_communicator.py)
 
 ### Methods
 

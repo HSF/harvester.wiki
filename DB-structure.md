@@ -4,7 +4,7 @@
 
 SQLite DB tables are generated in the harvestercore/db_proxy.py. Individual table structure is defined in each *_spec.py file. The initial definitions below, but will evolve over time, so please consult the relevant spec file for the up to date structure.
 
-![alt text](https://github.com/PanDAWMS/panda-harvester/blob/master/images/db_diagram.png "DB ER diagram")  
+![alt text](https://github.com/HSF/harvester/blob/master/images/db_diagram.png "DB ER diagram")  
 
 ### job_table
 ```python

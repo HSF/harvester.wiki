@@ -1,5 +1,5 @@
 # Instructions
-Basic description of SSH RPC middleware: see [here](https://github.com/PanDAWMS/panda-harvester/wiki/Work-with-Middleware)
+Basic description of SSH RPC middleware: see [here](https://github.com/HSF/harvester/wiki/Work-with-Middleware)
 
 The queue configuration depends on the architecture of the cluster (HPC) and the use case.
 

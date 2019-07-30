@@ -79,8 +79,8 @@ For certain harvester plugin of the PQ. Contain subkey, subvalues. E.g. `monitor
 Queue configurations can come from three kinds of sources:
 
 * Local: Static JSON describing queue and/or template in a local file on harvester, say panda_queueconfig.json (filename defined in harvester.cfg)
-* Remote: Static JSON describing queue and/or template in a remote file shared with HTTP URL (URL and related setup defined in harvester.cfg . See [how](https://github.com/PanDAWMS/panda-harvester/wiki/Auto-Queue-Configuration-with-AGIS#configuration-on-harvester))
-* Dynamic: Queues (only queues, no template) generated according to information on AGIS (related setup defined in harvester.cfg . See [how](https://github.com/PanDAWMS/panda-harvester/wiki/Auto-Queue-Configuration-with-AGIS#configuration-on-harvester))
+* Remote: Static JSON describing queue and/or template in a remote file shared with HTTP URL (URL and related setup defined in harvester.cfg . See [how](https://github.com/HSF/harvester/wiki/Auto-Queue-Configuration-with-AGIS#configuration-on-harvester))
+* Dynamic: Queues (only queues, no template) generated according to information on AGIS (related setup defined in harvester.cfg . See [how](https://github.com/HSF/harvester/wiki/Auto-Queue-Configuration-with-AGIS#configuration-on-harvester))
 
 #### Acronyms
 * **LT**: Local template, written in local queueconfig file (panda_queueconfig.json)
@@ -128,7 +128,7 @@ Here explains how a configuration A will be "updated" with another configuration
     
 4. Generate configuration of each queue via steps:
     0. Start from an empty configuration object (say a JSON object `{}`)
-    1. If the queue takes a template (decided in 3. above), then update (see [update](https://github.com/PanDAWMS/panda-harvester/wiki/Auto-Queue-Configuration-with-AGIS#update-of-a-configuration)) the configuration object with the configurations of the template. If the queue takes an invalid template (not in FTs), then this queue will be skipped/unavailable in harvester. Otherwise, if no template taken, skip this step.
+    1. If the queue takes a template (decided in 3. above), then update (see [update](https://github.com/HSF/harvester/wiki/Auto-Queue-Configuration-with-AGIS#update-of-a-configuration)) the configuration object with the configurations of the template. If the queue takes an invalid template (not in FTs), then this queue will be skipped/unavailable in harvester. Otherwise, if no template taken, skip this step.
     2. If RQ exists, update the configuration object with RQ.
     3. If DQ exists, update the configuration object with DQ (only associate parameters count here).
     4. If LQ exists, update the configuration object with LQ.
@@ -137,10 +137,10 @@ Here explains how a configuration A will be "updated" with another configuration
     7. If FQ survives, it will be updated to harvester DB and harvester will submit workers for it.
 
 ## Examples
-See [slides](https://github.com/PanDAWMS/panda-harvester/wiki/Auto-Queue-Configuration-with-AGIS#slides) for some examples.
+See [slides](https://github.com/HSF/harvester/wiki/Auto-Queue-Configuration-with-AGIS#slides) for some examples.
 
 
 # FAQ
-See [docs](https://github.com/PanDAWMS/panda-harvester/wiki/Auto-Queue-Configuration-with-AGIS#docs).
+See [docs](https://github.com/HSF/harvester/wiki/Auto-Queue-Configuration-with-AGIS#docs).
 
 ...to be continued

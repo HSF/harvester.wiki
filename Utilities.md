@@ -1,6 +1,6 @@
 ## File grouping for file transfers
 
-JobSpec and DBInterface provide a couple of functions which allow plugins to easily group input or output files and to keep track of status for each group. [This plugin](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterpreparator/dummy_preparator.py) shows how JobSpec functions are used, and [another plugin](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterstager/dummy_bulk_stager.py) shows how DBInterface functions are used.
+JobSpec and DBInterface provide a couple of functions which allow plugins to easily group input or output files and to keep track of status for each group. [This plugin](https://github.com/HSF/harvester/blob/master/pandaharvester/harvesterpreparator/dummy_preparator.py) shows how JobSpec functions are used, and [another plugin](https://github.com/HSF/harvester/blob/master/pandaharvester/harvesterstager/dummy_bulk_stager.py) shows how DBInterface functions are used.
 
 ### JobSpec Methods
 
@@ -83,7 +83,7 @@ Also it is possible to set logging level for each logger in the `log_level` sect
 ## Error reporting
 ### Payloads
 Payloads can report errors by adding 'pilotErrorCode', 'pilotErrorDiag', 'exeErrorCode', and 'exeErrorDiag'
-in the `workerAttributesFile`, which is explained in [this section](https://github.com/PanDAWMS/panda-harvester/wiki/Agents-and-Plugins-descriptions#update-jobs), or something equivalent for each messenger plugin.
+in the `workerAttributesFile`, which is explained in [this section](https://github.com/HSF/harvester/wiki/Agents-and-Plugins-descriptions#update-jobs), or something equivalent for each messenger plugin.
 
 ### Plugins
 Plugins can report errors in their methods by calling
@@ -96,7 +96,7 @@ if those methods take JobSpec or a list of JobSpecs as input(s), or
 workSpec.set_pilot_error(PilotErrors.ERR_XYZ, diagnostic_message)
 ```
 if those methods take WorkSpec or a list of WorkSpecs as input(s),
-where `ERR_XYZ` is an error code defined in the [PilotErrors](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/pilot_errors.py) class and `diagnostic_message`
+where `ERR_XYZ` is an error code defined in the [PilotErrors](https://github.com/HSF/harvester/blob/master/pandaharvester/harvestercore/pilot_errors.py) class and `diagnostic_message`
 is a string of a diagnostic message. If a pilot error is set to a WorkSpec, all JobSpecs associated to
 the WorkSpec inherit the pilot error unless they set own pilot errors.
 
@@ -104,7 +104,7 @@ Plugins can provide supplemental information of worker errors to jobs even if th
 ```python
 workSpec.set_supplemental_error(WorkerErrors.error_codes[ERROR_CODE], diagnostic_message)
 ```
-which is propagated to jobSpec.supErrorCode and jobSpec.supErrorDiag. This is typically useful to give to jobs additional diagnostic information which may or may not be directly related to the jobs. Error codes are defined in [WorkerErrors](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestercore/worker_errors.py).
+which is propagated to jobSpec.supErrorCode and jobSpec.supErrorDiag. This is typically useful to give to jobs additional diagnostic information which may or may not be directly related to the jobs. Error codes are defined in [WorkerErrors](https://github.com/HSF/harvester/blob/master/pandaharvester/harvestercore/worker_errors.py).
 
 <br>
 

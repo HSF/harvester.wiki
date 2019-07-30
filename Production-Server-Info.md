@@ -14,7 +14,7 @@ Twiki page about central Harvester servers is [here](https://twiki.cern.ch/twiki
 # Special setups
 
 ## High Performance setup
-Production nodes use [MySQL (MariaDB)](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#mariadb-setup) as backend and [uWSGI](https://github.com/PanDAWMS/panda-harvester/wiki/Installation-and-configuration#uwsgi-setup) to run python (click the links for details).
+Production nodes use [MySQL (MariaDB)](https://github.com/HSF/harvester/wiki/Installation-and-configuration#mariadb-setup) as backend and [uWSGI](https://github.com/HSF/harvester/wiki/Installation-and-configuration#uwsgi-setup) to run python (click the links for details).
 
 ## UPS (Unified Pilot Streaming)
 Requirements of UPS.
@@ -41,32 +41,32 @@ catchall: ...,Pull,...
 pilot manager: Harvester
 ```
 
-Also see [here](https://github.com/PanDAWMS/panda-harvester/wiki/Commissioning-on-the-grid#testing-unified-pilot-streaming-ups-with-a-small-number-of-workers) for more info.
+Also see [here](https://github.com/HSF/harvester/wiki/Commissioning-on-the-grid#testing-unified-pilot-streaming-ups-with-a-small-number-of-workers) for more info.
 
 
 ## FIFO
 FIFO is currently used on production node on motinor agent cycle and Cache of condor_q.
 
 ### Global Setup
-See [here](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-set-up-fifo) for setup and configuration of global FIFO backend of harvester node.
+See [here](https://github.com/HSF/harvester/wiki/Admin-FAQ#how-to-set-up-fifo) for setup and configuration of global FIFO backend of harvester node.
 
-On Harvester nodes sharing same DB, we use [MySQL fifo](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ/_edit#mysql) (can also be Redis fifo, but CERN provides MySQL DB on demand service already) to share the FIFO across harvester nodes as well.
+On Harvester nodes sharing same DB, we use [MySQL fifo](https://github.com/HSF/harvester/wiki/Admin-FAQ/_edit#mysql) (can also be Redis fifo, but CERN provides MySQL DB on demand service already) to share the FIFO across harvester nodes as well.
 
-On Harvester nodes with local DB (or remote DB but single node only), we use [SQLite fifo](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#sqlite) with ramdisk for better performance.
+On Harvester nodes with local DB (or remote DB but single node only), we use [SQLite fifo](https://github.com/HSF/harvester/wiki/Admin-FAQ#sqlite) with ramdisk for better performance.
 
 ### Monitor FIFO
-Finish [Global Setup](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-set-up-fifo) mentioned above.
+Finish [Global Setup](https://github.com/HSF/harvester/wiki/Admin-FAQ#how-to-set-up-fifo) mentioned above.
 
-And see [here](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-set-up-and-configure-monitor-fifo) for setup and configuration of monitor FIFO.
+And see [here](https://github.com/HSF/harvester/wiki/Admin-FAQ#how-to-set-up-and-configure-monitor-fifo) for setup and configuration of monitor FIFO.
 
 ### Cache of condor_q
 Cache of condor_q is enabled on production Harvester nodes to reduce condor_q queries and loading on schedd nodes. The cache is implemented with Harvester FIFO.
 
-To enable cache of condor_q, one need to do [Global Setup](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-set-up-fifo) of FIFO first.
+To enable cache of condor_q, one need to do [Global Setup](https://github.com/HSF/harvester/wiki/Admin-FAQ#how-to-set-up-fifo) of FIFO first.
 
 Make sure HTCondor system is running well, of course.
 
-Then, set up [monitor plugin cache](https://github.com/PanDAWMS/panda-harvester/wiki/Admin-FAQ#how-to-setup-plugin-cache). 
+Then, set up [monitor plugin cache](https://github.com/HSF/harvester/wiki/Admin-FAQ#how-to-setup-plugin-cache). 
 
 Done. HTCondor monitor plugin will work with cache in Harvester FIFO.
 

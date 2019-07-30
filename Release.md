@@ -35,7 +35,7 @@ $ git pull cern_official release
 
 Get the hash of the commit one wants to publish a release. Merge this commit.
 
-For example, we want [this commit](https://github.com/PanDAWMS/panda-harvester/commit/800143099ae05d7316961e95b131c136d37cb5c2) to be release v0.1.0, then:
+For example, we want [this commit](https://github.com/HSF/harvester/commit/800143099ae05d7316961e95b131c136d37cb5c2) to be release v0.1.0, then:
 ```
 $ git merge 800143099ae05d7316961e95b131c136d37cb5c2
 ```
@@ -57,10 +57,10 @@ Push to remote "release" branch:
 $ git push cern_official release
 ```
 
-On GitHub webpage of Harvester, go to [page for new release](https://github.com/PanDAWMS/panda-harvester/releases/new) 
+On GitHub webpage of Harvester, go to [page for new release](https://github.com/HSF/harvester/releases/new) 
 
 For example of v0.1.0, type "v0.1.0" in "**Tag version**" and "**Release title**" block. Choose "release" in "**Target:**" drop-down box.
 
 Then click on "**Publish release**" button.
 
-Done. We will have a new release like [this](https://github.com/PanDAWMS/panda-harvester/releases/tag/v0.1.0)
+Done. We will have a new release like [this](https://github.com/HSF/harvester/releases/tag/v0.1.0)

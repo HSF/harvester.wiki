@@ -30,7 +30,7 @@ data =
  main_key_1|sub_key_2|URI_1
  main_key_2|sub_key_2|URI_2
 ```
-Cacher periodically retrieves data from URI and store it in the database. Other agents and plugins can access data through DBProxy with the main key and the sub key as shown in [this example](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvestertest/cacherTest.py). Currently three schemes are supported for URI, `http`, `file` and `panda_cache`. URI is a URL for `http` and a file URI for `file`, respectively. `panda_cache` scheme allows to retrieve a data pair from panda. URI for `panda_cache` is panda_cache:public_name#secret_name, where public_name is the name of public data like public key and user ID and secret_name is the name of secret data like private key and password. To use `panda_cache`, public and secret data need to be put in the cache directory on the panda server nodes, and the _k_ flag needs to be set in the gridpref field for the user who is running the harvester instance.
+Cacher periodically retrieves data from URI and store it in the database. Other agents and plugins can access data through DBProxy with the main key and the sub key as shown in [this example](https://github.com/HSF/harvester/blob/master/pandaharvester/harvestertest/cacherTest.py). Currently three schemes are supported for URI, `http`, `file` and `panda_cache`. URI is a URL for `http` and a file URI for `file`, respectively. `panda_cache` scheme allows to retrieve a data pair from panda. URI for `panda_cache` is panda_cache:public_name#secret_name, where public_name is the name of public data like public key and user ID and secret_name is the name of secret data like private key and password. To use `panda_cache`, public and secret data need to be put in the cache directory on the panda server nodes, and the _k_ flag needs to be set in the gridpref field for the user who is running the harvester instance.
 
 Note that plugins can access the cached information through the `self.dbInterface` member which is automatically installed by plugin_factory when plugins are instantiated. self.dbInterface has the `get_cache(main_key, sub_key=None)` for that.
 
@@ -47,7 +47,7 @@ The agent throttles submission of workers based on the number of missed workers 
 				               {"level": "ce", "timeWindow": 10, "maxMissed": 5}]
 		},
 ```
-The [SimpleThrottler](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterthrottler/simple_throttler.py) can have multiple rules in 'rulesForMissed'. Each rule counts the number of missed workers (nMissed) in last 'timeWindow' minutes at a 'level', where 'level' can be 'site', 'pq' (Panda Queue), or 'ce' (Computing Element), and is satisfied when    
+The [SimpleThrottler](https://github.com/HSF/harvester/blob/master/pandaharvester/harvesterthrottler/simple_throttler.py) can have multiple rules in 'rulesForMissed'. Each rule counts the number of missed workers (nMissed) in last 'timeWindow' minutes at a 'level', where 'level' can be 'site', 'pq' (Panda Queue), or 'ce' (Computing Element), and is satisfied when    
 nMissed is larger than 'maxMissed'. 'logicType' should be set to 'OR' if submission should be throttled when one or more rules are satis. Or it should be set to "AND" if submission should be throttled when all rules are satis.
 
 ----
@@ -105,7 +105,7 @@ The agent to fetch jobs. Each queue can set `nQueueLimitJob` or `nQueueLimitJobR
 ### Proxy Cache CredManager
 This credential manager periodically retrieves a VOMS proxy from the panda server which caches proxies using the proxy cache mechanism. A no-VOMS proxy is used to access the panda server while a VOMS proxy is used for storage access etc.
 
-![](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Plugin_ProxyCacheCredMgr.png)
+![](https://github.com/HSF/harvester/blob/master/images/Plugin_ProxyCacheCredMgr.png)
 
 The following procedures are required.
 
@@ -151,16 +151,16 @@ to avoid frequent renewal.
 This messenger propagates messages between Harvester and worker using files in a directory (access point) on a shared file system. 
 
 
-![](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Plugin_SharedFileMsgr.png)
+![](https://github.com/HSF/harvester/blob/master/images/Plugin_SharedFileMsgr.png)
 
 Filenames are defined in the **payload_interaction** section in harvester_config.cfg.
 In the following, `blah` stands for a filename defined in **harvester_config.payload_interaction.blah**.
 
 ##### Get jobs
-The worker (payload) needs to put a file with `jobRequestFile` to get jobs. This file can be empty since Harvester only checks if the file exists. Currently the number of jobs per worker is statically defined in the cfg file. This will be improved to dynamically change the number of jobs, and thus `jobRequestFile` will a json dump of some job request parameters such as nJobs, nCores, wallTime, etc. Once Harvester finds `jobRequestFile`, it makes a file with `jobSpecFile` which is a json dump of a dictionary {pandaID_1:jobSpec.jobParams, pandaID_2: ...}, in order to feed jobs to the worker. A pool file catalog `xmlPoolCatalogFile` is created at the same time. If you want to see an example of jobSpec.jobParams [this page](https://github.com/PanDAWMS/panda-harvester/wiki/Developer-Q&A#how-to-play-with-jobspec-or-workspec-objects) will help. Harvester deletes `jobRequestFile`. 
+The worker (payload) needs to put a file with `jobRequestFile` to get jobs. This file can be empty since Harvester only checks if the file exists. Currently the number of jobs per worker is statically defined in the cfg file. This will be improved to dynamically change the number of jobs, and thus `jobRequestFile` will a json dump of some job request parameters such as nJobs, nCores, wallTime, etc. Once Harvester finds `jobRequestFile`, it makes a file with `jobSpecFile` which is a json dump of a dictionary {pandaID_1:jobSpec.jobParams, pandaID_2: ...}, in order to feed jobs to the worker. A pool file catalog `xmlPoolCatalogFile` is created at the same time. If you want to see an example of jobSpec.jobParams [this page](https://github.com/HSF/harvester/wiki/Developer-Q&A#how-to-play-with-jobspec-or-workspec-objects) will help. Harvester deletes `jobRequestFile`. 
 
 ##### Update jobs
-The worker can update job attributes like coreCount, startTime, endTime, maxPSS, etc, by putting a file `workerAttributesFile`. The file is a json dump of {attribute:value}. Attribute names are defined as arguments of the updateJob method for [JobDispatcher](https://github.com/PanDAWMS/panda-server/blob/master/pandaserver/jobdispatcher/JobDispatcher.py) in the PanDA server. Especially if the job status is different from worker status, {'jobStatus':'blah'} should be added. If the final job status is added in `workerAttributesFile` harvester assumes that the log file was correctly produced by the payload itself and thus harvester doesn't make a log file for the job. In other words, when the final job status is not added but the worker goes to the final status, this implies that the job was wrongly terminated and thus harvester makes a log file for the job if a log file is not included in `eventStatusDumpJsonFile` which is explained below. If the worker puts `jobReportFile` it is sent to PanDA as jobReport.json.
+The worker can update job attributes like coreCount, startTime, endTime, maxPSS, etc, by putting a file `workerAttributesFile`. The file is a json dump of {attribute:value}. Attribute names are defined as arguments of the updateJob method for [JobDispatcher](https://github.com/HSF/server/blob/master/pandaserver/jobdispatcher/JobDispatcher.py) in the PanDA server. Especially if the job status is different from worker status, {'jobStatus':'blah'} should be added. If the final job status is added in `workerAttributesFile` harvester assumes that the log file was correctly produced by the payload itself and thus harvester doesn't make a log file for the job. In other words, when the final job status is not added but the worker goes to the final status, this implies that the job was wrongly terminated and thus harvester makes a log file for the job if a log file is not included in `eventStatusDumpJsonFile` which is explained below. If the worker puts `jobReportFile` it is sent to PanDA as jobReport.json.
 
 ##### Get events
 The worker needs to put a file with `eventRequestFile` to get events. The file is a json dump of a dictionary {PandaID: {'nRanges':???, 'pandaID':???, 'taskID':???, 'jobsetID':???}}. Harvester makes a file with `eventRangesFile` which is a json dump of a list [{'eventRangeID': ???, 'LFN': ???, 'lastEvent': ???, 'startEvent': ???, 'scope':???, 'GUID':???},], and then deletes `eventRequestFile`.
@@ -179,7 +179,7 @@ The worker needs to put `eventStatusDumpJsonFile` to update events and/or stage-
 #### Http Server Messenger
 This messenger inherits from Shared File Messenger and runs HTTP front-end to communicate with workers.
 
-![](https://github.com/PanDAWMS/panda-harvester/blob/master/images/Plugin_HttpServerMsgr.png)
+![](https://github.com/HSF/harvester/blob/master/images/Plugin_HttpServerMsgr.png)
 
 The messenger converts objects (such as jobs, events, and requests) to files and puts them into a directory similarly as Shared File Messenger, but the directory doesn't have to be on a shared file system. The messenger has an HTTP frontend to receive requests from workers, e.g. getting or updating jobs or events. Workers send requests with POST and `Content-Type: application/json`, and get the following HTTP response code for each request.
 
@@ -192,7 +192,7 @@ The messenger converts objects (such as jobs, events, and requests) to files and
 | 503  | Previous request is not yet processed |
 
 An HTTP session is established for each request rather than sending messages over permanent socket connections, so that the harvester instance can be stopped and restarted while workers are running.
-The request body is a dictionary with three keys, `methodName`, `workerID`, and `data`. `workerID` is the identifier of the worker defined in the [Harvester_Workers](https://github.com/PanDAWMS/panda-harvester/wiki/DB-structure#harvester_workers) table and is given to the worker when it is being submitted. Here is the list of `methodName`s. 
+The request body is a dictionary with three keys, `methodName`, `workerID`, and `data`. `workerID` is the identifier of the worker defined in the [Harvester_Workers](https://github.com/HSF/harvester/wiki/DB-structure#harvester_workers) table and is given to the worker when it is being submitted. Here is the list of `methodName`s. 
 
 | Method name  | Description |
 | ------------- | ------------- |
@@ -204,7 +204,7 @@ The request body is a dictionary with three keys, `methodName`, `workerID`, and 
 | uploadJobReport  | Upload jobReport for jobs in the worker |
 | uploadEventOutputDump  | Upload event/output dump for jobs in the worker |
 
-Each method is implemented to replace the corresponding file-based interaction. For example, with Shared File Messenger the worker makes a json dump file of a dictionary as described [above](https://github.com/PanDAWMS/panda-harvester/wiki/Plug-in-descriptions#update-jobs) to update jobs, i.e., the worker does something like
+Each method is implemented to replace the corresponding file-based interaction. For example, with Shared File Messenger the worker makes a json dump file of a dictionary as described [above](https://github.com/HSF/harvester/wiki/Plug-in-descriptions#update-jobs) to update jobs, i.e., the worker does something like
 ```python
 data = {key:value}
 json.dump(data, file)
@@ -388,7 +388,7 @@ Parameters for the plugin are as follows:
 
 
 ### Extractor and Auxiliary preparator plugins
-There are two types of special plugins to handle auxiliary files of jobs, which are not normal input files, such as sandbox files for analysis, container images, and transformations. Extractor plugins are used in JobFetcher to extract information about auxiliary files from jobs. For example, [AnalysisExtractor](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterextractor/analysis_extractor.py) parses job attributes and parameters to get URLs of sandbox file, container image, and transformation. Auxiliary preparator plugins are used in Preparator in addition to primary preparator plugins. Auxiliary preparator plugins take care of only auxiliary files while primary preparator plugins take care of normal input files. It is possible to use the same plugins for normal input and auxiliary files if they can be transferred using the same protocol and/or machinery. Extractor and auxiliary preparator plugins need to be defined in queue_config.json with `extractor` and `aux_preparator` keys for each queue. For example,
+There are two types of special plugins to handle auxiliary files of jobs, which are not normal input files, such as sandbox files for analysis, container images, and transformations. Extractor plugins are used in JobFetcher to extract information about auxiliary files from jobs. For example, [AnalysisExtractor](https://github.com/HSF/harvester/blob/master/pandaharvester/harvesterextractor/analysis_extractor.py) parses job attributes and parameters to get URLs of sandbox file, container image, and transformation. Auxiliary preparator plugins are used in Preparator in addition to primary preparator plugins. Auxiliary preparator plugins take care of only auxiliary files while primary preparator plugins take care of normal input files. It is possible to use the same plugins for normal input and auxiliary files if they can be transferred using the same protocol and/or machinery. Extractor and auxiliary preparator plugins need to be defined in queue_config.json with `extractor` and `aux_preparator` keys for each queue. For example,
 ```python
                 "aux_preparator": {
                         "name": "AnalysisAuxPreparator",
@@ -400,4 +400,4 @@ There are two types of special plugins to handle auxiliary files of jobs, which 
                         "module": "pandaharvester.harvesterextractor.analysis_extractor"
                 }
 ```
-which uses AnalysisExtractor to extract information and [AnalysisAuxPreparator](https://github.com/PanDAWMS/panda-harvester/blob/master/pandaharvester/harvesterpreparator/analysis_aux_preparator.py) to transfer auxiliary files.
+which uses AnalysisExtractor to extract information and [AnalysisAuxPreparator](https://github.com/HSF/harvester/blob/master/pandaharvester/harvesterpreparator/analysis_aux_preparator.py) to transfer auxiliary files.
