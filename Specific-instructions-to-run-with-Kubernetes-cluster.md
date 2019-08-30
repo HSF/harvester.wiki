@@ -498,7 +498,7 @@ K8s default scheduling spreads the pods across the nodes with a Round Robin algo
 
 It seems that more recent k8s clusters, including those built with kubespray, deploy schedulers as pods rather than systemctl services. Here are instructions for deploying a pod to run a custom node-packing scheduler, and using the custom scheduler to schedule production jobs. 
 
-1. Clone and build the k8s code from github
+### 1. Clone and build the k8s code from github
 
 You'll need to make the kube-scheduler binary for your k8s version. You can check your k8s version as follows:
 
@@ -546,7 +546,7 @@ cp kubernetes/_output/local/bin/linux/amd64/kube-scheduler .
 rm -rf kubernetes
 ~~~
 
-2. Build the custom kube-scheduler container image and push it to docker hub
+### 2. Build the custom kube-scheduler container image and push it to docker hub
 
 First, create a file named scheduler-policy.json (`touch scheduler-policy.json`), and fill it with the custom node-packing scheduler policy:
 
@@ -586,7 +586,7 @@ docker build -t [your-docker-username]/node-packing-scheduler .       # Name it 
 docker push [your-docker-username]/node-packing-scheduler
 ~~~
 
-3. Run the second scheduler in the cluster
+### 3. Run the second scheduler in the cluster
 
 Create a file named `node-packing-scheduler.yaml` with the following content:
 
