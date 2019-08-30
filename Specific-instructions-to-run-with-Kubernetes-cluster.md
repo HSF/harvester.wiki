@@ -494,5 +494,239 @@ K8s default scheduling spreads the pods across the nodes with a Round Robin algo
   $ systemctl restart kube-scheduler.service
 ```
 
+## Implementing the node-packing scheduler as a pod
+
+It seems that more recent k8s clusters, including those built with kubespray, deploy schedulers as pods rather than systemctl services. Here are instructions for deploying a pod to run a custom node-packing scheduler, and using the custom scheduler to schedule production jobs. 
+
+1. Clone and build the k8s code from github
+
+You'll need to make the kube-scheduler binary for your k8s version. You can check your k8s version as follows:
+
+~~~
+kubectl version
+~~~
+
+I get the following output, indicating that my k8s version is 1.14.3:
+
+~~~
+Client Version: version.Info{Major:"1", Minor:"14", GitVersion:"v1.14.3", [...]
+Server Version: version.Info{Major:"1", Minor:"14", GitVersion:"v1.14.3", [...]
+~~~
+
+In order to build the k8s code, you'll need to have the latest version of go ang gcc. Download these if needed:
+
+~~~
+# Install gcc
+yum -y install gcc
+
+# Install go
+wget https://dl.google.com/go/go1.12.7.linux-amd64.tar.gz
+tar -C /usr/local -xzf go1.12.7.linux-amd64.tar.gz
+
+# Add /usr/local/go/bin to the PATH environment variable
+export PATH=$PATH:/usr/local/go/bin
+~~~
+
+To clone and build the k8s code, run:
+
+~~~
+git clone https://github.com/kubernetes/kubernetes.git
+cd kubernetes
+
+# If needed, check out the version of k8s that you're using
+git checkout release-[your version (eg. 1.13)]
+make
+~~~
+
+Copy the kube-scheduler binary to the main repo level, then you can remove the (rather large...) kubernetes directory:
+
+~~~
+cd ..
+cp kubernetes/_output/local/bin/linux/amd64/kube-scheduler .
+rm -rf kubernetes
+~~~
+
+2. Build the custom kube-scheduler container image and push it to docker hub
+
+First, create a file named scheduler-policy.json (`touch scheduler-policy.json`), and fill it with the custom node-packing scheduler policy:
+
+~~~
+# scheduler-policy.json
+{
+  "kind" : "Policy",
+  "apiVersion" : "v1",
+  "predicates" : [
+    {"name" : "GeneralPredicates"},
+    {"name" : "MatchInterPodAffinity"},
+    {"name" : "NoDiskConflict"},
+    {"name" : "NoVolumeZoneConflict"},
+    {"name" : "PodToleratesNodeTaints"}
+    ],
+  "priorities" : [
+    {"name" : "MostRequestedPriority", "weight" : 1},
+    {"name" : "InterPodAffinityPriority", "weight" : 2}
+    ]
+  }
+~~~
+
+Create a Dockerfile (`touch Dockerfile`), with the following content:
+
+~~~
+# Dockerfile
+FROM busybox
+ADD kube-scheduler /usr/local/bin/kube-scheduler
+ADD ./scheduler-policy.json /etc/kubernetes/scheduler-policy.json
+~~~
+
+Lastly, build the custom kube-scheduler image, and push it to docker hub (assuming you have a docker hub account)
+
+~~~
+docker login -u [your-docker-username]
+docker build -t [your-docker-username]/node-packing-scheduler .       # Name it whatever you want, just be sure to include your docker username at the beginning
+docker push [your-docker-username]/node-packing-scheduler
+~~~
+
+3. Run the second scheduler in the cluster
+
+Create a file named `node-packing-scheduler.yaml` with the following content:
+
+~~~
+# node-packing-scheduler.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: node-packing-scheduler
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: node-packing-scheduler-as-kube-scheduler
+subjects:
+- kind: ServiceAccount
+  name: node-packing-scheduler
+  namespace: kube-system
+roleRef:
+  kind: ClusterRole
+  name: system:kube-scheduler
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    component: scheduler
+    tier: control-plane
+  name: node-packing-scheduler
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      component: scheduler
+      tier: control-plane
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        component: scheduler
+        tier: control-plane
+        version: second
+    spec:
+      serviceAccountName: node-packing-scheduler
+      tolerations:
+      - key: "key"
+        operator: "Equal"
+        value: "value"
+        effect: "NoSchedule"
+      containers:
+      - command:
+        - /usr/local/bin/kube-scheduler
+        - --address=0.0.0.0
+        - --leader-elect=false
+        #- --lock-object-namespace=lock-object-namespace
+        #- --lock-object-name=lock-object-name
+        - --scheduler-name=node-packing-scheduler
+        - --policy-config-file=/etc/kubernetes/scheduler-policy.json
+        image: [your-docker-username]/node-packing-scheduler
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 10251
+          initialDelaySeconds: 15
+        name: kube-second-scheduler
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 10251
+        resources:
+          requests:
+            cpu: '0.1'
+        securityContext:
+          privileged: false
+        volumeMounts: []
+      hostNetwork: false
+      hostPID: false
+      volumes: []
+~~~
+
+Now, create the custom kube-scheduler pod:
+
+~~~
+kubectl create -f node-packing-scheduler.yaml
+~~~
+
+Check that the scheduler pod is running:
+
+~~~
+kubectl get pods --namespace=kube-system
+~~~
+
+You should see something like:
+
+~~~
+NAME                                                 READY   STATUS              RESTARTS   AGE
+node-packing-scheduler-7df5697487-55n27              0/1     Running             0          5s
+~~~
+
+Edit the `system: kube-scheduler` cluster role:
+
+~~~
+kubectl edit clusterrole system:kube-scheduler
+~~~
+
+Add `- node-packing-scheduler` under `kube-scheduler` in `resourceNames`, and copy the following to the bottom of the file:
+
+~~~
+- apiGroups:
+  - storage.k8s.io
+  resources:
+  - storageclasses
+  verbs:
+  - watch
+  - list
+  - get
+~~~
+
+The scheduler can now be tested by creating a pod that gets scheduled by the custom scheduler by creating the scheduler_test_pod.yaml file (see line 8 in scheduler_test_pod.yaml for the syntax to specify that jobs should use the custom scheduler):
+
+~~~
+kubectl create -f scheduler_test_pod.yaml
+~~~
+
+After 30s or so, you should see it scheduled and running:
+
+~~~
+kubectl get pods
+~~~
+
+should include something like:
+
+~~~
+NAME                               READY   STATUS      RESTARTS   AGE
+...
+annotation-second-scheduler        1/1     Running     0          30s
+...
+~~~
+
 ***
 _Authored by Mandy Yang, FaHui Lin_
