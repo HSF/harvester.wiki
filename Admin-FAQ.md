@@ -387,5 +387,5 @@ Rules of command `harvester-admin kill workers`:
 If `--status` is omitted, its value is `submitted` by default.
 * All workers which match the conditions of all filter flags will be killed by sweeper agent soon (next cycle).
 
-_Note: For grid, the feature will be implemented on PanDA webpage as well for easier manual operation. Furthermore, in the future the monitoring system will automatically spot dead CEs and kill blocked workers._
+_Note: For grid, the feature will be implemented on BigPanDA webpage as well for easier manual operation. Furthermore, in the future the monitoring system will automatically spot dead CEs and kill blocked workers._
 
