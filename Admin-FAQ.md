@@ -355,3 +355,37 @@ If one wants to remove the PQ completely from harvester (e.g. the PQ is renamed 
         Purged UKI-LT2-IC-HEP_SL6 from harvester DB
 
 KaBOOM!
+
+
+# Worker management
+
+## How to kill workers in a dead queue or dead CE
+
+Sometimes one finds plenty of queuing workers submitted to a certain dead CE, preventing more jobs to get activated/submitted to the whole queue. Or may be a queue is totally blocked due to site issue and all workers already submitted to the site will never run.
+
+In such cases, one can kill workers which block the queue -- harvester admin tool allows one to kill workers filtered by worker status, queue (site), CE, and submissionhost (e.g. condor schedd).
+
+E.g. Kill all submitted (queuing) workers submitted to CE "ce13.pic.es:9619" and CE "ce14.pic.es:9619" of site "pic-htcondor_UCORE":
+
+```
+# /opt/harvester/local/bin/harvester-admin kill workers --sites pic-htcondor_UCORE --ces ce13.pic.es:9619 ce14.pic.es:9619  --submissionhosts ALL
+Sweeper will soon kill 7 workers, with status in ['submitted'], computingSite in ['pic-htcondor_UCORE'], computingElement in ['ce13.pic.es:9619', 'ce14.pic.es:9619'], submissionHost in ALL
+```
+
+E.g. Kill all submitted and idle workers submitted via submissionhost "aipanda183" (a condor schedd) to the CE "ce13.pic.es:9619" (say, condor GAHP processes to some CE are down on a certain schedd):
+
+```
+# /opt/harvester/local/bin/harvester-admin kill workers --status submitted idle --sites ALL --ces ALL --submissionhosts aipanda183.cern.ch,aipanda183.cern.ch:19618
+Sweeper will soon kill 7 workers, with status in ['submitted', 'idle'], computingSite in ALL, computingElement in ['ce13.pic.es:9619'], submissionHost in ['aipanda183.cern.ch,aipanda183.cern.ch:19618']
+```
+
+Rules of command `harvester-admin kill workers`:
+* Available filter flags are `--status`, `--sites`, `--ces`, `--submissionhosts`
+* After the filter flags there can be one of the following: a single argument (workers matching the argument), multiple arguments separated by space (workers matching any of these arguments), or the keyword `ALL` (no constraint on this flag)
+* `--sites`, `--ces`, `--submissionhosts` are mandatory. One MUST specify them to be valid argument(s), or `ALL`
+* `--status` is optional. Available status arguments are `submitted`, `idle`, `running`, and their combination. 
+If `--status` is omitted, its value is `submitted` by default.
+* All workers which match the conditions of all filter flags will be killed by sweeper agent soon (next cycle).
+
+
+
