@@ -4,10 +4,10 @@ Harvester Admin Tool is available since Harvester version 0.0.20, which provides
 
 ## Setup
 
-After installation of Harvester, under {harvester_venv}/local/bin/ there is a script template harvester-admin.rpmnew.template . Copy it to be **harvester-admin** and modify it: Set the `userName` and `VIRTUAL_ENV` according to the user to run the admin tool and the harvester venv respectively. E.g. when venv directory is /usr :
+After installation of Harvester, under {harvester_venv}/local/bin/ there is a script template harvester-admin.rpmnew.template . Copy it to be **harvester-admin** and modify it: Set the `userName` and `VIRTUAL_ENV` according to the user to run the admin tool and the harvester venv respectively. E.g. when venv directory is /opt/harvester :
 
-    # cp /usr/local/bin/harvester-admin.rpmnew.template /usr/local/bin/harvester-admin
-    # vim /usr/local/bin/harvester-admin
+    # cp /opt/harvester/local/bin/harvester-admin.rpmnew.template /opt/harvester/local/bin/harvester-admin
+    # vim /opt/harvester/local/bin/harvester-admin
 
 One may also want to make **harvester-admin** a default command (rather than executable file) in the shell by modifying `$PATH` .
 
@@ -17,58 +17,69 @@ Run **harvester-admin** . Option -h after any command/sub-command provides help 
 
 Show help:
 
-    # harvester-admin -h
-    usage: harvester-admin [-h] [-v] {test,qconf,fifo} ...
+```
+# /opt/harvester/local/bin/harvester-admin -h
+usage: harvester-admin [-h] [-v] {test,get,fifo,cacher,qconf,kill} ...
 
-    positional arguments:
-      {test,qconf,fifo}
-        test                Test
-        fifo                fifo related
-        qconf               queue configuration
+positional arguments:
+  {test,get,fifo,cacher,qconf,kill}
+    test                for testing only
+    get                 get attributes of this harvester
+    fifo                fifo related
+    cacher              cacher related
+    qconf               queue configuration
+    kill                kill something alive
 
-    optional arguments:
-      -h, --help            show this help message and exit
-      -v, --verbose, --debug
-                            Print more verbose output. (Debug mode !)
+optional arguments:
+  -h, --help            show this help message and exit
+  -v, --verbose, --debug
+                        Print more verbose output. (Debug mode !)
+```
 
 Admin tool test:
 
-    # harvester-admin -v test
-    [2018-07-19 10:25:59,287 CRITICAL] Harvester Admin Tool: test CRITICAL
-    [2018-07-19 10:25:59,287 ERROR] Harvester Admin Tool: test ERROR
-    [2018-07-19 10:25:59,287 WARNING] Harvester Admin Tool: test WARNING
-    [2018-07-19 10:25:59,287 INFO] Harvester Admin Tool: test INFO
-    [2018-07-19 10:25:59,287 DEBUG] Harvester Admin Tool: test DEBUG
-    Harvester Admin Tool: test
-    [2018-07-19 10:25:59,287 DEBUG] ARGS: Namespace(debug=True, which='test') ; RESULT: None
-    [2018-07-19 10:25:59,288 DEBUG] Action completed in 0.001 seconds
+```
+# /opt/harvester/local/bin/harvester-admin -v test
+[2019-10-04 00:17:03,197 CRITICAL] Harvester Admin Tool: test CRITICAL
+[2019-10-04 00:17:03,198 ERROR] Harvester Admin Tool: test ERROR
+[2019-10-04 00:17:03,198 WARNING] Harvester Admin Tool: test WARNING
+[2019-10-04 00:17:03,198 INFO] Harvester Admin Tool: test INFO
+[2019-10-04 00:17:03,198 DEBUG] Harvester Admin Tool: test DEBUG
+Harvester Admin Tool: test
+[2019-10-04 00:17:03,198 DEBUG] ARGS: Namespace(debug=True, which='test') ; RESULT: None 
+[2019-10-04 00:17:03,198 DEBUG] Action completed in 0.001 seconds
+```
 
 Show help of qconf (queue configuration) sub-command:
 
-    # harvester-admin qconf -h
-    usage: harvester-admin qconf [-h] {purge,list,dump} ...
+```
+# /opt/harvester/local/bin/harvester-admin qconf -h
+usage: harvester-admin qconf [-h] {list,dump,refresh,purge} ...
 
-    positional arguments:
-      {purge,list,dump}
-        list             List queues. Only active queues listed by default
-        dump             Dump queue configurations
-        purge            Purge the queue thoroughly from harvester DB (Be careful
-                         !!)
+positional arguments:
+  {list,dump,refresh,purge}
+    list                List queues. Only active queues listed by default
+    dump                Dump queue configurations
+    refresh             refresh queue configuration immediately
+    purge               Purge the queue thoroughly from harvester DB (Be
+                        careful !!)
 
-    optional arguments:
-      -h, --help         show this help message and exit
+optional arguments:
+  -h, --help            show this help message and exit
+
+```
 
 List all queue configurations in harvester:
 
-    # harvester-admin qconf list -a
-    configID : queue name
-    --------- ------------
-           2 : BNL_PROD
-          33 : CERN-EXTENSION_HARVESTER
-         101 : Taiwan-LCG2-HPC_Unified
-         174 : BNL_PROD
-    ...
-                                                                                                                                   
+```
+# /opt/harvester/local/bin/harvester-admin qconf list -a
+configID : queue name
+--------- ------------
+   44795 : pic-htcondor_UCORE
+   44796 : NIKHEF-ELPROD_MCORE
+   ...
+   44974 : INFN-T1_UCORE
+```                                                                                                                                   
 
 ***
 
