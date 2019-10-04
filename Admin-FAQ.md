@@ -363,7 +363,7 @@ KaBOOM!
 
 Sometimes one finds plenty of queuing workers submitted to a certain dead CE, preventing more jobs to get activated/submitted to the whole queue. Or may be a queue is totally blocked due to site issue and all workers already submitted to the site will never run.
 
-In such cases, one can kill workers which block the queue -- harvester admin tool allows one to kill workers filtered by worker status, queue (site), CE, and submissionhost (e.g. condor schedd).
+In such cases, on the harvester instance one can manually kill workers which block the queue -- harvester admin tool allows one to kill workers filtered by worker status, queue (site), CE, and submissionhost (e.g. condor schedd).
 
 E.g. Kill all submitted (queuing) workers submitted to CE "ce13.pic.es:9619" and CE "ce14.pic.es:9619" of site "pic-htcondor_UCORE":
 
@@ -387,5 +387,5 @@ Rules of command `harvester-admin kill workers`:
 If `--status` is omitted, its value is `submitted` by default.
 * All workers which match the conditions of all filter flags will be killed by sweeper agent soon (next cycle).
 
-
+_Note: For grid, the feature will be implemented on PanDA webpage as well for easier manual operation. Furthermore, in the future the monitoring system will automatically spot dead CEs and kill blocked workers._
 
