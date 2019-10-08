@@ -209,14 +209,13 @@ Each method is implemented to replace the corresponding file-based interaction. 
 data = {key:value}
 json.dump(data, file)
 ```
-   
-There are a couple of configuration parameters for the frontend in the *frontend* section of panda_harvester.cfg
+With Http server messenger, the worker needs to do something like
 ```python
 form = {'methodName': 'updateJobs', 'workerID': XYZ, 'data': {key:value}}
 req = urllib2.Request('http://edge_node_ip:25080', json.dumps(form), {'Content-Type': 'application/json'})
 res = urllib2.urlopen(req)
 ```
-Once those procedures are done, following parameters need to be set in panda_harvester.cfg.
+Following parameters need to be set in panda_harvester.cfg.
 ```python
 [frontend]
 # port number
