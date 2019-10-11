@@ -76,11 +76,11 @@ Done. HTCondor monitor plugin will work with cache in Harvester FIFO.
 
 ## HTCondor
 
-Currently, HTCondor 8.6.11 is installed on CERN production harvesters.
+Currently, HTCondor 8.8.4 is installed on CERN production harvesters and schedd nodes.
 
 ### Python Binding
 
-The HTCondor Python binding 8.9.0 is installed on CERN production harvesters with pip:
+The HTCondor Python binding 8.9.0 (or newer) is installed on CERN production harvesters with pip:
 ```
 # pip install --upgrade htcondor==8.9.0
 ```
