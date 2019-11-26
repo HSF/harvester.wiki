@@ -14,7 +14,7 @@ pip install kubernetes
 ```
 ### Setup and system configuration files
 #### YAML file
-Using the `Job` kind to prevent Pod from occupying resources after it completed.  
+Using the `Job` kind to prevent Pod from occupying resources after it completed.
 The following list shows parameters need to be modified:
 <table>
   <tr>
@@ -31,11 +31,11 @@ The following list shows parameters need to be modified:
   </tr>
   <tr>
     <td>spec.template.spec.containers.image</td>
-    <td>`atlasadc/atlas-grid-centos6` or `atlasadc/atlas-grid-slc6`</td>
+    <td>atlasadc/atlas-grid-centos7</td>
   </tr>
 </table>
 
-The `command` content will be executed to setup container environment and then pull pilot to run.  
+The `command` content will be executed to setup container environment and then pull pilot to run.
 For example,
 ```
 apiVersion: batch/v1
@@ -46,8 +46,8 @@ spec:
   template:
     spec:
       containers:
-        - name: atlas-grid-centos6
-          image: atlasadc/atlas-grid-centos6
+        - name: atlas-grid-centos7
+          image: atlasadc/atlas-grid-centos7
           volumeMounts:
             - name: cvmfs
               mountPath: /cvmfs
@@ -56,15 +56,15 @@ spec:
             - "sh"
             - "-c"
             - >
-              curl -4 https://bootstrap.pypa.io/2.6/get-pip.py -o /root/get-pip.py;
+              curl -4 https://bootstrap.pypa.io/get-pip.py -o /root/get-pip.py;
               if [ -s /root/get-pip.py ]; then
                  python /root/get-pip.py;
                  pip install requests subprocess32;
               fi;
-              echo -e "export computingSite=$computingSite\nexport pandaQueueName=$pandaQueueName\nexport proxyContent='$proxyContent'\nexport workerID=$workerID\nexport logs_frontend_w=$logs_frontend_w\nexport logs_frontend_r=$logs_frontend_r\n" > /etc/profile.d/job-setup.sh;
+              echo -e "export computingSite=$computingSite\nexport pandaQueueName=$pandaQueueName\nexport resourceType=$resourceType\nexport proxyContent='$proxyContent'\nexport workerID=$workerID\nexport logs_frontend_w=$logs_frontend_w\nexport logs_frontend_r=$logs_frontend_r\n" > /etc/profile.d/job-setup.sh;
               groupadd -g 1308 atlasprd;
               useradd -u 41000 -g 1308 atlasprd;
-              su - atlasprd -c "cd /home/atlasprd; curl -4 https://raw.githubusercontent.com/mightqxc/panda-harvester/k8s/pandaharvester/harvestercloud/k8s_startup_script.py -o /home/atlasprd/k8s_startup_script.py; python /home/atlasprd/k8s_startup_script.py";
+              su - atlasprd -c "cd /home/atlasprd; curl -4 https://raw.githubusercontent.com/HSF/harvester/master/pandaharvester/harvestercloud/k8s_startup_script.py -o /home/atlasprd/k8s_startup_script.py; python /home/atlasprd/k8s_startup_script.py";
           securityContext:
             allowPrivilegeEscalation: false
       restartPolicy: Never
@@ -74,12 +74,12 @@ spec:
             path: /cvmfs
           type: Directory
 ```
-Set more than one container in YAML also works, but note that one worker is mapped to one container.  
+Set more than one container in YAML also works, but note that one worker is mapped to one container.
 The second container (or more) setup in YAML will be ignored.
-  
-If you run job on the Kubernetes cluster at CERN, please refer to CERN cloud document to setup CVMFS.  
-See: http://clouddocs.web.cern.ch/clouddocs/containers/tutorials/cvmfs.html  
-An example of setting CVMFS on nodes,   
+
+If you run job on the Kubernetes cluster at CERN, please refer to CERN cloud document to setup CVMFS.
+See: http://clouddocs.web.cern.ch/clouddocs/containers/tutorials/cvmfs.html
+An example of setting CVMFS on nodes,
 ```
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
@@ -141,7 +141,7 @@ spec:
       storage: 1Gi
   storageClassName: csi-cvmfs-grid
 ```
-and job YAML,  
+and job YAML,
 ```
 apiVersion: batch/v1
 kind: Job
@@ -151,8 +151,8 @@ spec:
   template:
     spec:
       containers:
-        - name: atlas-grid-centos6
-          image: atlasadc/atlas-grid-centos6
+        - name: atlas-grid-centos7
+          image: atlasadc/atlas-grid-centos7
           volumeMounts:
             - name: atlas
               mountPath: /cvmfs/atlas.cern.ch
@@ -165,15 +165,15 @@ spec:
             - "sh"
             - "-c"
             - >
-              curl -4 https://bootstrap.pypa.io/2.6/get-pip.py -o /root/get-pip.py;
+              curl -4 https://bootstrap.pypa.io/get-pip.py -o /root/get-pip.py;
               if [ -s /root/get-pip.py ]; then
                  python /root/get-pip.py;
                  pip install requests subprocess32;
               fi;
-              echo -e "export computingSite=$computingSite\nexport pandaQueueName=$pandaQueueName\nexport proxyContent='$proxyContent'\nexport workerID=$workerID\nexport logs_frontend_w=$logs_frontend_w\nexport logs_frontend_r=$logs_frontend_r\n" > /etc/profile.d/job-setup.sh;
+              echo -e "export computingSite=$computingSite\nexport pandaQueueName=$pandaQueueName\nexport resourceType=$resourceType\nexport proxyContent='$proxyContent'\nexport workerID=$workerID\nexport logs_frontend_w=$logs_frontend_w\nexport logs_frontend_r=$logs_frontend_r\n" > /etc/profile.d/job-setup.sh;
               groupadd -g 1308 atlasprd;
               useradd -u 41000 -g 1308 atlasprd;
-              su - atlasprd -c "cd /home/atlasprd; curl -4 https://raw.githubusercontent.com/mightqxc/panda-harvester/k8s/pandaharvester/harvestercloud/k8s_startup_script.py -o /home/atlasprd/k8s_startup_script.py; python /home/atlasprd/k8s_startup_script.py";
+              su - atlasprd -c "cd /home/atlasprd; curl -4 https://raw.githubusercontent.com/HSF/harvester/master/pandaharvester/harvestercloud/k8s_startup_script.py -o /home/atlasprd/k8s_startup_script.py; python /home/atlasprd/k8s_startup_script.py";
           securityContext:
             allowPrivilegeEscalation: false
       restartPolicy: Never
@@ -192,9 +192,9 @@ spec:
             readOnly: true
   backoffLimit: 0
 ```
-   
+
 #### Queue Config
-Before start Kubernetes plugin, the module and class name should be set in $PANDA_HOME/etc/panda/panda_queueconfig.json.  
+Before start Kubernetes plugin, the module and class name should be set in $PANDA_HOME/etc/panda/panda_queueconfig.json.
 Also some parameters need to be adjusted:
 <table>
   <tr>
@@ -208,7 +208,7 @@ Also some parameters need to be adjusted:
   <tr>
     <td>x509UserProxy</td>
     <td>Proxy file path on Harvester node to pass to container. Only works if proxySecretPath NOT set</td>
-  </tr>  
+  </tr>
   <tr>
     <td>cpuAdjustRatio</td>
     <td>Set ratio to adjust resource of CPU before pod creating (default is 100)</td>
@@ -216,7 +216,7 @@ Also some parameters need to be adjusted:
   <tr>
     <td>memoryAdjustRatio</td>
     <td>Set ratio to adjust resource of memory before pod creating (default is 100)</td>
-  </tr> 
+  </tr>
   <tr>
     <td>k8s_yaml_file</td>
     <td>YAML file path which creates a kubernetes job</td>
@@ -229,7 +229,7 @@ Also some parameters need to be adjusted:
     <td>k8s_namespace</td>
     <td>If you want to distinguish multiple teams or projects on cluster. See:https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/#when-to-use-multiple-namespaces</td>
   </tr>
-</table> 
+</table>
 
 For example,
 ```
@@ -238,7 +238,7 @@ For example,
                 "submitter": {
                         "name":"K8sSubmitter",
                         "module":"pandaharvester.harvestersubmitter.k8s_submitter",
-                        "x509UserProxy": "/root/atlas-production.proxy"
+                        "x509UserProxy": "/root/atlas-production.proxy",
                         "cpuAdjustRatio": 90,
                         "memoryAdjustRatio": 100
 …...
@@ -292,7 +292,7 @@ In panda_harvester.cfg, one needs to add lines of k8s_secret_credmanager in `cre
 
 Here `moduleName` is `pandaharvester.harvestercredmanager.k8s_secret_cred_manager` and `className` is `K8sSecretCredManager`.
 
-Put the path of configuration file of k8s_secret_credmanager mentioned above at `certFile`. 
+Put the path of configuration file of k8s_secret_credmanager mentioned above at `certFile`.
 
 Many other attributes are useless for k8s_secret_credmanager.
 
@@ -345,8 +345,8 @@ spec:
   template:
     spec:
       containers:
-        - name: atlas-grid-slc6
-          image: atlasadc/atlas-grid-slc6
+        - name: atlas-grid-centos7
+          image: atlasadc/atlas-grid-centos7
           volumeMounts:
             - name: atlas
               mountPath: /cvmfs/atlas.cern.ch
@@ -368,12 +368,12 @@ spec:
             - "sh"
             - "-c"
             - >
-              curl -4 https://bootstrap.pypa.io/2.6/get-pip.py -o /root/get-pip.py;
+              curl -4 https://bootstrap.pypa.io/get-pip.py -o /root/get-pip.py;
               if [ -s /root/get-pip.py ]; then
                  python /root/get-pip.py;
                  pip install requests subprocess32;
               fi;
-              echo -e "export computingSite=$computingSite\nexport pandaQueueName=$pandaQueueName\nexport proxySecretPath=$proxySecretPath\nexport proxyContent='$proxyContent'\nexport workerID=$workerID\nexport logs_frontend_w=$logs_frontend_w\nexport logs_frontend_r=$logs_frontend_r\nexport PANDA_JSID=$PANDA_JSID\nexport resourceType=$resourceType\n" > /etc/profile.d/job-setup.sh;
+              echo -e "export computingSite=$computingSite\nexport pandaQueueName=$pandaQueueName\nexport resourceType=$resourceType\nexport proxySecretPath=$proxySecretPath\nexport proxyContent='$proxyContent'\nexport workerID=$workerID\nexport logs_frontend_w=$logs_frontend_w\nexport logs_frontend_r=$logs_frontend_r\n" > /etc/profile.d/job-setup.sh;
               groupadd -g 1308 atlasprd;
               useradd -u 41000 -g 1308 atlasprd;
               su - atlasprd -c "cd /home/atlasprd; curl -4 https://raw.githubusercontent.com/HSF/harvester/flin/pandaharvester/harvestercloud/k8s_startup_script.py -o /home/atlasprd/k8s_startup_script.py; python /home/atlasprd/k8s_startup_script.py";
@@ -431,7 +431,9 @@ Example of queue configuration json file:
                         "name":"K8sSubmitter",
                         "module":"pandaharvester.harvestersubmitter.k8s_submitter",
                         "proxySecretPath":"/proxy/atlas.prod.proxy",
-                        "x509UserProxy": "/data/atlpan/x509up_u25606_production"
+                        "x509UserProxy": "/data/atlpan/x509up_u25606_production",
+                        "cpuAdjustRatio": 100,
+                        "memoryAdjustRatio": 100
                 },
                 "workerMaker": {
                         "name": "SimpleWorkerMaker",
@@ -496,7 +498,7 @@ K8s default scheduling spreads the pods across the nodes with a Round Robin algo
 
 ## Implementing the node-packing scheduler as a pod
 
-It seems that more recent k8s clusters, including those built with kubespray, deploy schedulers as pods rather than systemctl services. Here are instructions for deploying a pod to run a custom node-packing scheduler, and using the custom scheduler to schedule production jobs. 
+It seems that more recent k8s clusters, including those built with kubespray, deploy schedulers as pods rather than systemctl services. Here are instructions for deploying a pod to run a custom node-packing scheduler, and using the custom scheduler to schedule production jobs.
 
 ### 1. Clone and build the k8s code from github
 
@@ -728,5 +730,15 @@ annotation-second-scheduler        1/1     Running     0          30s
 ...
 ~~~
 
+# PQ setup on AGIS
+If you run pilot2 on Kubernetes PQ, please set  
+```
+container_type="docker:wrapper"
+```
+on AGIS PQ fields. 
+This means that the wrapper will be in charge of starting the pilot inside a docker container.  
+Due to containers already used user namespace of machines,
+we disabled Singularity on Kubernetes PQ.
+
 ***
-_Authored by Mandy Yang, FaHui Lin_
+_Authored by FaHui Lin, MingJyuan Yang_
