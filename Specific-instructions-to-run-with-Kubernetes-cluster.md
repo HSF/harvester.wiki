@@ -157,7 +157,12 @@ spec:
       storage: 1Gi
   storageClassName: csi-cvmfs-grid
 ```
-and job YAML,
+Run the file as:
+```
+kubectl create -f cvmfs.yaml
+```
+
+And job YAML,
 ```
 apiVersion: batch/v1
 kind: Job
