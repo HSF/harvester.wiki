@@ -26,6 +26,7 @@ gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cl
 EOF
 yum install -y kubectl
 ```
+Source: https://kubernetes.io/docs/tasks/tools/install-kubectl/
 
 ### Setup and system configuration files
 #### YAML file
