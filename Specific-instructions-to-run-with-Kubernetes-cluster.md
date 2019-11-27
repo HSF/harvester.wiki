@@ -95,68 +95,8 @@ The second container (or more) setup in YAML will be ignored.
 
 If you run job on the Kubernetes cluster at CERN, please refer to CERN cloud document to setup CVMFS.
 See: http://clouddocs.web.cern.ch/clouddocs/containers/tutorials/cvmfs.html
-An example of setting CVMFS on nodes,
-```
-apiVersion: storage.k8s.io/v1
-kind: StorageClass
-metadata:
-  name: csi-cvmfs-atlas
-provisioner: csi-cvmfsplugin
-parameters:
-  repository: atlas.cern.ch
----
-apiVersion: storage.k8s.io/v1
-kind: StorageClass
-metadata:
-  name: csi-cvmfs-sft
-provisioner: csi-cvmfsplugin
-parameters:
-  repository: sft.cern.ch
----
-apiVersion: storage.k8s.io/v1
-kind: StorageClass
-metadata:
-  name: csi-cvmfs-grid
-provisioner: csi-cvmfsplugin
-parameters:
-  repository: grid.cern.ch
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: csi-cvmfs-atlas-pvc
-spec:
-  accessModes:
-  - ReadOnlyMany
-  resources:
-    requests:
-      storage: 1Gi
-  storageClassName: csi-cvmfs-atlas
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: csi-cvmfs-sft-pvc
-spec:
-  accessModes:
-  - ReadOnlyMany
-  resources:
-    requests:
-      storage: 1Gi
-  storageClassName: csi-cvmfs-sft
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: csi-cvmfs-grid-pvc
-spec:
-  accessModes:
-  - ReadOnlyMany
-  resources:
-    requests:
-      storage: 1Gi
-  storageClassName: csi-cvmfs-grid
-```
+An example of setting CVMFS on nodes is [here](https://github.com/HSF/harvester/blob/master/examples/k8s/k8s_cvmfs.yaml) 
+
 Run the file as:
 ```
 kubectl create -f cvmfs.yaml
