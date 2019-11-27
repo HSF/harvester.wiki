@@ -12,6 +12,21 @@ After finished [Installation and Configuration](https://github.com/HSF/harvester
 ```
 pip install kubernetes
 ```
+
+The kubectl command line tools are not used by Harvester, but very useful for operators to interact with the cluster:
+```
+cat <<EOF > /etc/yum-puppet.repos.d/kubernetes.repo
+[kubernetes]
+name=Kubernetes
+baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+EOF
+yum install -y kubectl
+```
+
 ### Setup and system configuration files
 #### YAML file
 Using the `Job` kind to prevent Pod from occupying resources after it completed.
