@@ -23,12 +23,12 @@ two credentials with the NoVomsCredManager plugin.
 ----
 
 ### Cacher
-The agent to cache data. It is possible to specify a multi-line parameter in the `data` parameter in the `cacher` section in panda_harvester.cfg. Each line is composed of the main key, the sub key and URI which are concatenated with |, where sub key is optional.
+The agent to cache data. It is possible to specify a multi-line parameter in the `data` parameter in the `cacher` section in panda_harvester.cfg. Each line is composed of the main key, the sub key, URI, and output file name which are concatenated with |, where sub key and output filename are optional.
 ```
 [cacher]
 data = 
- main_key_1|sub_key_2|URI_1
- main_key_2|sub_key_2|URI_2
+ main_key_1|sub_key_2|URI_1[|output_file_name_1]
+ main_key_2|sub_key_2|URI_2[|output_file_name_2]
 ```
 Cacher periodically retrieves data from URI and store it in the database. Other agents and plugins can access data through DBProxy with the main key and the sub key as shown in [this example](https://github.com/HSF/harvester/blob/master/pandaharvester/harvestertest/cacherTest.py). Currently three schemes are supported for URI, `http`, `file` and `panda_cache`. URI is a URL for `http` and a file URI for `file`, respectively. `panda_cache` scheme allows to retrieve a data pair from panda. URI for `panda_cache` is panda_cache:public_name#secret_name, where public_name is the name of public data like public key and user ID and secret_name is the name of secret data like private key and password. To use `panda_cache`, public and secret data need to be put in the cache directory on the panda server nodes, and the _k_ flag needs to be set in the gridpref field for the user who is running the harvester instance.
 
