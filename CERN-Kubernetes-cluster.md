@@ -1,5 +1,6 @@
+# Cluster creation via Openstack tools
 Based on CERN documentation https://clouddocs.web.cern.ch/containers/quickstart.html
-1. Create cluster
+
 Log in to lxplus-cloud
 ```
 > ssh fbarreir@lxplus-cloud.cern.ch
@@ -52,4 +53,26 @@ Generate the config file with the master IP address and cluster certificate. You
 ```
 openstack coe cluster config harvester_k8s
 export KUBECONFIG=/afs/cern.ch/user/f/fbarreir/config
+```
+# Cluster configuration via kubectl
+On the harvester machine install the [kubectl tool](https://kubernetes.io/docs/tasks/tools/install-kubectl/) and copy the cluster config file
+Select the config file you just copied and just try it connects to your cluster. You should get a message like "No resources found in default namespace." since your cluster should be empty
+```
+export KUBECONFIG=/data/atlpan/k8_configs/fbarreir_cern_k8s
+kubectl get pods
+```
+
+Create the CVMFS storage classes for the CVMFS csi driver. You can get the yaml declaration from the [K8s example folder](https://github.com/HSF/harvester/tree/master/examples/k8s)
+```
+[root@aipanda169 ~]# kubectl create -f /data/atlpan/k8_configs/cvmfs.yaml
+storageclass.storage.k8s.io/csi-cvmfs-atlas created
+storageclass.storage.k8s.io/csi-cvmfs-sft created
+storageclass.storage.k8s.io/csi-cvmfs-grid created
+storageclass.storage.k8s.io/csi-cvmfs-atlas-condb created
+storageclass.storage.k8s.io/csi-cvmfs-atlas-nightlies created
+persistentvolumeclaim/csi-cvmfs-atlas-pvc created
+persistentvolumeclaim/csi-cvmfs-sft-pvc created
+persistentvolumeclaim/csi-cvmfs-grid-pvc created
+persistentvolumeclaim/csi-cvmfs-atlas-condb-pvc created
+persistentvolumeclaim/csi-cvmfs-atlas-nightlies-pvc created
 ```
