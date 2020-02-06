@@ -76,3 +76,4 @@ persistentvolumeclaim/csi-cvmfs-grid-pvc created
 persistentvolumeclaim/csi-cvmfs-atlas-condb-pvc created
 persistentvolumeclaim/csi-cvmfs-atlas-nightlies-pvc created
 ```
+Now follow the general [Harvester-Kubernetes instructions](https://github.com/HSF/harvester/wiki/Specific-instructions-to-run-with-Kubernetes-cluster)
