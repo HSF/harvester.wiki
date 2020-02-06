@@ -48,7 +48,7 @@ openstack coe cluster list
 | ae17771f-9147-4fed-b8a1-8b79e67eef16 | harvester_k8s | harvester_k8s |         70 |            1 | CREATE_COMPLETE | None          |
 +--------------------------------------+---------------+---------------+------------+--------------+-----------------+---------------+
 ```
-Generate the config file. You will use it in Harvester to connect to the cluster
+Generate the config file with the master IP address and cluster certificate. You will use it in Harvester to connect to the cluster
 ```
 openstack coe cluster config harvester_k8s
 export KUBECONFIG=/afs/cern.ch/user/f/fbarreir/config
