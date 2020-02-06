@@ -1,0 +1,52 @@
+Based on CERN documentation https://clouddocs.web.cern.ch/containers/quickstart.html
+1. Create cluster
+Log in to lxplus-cloud
+```
+> ssh fbarreir@lxplus-cloud.cern.ch
+```
+Select the Openstack project you want to work on
+```
+export OS_PROJECT_NAME="ATLAS Harvester Kubernetes"
+```
+
+List the available flavors and templates
+```
+openstack flavor list
++-------+-----------+-------+------+-----------+-------+-----------+
+| ID    | Name      |   RAM | Disk | Ephemeral | VCPUs | Is Public |
++-------+-----------+-------+------+-----------+-------+-----------+
+| 12076 | m2.large  |  7500 |   40 |         0 |     4 | True      |
+| 17895 | m2.small  |  1875 |   10 |         0 |     1 | True      |
+| 21603 | m2.xlarge | 15000 |   80 |         0 |     8 | False     |
+| 38242 | m2.medium |  3750 |   20 |         0 |     2 | True      |
++-------+-----------+-------+------+-----------+-------+-----------+
+
+openstack coe cluster template list
++--------------------------------------+----------------------+
+| uuid                                 | name                 |
++--------------------------------------+----------------------+
+| 17760a5f-8957-4794-ab96-0d6bd8627282 | swarm-18.06-1        |
+| ab08b219-3246-4995-bf76-a3123f69cb4f | swarm-1.13.1-2       |
+| 6b4fc2c2-00b0-410d-a784-82b6ebdd85bc | kubernetes-1.13.10-1 |
+| 8dffa2cc-8aa4-489b-a346-edc202db7673 | kubernetes-1.14.6-2  |
+| f294e172-4688-48f2-8407-78874941af0a | kubernetes-1.15.3-3  |
+| 4cd5f782-db78-4665-9876-20d7e08bbd6a | kubernetes-1.17.2-1  |
++--------------------------------------+----------------------+
+```
+If the cluster is large, you'll need a xlarge master to manage the cluster. The --master-count N option is not supported at CERN
+Choose your template and VM flavors
+```
+openstack coe cluster create harvester_k8s --keypair harvester_k8s --cluster-template kubernetes-1.15.3-3 --node-count 200 --flavor m2.xlarge --master-flavor m2.xlarge
+```
+
+Wait until the cluster is ready
+```
+openstack coe cluster list
++--------------------------------------+---------------+---------------+------------+--------------+-----------------+---------------+
+| uuid                                 | name          | keypair       | node_count | master_count | status          | health_status |
++--------------------------------------+---------------+---------------+------------+--------------+-----------------+---------------+
+| ae17771f-9147-4fed-b8a1-8b79e67eef16 | harvester_k8s | harvester_k8s |         70 |            1 | CREATE_COMPLETE | None          |
++--------------------------------------+---------------+---------------+------------+--------------+-----------------+---------------+
+```
+
+
