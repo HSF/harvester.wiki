@@ -54,6 +54,17 @@ Generate the config file with the master IP address and cluster certificate. You
 openstack coe cluster config harvester_k8s
 export KUBECONFIG=/afs/cern.ch/user/f/fbarreir/config
 ```
+
+In order to connect to the VMS
+```
+ssh -i <private key file> fedora@<node name>
+```
+The private key file is the one associated to your Openstack keypair used to create the cluster.
+The node names can be retrieved e.g. through the command
+```
+kubectl get nodes
+```
+
 # Cluster configuration via kubectl
 On the harvester machine install the [kubectl tool](https://kubernetes.io/docs/tasks/tools/install-kubectl/) and copy the cluster config file
 Select the config file you just copied and just try it connects to your cluster. You should get a message like "No resources found in default namespace." since your cluster should be empty
