@@ -60,6 +60,7 @@ Name | Description
 --- | --- 
 master.uname | User name of the daemon process
 master.gname | Group name of the daemon process
+master.harvester_id  | Unique ID of the harvester instance. See [link](https://github.com/HSF/harvester/wiki/Developer-Q&A#what-is-harvester_id) for the details
 db.database_filename | Filename of the local database. Note that sqlite doesn't like NAS
 db.engine | database engine : sqlite or mariadb
 db.verbose | Set True to dump all SQL queries in the log file
