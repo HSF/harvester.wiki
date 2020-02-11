@@ -37,7 +37,7 @@ openstack coe cluster template list
 If the cluster is large, you'll need a xlarge master to manage the cluster. The --master-count N option is not supported at CERN
 Choose your template and VM flavors
 ```
-openstack coe cluster create harvester_k8s --keypair harvester_k8s --cluster-template kubernetes-1.15.3-3 --node-count 70 --flavor m2.xlarge --master-flavor m2.xlarge
+openstack coe cluster create CERN-EXTENSION_KUBERNETES --keypair harvester_k8s --cluster-template kubernetes-1.15.3-3 --node-count 40 --flavor m2.xlarge --master-flavor m2.xlarge --labels tiller_enabled=true --labels monitoring_enabled=true --labels grafana_admin_passwd=XXXXXX
 ```
 
 Wait until the cluster is ready
