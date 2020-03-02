@@ -399,4 +399,12 @@ There are two types of special plugins to handle auxiliary files of jobs, which 
                         "module": "pandaharvester.harvesterextractor.analysis_extractor"
                 }
 ```
-which uses AnalysisExtractor to extract information and [AnalysisAuxPreparator](https://github.com/HSF/harvester/blob/master/pandaharvester/harvesterpreparator/analysis_aux_preparator.py) to transfer auxiliary files.
+which uses AnalysisExtractor to extract information and [AnalysisAuxPreparator](https://github.com/HSF/harvester/blob/master/pandaharvester/harvesterpreparator/analysis_aux_preparator.py) to transfer auxiliary files. It is possible for AnalysisAuxPreparator to use external commands for specific protocols. For example, the following configration uses `command1` to trigger preparation and `command2` to check status for auxiliary files with some_prot://
+```python
+                "aux_preparator": {
+                        "name": "AnalysisAuxPreparator",
+                        "module": "pandaharvester.harvesterpreparator.analysis_aux_preparator",
+                        "externalCommand": {"some_prot": {"trigger": {"args":["command1","-i","{src}","-o","{dst}"]}, "check": {"args":["command2","{id}","xyz"]}}},
+                        ...
+```
+where `{src}`,`{dst}`, and `{id}` are replaced with the source URL, the destination path, and the identifer retuned by the trigger command, respectively, when commands are acutally executed. If preparation is synchronously done the "check" field can be ommit.  
