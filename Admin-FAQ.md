@@ -175,7 +175,7 @@ db_schema = HARVESTER_FIFO
 
 One may wonder whether the FIFO works and how good it is.
 
-[Harvester Admin Tool](https://github.com/HSF/harvester/wiki/Admin-FAQ/_edit#harvester-admin-tool) provides a FIFO benchmark command:
+[Harvester Admin Tool](https://github.com/HSF/harvester/wiki/Admin-FAQ#harvester-admin-tool) provides a FIFO benchmark command:
 
     # harvester-admin fifo benchmark
     Start fifo benchmark ...
@@ -235,14 +235,14 @@ A minimal configuration may look like this:
 
 The monitor FIFO is empty (or not existing) when being set up for the first time or reset (say, sqlite db in ramdisk after node reboot). To let monitor agent utilize the monitor fifo, one needs to (re)populate monitor fifo (with active worker chunks).
 
-[Harvester Admin Tool](https://github.com/HSF/harvester/wiki/Admin-FAQ/_edit#harvester-admin-tool) allows one to do this in one line:
+[Harvester Admin Tool](https://github.com/HSF/harvester/wiki/Admin-FAQ#harvester-admin-tool) allows one to do this in one line:
 
     # harvester-admin fifo repopulate monitor
     Repopulated monitor fifo
 
 Voila.
 
-_N.B.: This operation removes everything from monitor FIFO first, and then populates it with active worker chunks queried from Harvester DB_
+_N.B.: This operation removes everything from monitor FIFO first, and then populates it with active worker chunks queried from Harvester DB. It may take some time (several minutes) if one has many (say 100k) worker records in Harvester DB._
 _N.B.: It is recommended to repopulate monitor fifo when harvester service stops; i.e. when the FIFO is not accessed by other processes. And restart harvester service afterwards.  (Though it is possible to repopulate monitor fifo when harvester service running)_
 
 
