@@ -61,10 +61,16 @@ openstack coe cluster config harvester_k8s
 export KUBECONFIG=/afs/cern.ch/user/f/fbarreir/config
 ```
 
-In order to connect to the VMS
+In order to connect to the VMs on kubernetes **1.15**
 ```
 ssh -i <private key file> fedora@<node name>
 ```
+
+In order to connect to the VMs on kubernetes **1.17**
+```
+ssh -i <private key file> core@<node name>
+```
+
 The private key file is the one associated to your Openstack keypair used to create the cluster.
 The node names can be retrieved e.g. through the command
 ```
