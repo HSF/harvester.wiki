@@ -257,7 +257,7 @@ First you need to make the HARVESTER database and the harvester account on Maria
 
 ```sh
 $ mysql -u root
-MariaDB > create database HARVESTER;
+MariaDB > CREATE DATABASE HARVESTER;
 MariaDB > CREATE USER 'harvester'@'localhost' IDENTIFIED BY 'password';
 MariaDB > GRANT ALL PRIVILEGES ON HARVESTER.* TO 'harvester'@'localhost';
 ```
