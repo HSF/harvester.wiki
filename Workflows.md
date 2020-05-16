@@ -60,6 +60,6 @@ The idea is to dynamically change the number of jobs per worker based on real-ti
 ### Proactive job assignment
 The PanDA brokerage assigns jobs to PQs to keep (nAssignedJobs + nActivatedJobs) &#x2243; (nRunningJobs + nStartingJobs) &times; 2, where nRunningJobs = max(nRunningJobs, 20). This doesn't work well for spiky resources if nRunningJobs is so fluctuated. Each PQ can define the number of CPUs to address the issue using PanDA API
 ```
-$ curl --capath $X509_CERT_DIR --cacert $X509_USER_PROXY --cert $X509_USER_PROXY https://pandaserver.cern.ch:25443/server/panda/setNumSlotsForWP?pandaQueueName=XYZ&numSlots=N(&gshare=blah)(&resourceType=blah)(&validPeriod=M)
+$ curl --capath $X509_CERT_DIR --cacert $X509_USER_PROXY --cert $X509_USER_PROXY https://pandaserver.cern.ch:25443/server/panda/setNumSlotsForWP?pandaQueueName=XYZ\&numSlots=N(\&gshare=blah)(&resourceType=blah)(&validPeriod=M)
 ```
 The brokerage internally uses N as nRunningJobs = max(nRunningJobs, N/nCorePerJob) so that the PQ can get jobs from a task with nCorePerJob even if there is not so many jobs running. When N=0, N is dynamically converted to nStartingJobs, so that the PQ will get jobs as long as jobs are being prefetched. The gshare and/or resourceType can be optionally specified when setting the number of slots. Set N=-1 to disable this mechanism. The validPeriod should be specified if the slots are available only in M days.       
