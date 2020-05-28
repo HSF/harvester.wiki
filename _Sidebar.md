@@ -33,6 +33,7 @@ Production & commissioning
 | [Service monitoring](Service-monitoring) |
 | [Auto Queue Configuration with AGIS](Auto-Queue-Configuration-with-AGIS) |
 | [GCE setup](Specific-instructions-to-run-a-GCE-cluster) |
+| [GKE setup](GKE-setup) |
 | [Kubernetes cluster setup at CERN](CERN-Kubernetes-cluster) |
 | [Kubernetes setup](Specific-instructions-to-run-with-Kubernetes-cluster) |
 | [SSH+RPC middleware setup](Specific-instructions-to-run-harvester-with-ssh-rpc-middleware) |
