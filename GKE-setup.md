@@ -61,7 +61,7 @@ persistentvolumeclaim/csi-cvmfs-atlas-condb-pvc created
 persistentvolumeclaim/csi-cvmfs-atlas-nightlies-pvc created
 ```
 
-* Run a tes tjob to see CVMFS gets mounted. It simply sleeps so you can log in and look around a bit.
+* Run a test job to see CVMFS gets mounted. It simply sleeps so you can log in and look around a bit.
 ```
 [root@aipanda169 test]# cat test-pod-cvmfs.yaml
 ---
@@ -140,6 +140,7 @@ atlas-condb.cern.ch/     atlas-nightlies.cern.ch/ atlas.cern.ch/           grid.
 ATLASLocalRootBase/ conditions/         dev/                test                tutorials/
 ```
 
+```
 [root@aipanda169 k8_configs]# kubectl describe nodes
 Name:               gke-cluster-1-default-pool-d93b24f9-795t
 Roles:              <none>
@@ -241,3 +242,4 @@ Allocated resources:
   ephemeral-storage          0 (0%)          0 (0%)
   attachable-volumes-gce-pd  0               0
 Events:                      <none>
+```
