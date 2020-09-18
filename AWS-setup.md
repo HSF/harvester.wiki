@@ -50,3 +50,8 @@ nodeGroups:
 [ℹ]  building nodegroup stack "eksctl-test1-nodegroup-ng-capacity-optimized"
 [ℹ]  deploying stack "eksctl-test1-nodegroup-ng-capacity-optimized"
 ```
+
+Changing the size of a nodegroup
+```
+[root@aipanda169 ~]# eksctl scale nodegroup --cluster=test1 --name=ng-capacity-optimized --nodes-min=1 --nodes=1
+```
