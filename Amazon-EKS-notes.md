@@ -1,3 +1,8 @@
+Adding a standard nodegroup
+```
+eksctl create nodegroup --cluster test1 --region us-west-2 --name workers-170GB --node-type t3.2xlarge --nodes 1 --nodes-min 1 --nodes-max 2 --managed --node-volume-size 170
+```
+
 Adding a spot nodegroup
 
 ```
@@ -5,7 +10,7 @@ Adding a spot nodegroup
 apiVersion: eksctl.io/v1alpha5
 Kind: ClusterConfig
 metadata:
-    name: <YOUR EKS CLUSTER>
+    name: test1
     region: us-west-2. # OR YOUR REGION
 nodeGroups:
   - name: ng-capacity-optimized
