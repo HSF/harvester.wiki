@@ -16,17 +16,17 @@ apiVersion: eksctl.io/v1alpha5
 Kind: ClusterConfig
 metadata:
     name: test1
-    region: us-west-2. # OR YOUR REGION
+    region: us-west-2
 nodeGroups:
   - name: ng-capacity-optimized
-    minSize: 0
+    minSize: 1
     maxSize: 3
     volumeSize: 170
     instancesDistribution:
       maxPrice: 0.1
       instanceTypes: ["t3.2xlarge"] # At least one instance type should be specified
       onDemandBaseCapacity: 0
-      onDemandPercentageAboveBaseCapacity: 50
+      onDemandPercentageAboveBaseCapacity: 0
       spotAllocationStrategy: "capacity-optimized"
     labels:
       lifecycle: Ec2Spot
