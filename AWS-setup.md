@@ -10,6 +10,8 @@ eksctl create nodegroup --cluster test1 --region us-west-2 --name workers-130GB 
 
 Adding a spot nodegroup
 
+If you want autoscaling first read this: https://docs.aws.amazon.com/eks/latest/userguide/cluster-autoscaler.html
+
 ```
 [root@aipanda169 ~]# cat spot_nodegroups.yml
 apiVersion: eksctl.io/v1alpha5
