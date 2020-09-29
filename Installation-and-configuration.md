@@ -20,7 +20,7 @@ $ pip install git+git://github.com/HSF/harvester.git
 
 $ # copy sample setup and config files
 $ mv etc/sysconfig/panda_harvester.rpmnew.template  etc/sysconfig/panda_harvester
-$ mv etc/panda/panda_common.cfg.rpmnew.template etc/panda/panda_common.cfg
+$ mv etc/panda/panda_common.cfg.rpmnew etc/panda/panda_common.cfg
 $ mv etc/panda/panda_harvester.cfg.rpmnew.template etc/panda/panda_harvester.cfg
 
 ```
