@@ -243,3 +243,10 @@ Allocated resources:
   attachable-volumes-gce-pd  0               0
 Events:                      <none>
 ```
+
+### Monitoring node preemptions
+If you are using preemptible nodes, you can follow GCE preemption actions through Operations > Logging > Logs Explorer. Type in following query to see preemptions in your cluster:
+```
+resource.type="gce_instance"
+protoPayload.methodName="compute.instances.preempted"
+```
