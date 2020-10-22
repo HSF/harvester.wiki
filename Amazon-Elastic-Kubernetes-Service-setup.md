@@ -84,6 +84,8 @@ kind: ConfigMap
 metadata:
 ...EDITED OUT...  
 ```
+We are evaluating more restricted requirements than system:master.
+
 More documentation can be found here:
 * https://docs.aws.amazon.com/eks/latest/userguide/add-user-role.html
 * https://kubernetes.io/docs/reference/access-authn-authz/rbac/#default-roles-and-role-bindings
