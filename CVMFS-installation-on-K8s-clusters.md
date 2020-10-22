@@ -1,5 +1,5 @@
 Currently the most stable solution is the PRP driver https://github.com/PanDAWMS/prp-osg-cvmfs. 
-* For GKE some configurations are adapted under the gke branch
+* For GKE some configurations are adapted under the gke branch.
 * For other clusters tried so far the configuration in the master branch is desired.
 
 Follow the instructions on the README.txt
