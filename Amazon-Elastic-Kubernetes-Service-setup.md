@@ -1,33 +1,10 @@
 ### Setting up the CLI
 
-Before you begin we need to create a service account with some more restricted access in the IAM Category. 
-1. First create a new policy under "Policies". We have a eks administrator 
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "eksadministrator",
-            "Effect": "Allow",
-            "Action": "eks:*",
-            "Resource": "*"
-        }
-    ]
-}
-
-
-in the AWS web interface under the IAM > Users category.
-* Select the desired name, e.g. harvester
-* Tick the box "Access Type": "Programmatic access"
-* Att
-
-
 In our experience the most straightforward way to manage EKS clusters is through command line rather than through the web interface. Download aws and eksctl through the official web (a useful tutorial can be found here https://docs.aws.amazon.com/eks/latest/userguide/getting-started-eksctl.html)
 ```
 aws configure
 ```
-This command will ask you for the account credentials.
-
-**TODO: Create a service account and document it**
+This command will ask you for the account credentials. We are still evaluating the best way to set up a service account with restricted permissions. For the moment you need to log in as yourself.
 
 ### Create the cluster and other useful operations
 * To create a new EKS cluster you need to install the eksctl command line tool. A sample command to generate the cluster is:
