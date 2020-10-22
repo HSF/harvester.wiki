@@ -90,10 +90,11 @@ More documentation can be found here:
 
 ### Get the kubeconfig file for harvester
 
-
-
-
-We are still evaluating the best way to set up a service account with restricted permissions. For the moment you need to log in as yourself.
+Now on the Harvester node, you need to install aws and log in with the **service account** information. We gave this account permissions only in the cluster, but can't otherwise manage any of your other resources.
+```
+aws configure
+```
+Now you can download the kubeconfig file:
 
 ```
 export KUBECONFIG=<WHERE YOU WANT THE KUBECONFIG FILE>
