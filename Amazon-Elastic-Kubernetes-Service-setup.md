@@ -1,3 +1,4 @@
+## Actions to be performed as the AWS administrator on a private/trusted computer
 ### Setting up the CLI
 
 In our experience the most straightforward way to manage EKS clusters is through command line rather than through the web interface. Download aws and eksctl through the official web (a useful tutorial can be found here https://docs.aws.amazon.com/eks/latest/userguide/getting-started-eksctl.html). This command will ask you for the account credentials. For creating the cluster you need a user with enough privileges in AWS. You should run this step from your private/trusted computer. 
@@ -61,6 +62,9 @@ eksctl delete nodegroup --cluster test1 workers-130GB
 eksctl delete cluster --region=us-west-1 --name=prod
 ```
 
+### Install CVMFS and Frontier on the cluster
+Follow the CVMFS installation section [here](CVMFS-installation-on-K8s-clusters)
+
 ### Creating a service account for Harvester and adding permissions
 At this point we need to create a service account for Harvester with less privileges than your "master" account. You create a new user with "Programmatic access" from the AWS web UI, no roles/policies need to be added.  
 
@@ -76,7 +80,7 @@ metadata:
   namespace: default
 rules:
 - apiGroups: [""]
-  resources: ["secrets","daemonSets","jobs","pods","persistenVolumeClaims","persistenVolumes","storageClasses"]
+  resources: ["secrets","jobs","pods"]
   verbs: ["*"]
 
 ---
@@ -94,6 +98,8 @@ subjects:
     apiGroup: rbac.authorization.k8s.io
 >>> kubectl create -f harvester-role.yaml
 ```
+These permissions are a minimum, but you might want to consider some more permissions to allow the harvester admin do some debugging.
+For example there are no permissions on "persistenVolumeClaims","persistenVolumes","storageClasses", which are needed for CVMFS driver setup/debugging.
 
 Now we are going to add the role to our service account:
 ```
@@ -112,12 +118,13 @@ kind: ConfigMap
 metadata:
 ...EDITED OUT...  
 ```
-Now you should be able to perform the typical kubectl commands on the default namespace, but not be able to see anything outside.
+Now you should be able to perform the typical kubectl commands on jobs/pods/secrets on the default namespace, but not be able to see anything outside. 
 
 More documentation can be found here:
 * https://docs.aws.amazon.com/eks/latest/userguide/add-user-role.html
 * https://kubernetes.io/docs/reference/access-authn-authz/rbac/#default-roles-and-role-bindings
 
+## Actions to be performed with AWS service account on the Harvester node
 ### Get the kubeconfig file for harvester
 
 Now on the Harvester node, you need to install aws and log in with the **service account** information. We gave this account permissions only in the cluster, but can't otherwise manage any of your other resources.
@@ -130,7 +137,5 @@ Now you can download the kubeconfig file:
 export KUBECONFIG=<WHERE YOU WANT THE KUBECONFIG FILE>
 aws eks --region us-west-2 update-kubeconfig --name test1
 ```
-### Install CVMFS and Frontier on the cluster
-Follow the CVMFS installation section [here](CVMFS-installation-on-K8s-clusters)
 
 **The cluster is ready to be configured in the Harvester queue config file**
