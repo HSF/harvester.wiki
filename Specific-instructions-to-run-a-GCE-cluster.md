@@ -1,4 +1,4 @@
-**NOTE: GCE VM lifecycle management has been deprecated in favor of Google Kubernetes Engine**
+**NOTE: GCE VM lifecycle management has been deprecated in favor of Google Kubernetes Engine. Please refer to these instructions https://github.com/HSF/harvester/wiki/GKE-setup**
 
 1. Setup your PanDA queue in AGIS. You can take [CERN-EXTENSION_GOOGLE_HARVESTER](http://atlas-agis.cern.ch/agis/pandaqueue/detail/CERN-EXTENSION_GOOGLE_HARVESTER/full/) as example.
 1. Setup the standard Harvester server following [the general instructions](https://github.com/HSF/harvester/wiki/Installation-and-configuration) in this Wiki
