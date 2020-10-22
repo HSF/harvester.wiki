@@ -32,9 +32,12 @@ Production & commissioning
 | [Production servers](Production-server-info) |
 | [Service monitoring](Service-monitoring) |
 | [Auto Queue Configuration with AGIS](Auto-Queue-Configuration-with-AGIS) |
-| [GCE setup](Specific-instructions-to-run-a-GCE-cluster) |
-| [GKE setup](GKE-setup) |
-| [AWS setup](AWS-setup) |
-| [Kubernetes cluster setup at CERN](CERN-Kubernetes-cluster) |
-| [Kubernetes setup](Specific-instructions-to-run-with-Kubernetes-cluster) |
 | [SSH+RPC middleware setup](Specific-instructions-to-run-harvester-with-ssh-rpc-middleware) |
+
+Kubernetes section
+| :--- |
+| [Kubernetes setup](Specific-instructions-to-run-with-Kubernetes-cluster) |
+| [AWS setup](AWS-setup) |
+| [GKE setup](GKE-setup) |
+| [CERN setup](CERN-Kubernetes-cluster) |
+| [CVMFS installation](CVMFS-installation-on-K8s-clusters) |
