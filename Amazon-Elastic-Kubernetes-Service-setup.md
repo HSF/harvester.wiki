@@ -35,6 +35,11 @@ This command will ask you for the account credentials.
 eksctl create cluster --name test1 --version 1.16 --region us-west-2 --nodegroup-name standard-workers --node-type t3.2xlarge --nodes 1 --nodes-min 1 --nodes-max 2 --managed --vpc-nat-mode Disable
 ```
 
+We have not tried it, but it seems you can specify where to write directly the kubeconfig file once the cluster has been created with
+```
+--kubeconfig <PATH>
+```
+
 * Creating a new nodegroup in the cluster to change e.g. disk space
 ```
 eksctl create nodegroup --cluster test1 --region us-west-2 --name workers-130GB --node-type t3.2xlarge --nodes 1 --nodes-min 1 --nodes-max 2 --managed --node-volume-size 130
