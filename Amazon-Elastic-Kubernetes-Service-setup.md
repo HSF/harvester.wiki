@@ -1,6 +1,6 @@
 ### Setting up the CLI
 
-In our experience the most straightforward way to manage EKS clusters is through command line rather than through the web interface. Download aws and eksctl through the official web (a useful tutorial can be found here https://docs.aws.amazon.com/eks/latest/userguide/getting-started-eksctl.html). This command will ask you for the account credentials. For creating the cluster you need a user with enough privileges in AWS. You should run this step from your private computer.
+In our experience the most straightforward way to manage EKS clusters is through command line rather than through the web interface. Download aws and eksctl through the official web (a useful tutorial can be found here https://docs.aws.amazon.com/eks/latest/userguide/getting-started-eksctl.html). This command will ask you for the account credentials. For creating the cluster you need a user with enough privileges in AWS. You should run this step from your private/trusted computer. 
 ```
 aws configure
 ```
@@ -62,13 +62,15 @@ eksctl delete cluster --region=us-west-1 --name=prod
 ```
 
 ### Creating a service account for Harvester and adding permissions
-At this point we need to create a service account for Harvester. You create a new user with "Programmatic access" from the AWS web UI, no roles/policies need to be added.  
+At this point we need to create a service account for Harvester with less privileges than your "master" account. You create a new user with "Programmatic access" from the AWS web UI, no roles/policies need to be added.  
 
-Still with your own account and on a private computer, you will add the service account to the aws-auth file of the kubernetes cluster.
+Still with your own account, you will add the service account to the aws-auth file of the kubernetes cluster. The userarn/username information is available in the IAM > Users category of the AWS web UI.
+
+The groups information 
+
 ```
-kubectl edit -n kube-system configmap/aws-auth
-```
-```
+>>> kubectl edit -n kube-system configmap/aws-auth
+...
 apiVersion: v1
 data:
   mapRoles: |
@@ -82,8 +84,9 @@ kind: ConfigMap
 metadata:
 ...EDITED OUT...  
 ```
-
-https://docs.aws.amazon.com/eks/latest/userguide/add-user-role.html
+More documentation can be found here:
+* https://docs.aws.amazon.com/eks/latest/userguide/add-user-role.html
+* https://kubernetes.io/docs/reference/access-authn-authz/rbac/#default-roles-and-role-bindings
 
 ### Get the kubeconfig file for harvester
 
