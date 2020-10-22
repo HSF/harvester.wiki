@@ -61,7 +61,7 @@ eksctl delete cluster --region=us-west-1 --name=prod
 ### Get the kubeconfig file
 ```
 export KUBECONFIG=<WHERE YOU WANT THE KUBECONFIG FILE>
-aws eks get-token --cluster-name test1 --region us-west-2
+aws eks --region us-west-2 update-kubeconfig --name test1
 ```
 ### Install CVMFS and Frontier on the cluster
 Follow the CVMFS installation section [here](CVMFS-installation-on-K8s-clusters)
