@@ -124,7 +124,7 @@ More documentation can be found here:
 * https://docs.aws.amazon.com/eks/latest/userguide/add-user-role.html
 * https://kubernetes.io/docs/reference/access-authn-authz/rbac/#default-roles-and-role-bindings
 
-## Actions to be performed with AWS service account on the Harvester node
+## Actions to be performed as the AWS service account on the Harvester node
 ### Get the kubeconfig file for harvester
 
 Now on the Harvester node, you need to install aws and log in with the **service account** information. We gave this account permissions only in the cluster, but can't otherwise manage any of your other resources.
