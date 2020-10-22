@@ -85,7 +85,8 @@ ATLASLocalRootBase/ conditions/         dev/                test                
 ```
 **The cluster is ready to be configured in the Harvester queue config file**
 
-### Monitoring node preemptions
+### Usual operations
+#### Monitoring node preemptions
 If you are using preemptible nodes, you can follow GCE preemption actions through Operations > Logging > Logs Explorer. Type in following query to see preemptions in your cluster:
 ```
 resource.type="gce_instance"
