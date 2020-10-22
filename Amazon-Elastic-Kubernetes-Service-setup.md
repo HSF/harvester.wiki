@@ -3,6 +3,8 @@ In our experience the most straightforward way to create and configure EKS clust
 ```
 aws configure
 ```
+This command will ask you for the account credentials.
+
 **TODO: Create a service account and document it**
 
 ### Create the cluster and other useful operations
