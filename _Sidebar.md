@@ -37,7 +37,7 @@ Production & commissioning
 Kubernetes section
 | :--- |
 | [Kubernetes setup](Specific-instructions-to-run-with-Kubernetes-cluster) |
-| [AWS setup](AWS-setup) |
-| [GKE setup](GKE-setup) |
+| [AWS setup](Amazon-Elastic-Kubernetes-Service-setup) |
+| [GKE setup](Google-Kubernetes-Engine-setup-and-useful-commands) |
 | [CERN setup](CERN-Kubernetes-cluster) |
 | [CVMFS installation](CVMFS-installation-on-K8s-clusters) |
