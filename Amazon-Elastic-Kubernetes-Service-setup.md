@@ -1,4 +1,4 @@
-### Create the cluster and useful operations on nodegroups
+### Create the cluster and other useful operations
 * To create a new EKS cluster you need to install the eksctl command line tool. A sample command to generate the cluster is:
 ```
 eksctl create cluster --name test1 --version 1.16 --region us-west-2 --nodegroup-name standard-workers --node-type t3.2xlarge --nodes 1 --nodes-min 1 --nodes-max 2 --managed --vpc-nat-mode Disable
@@ -9,9 +9,7 @@ eksctl create cluster --name test1 --version 1.16 --region us-west-2 --nodegroup
 eksctl create nodegroup --cluster test1 --region us-west-2 --name workers-130GB --node-type t3.2xlarge --nodes 1 --nodes-min 1 --nodes-max 2 --managed --node-volume-size 130
 ```
 
-* Adding a spot nodegroup
-
-If you want autoscaling first read this: https://docs.aws.amazon.com/eks/latest/userguide/cluster-autoscaler.html
+* Adding a spot nodegroup. If you want it to use autoscaling first read this: https://docs.aws.amazon.com/eks/latest/userguide/cluster-autoscaler.html
 
 ```
 [root@aipanda169 ~]# cat spot_nodegroups.yml
@@ -41,7 +39,12 @@ nodeGroups:
 ...
 ```
 
-Changing the size of a nodegroup
+* Changing the size of a nodegroup or deleting a nodegroup
 ```
-[root@aipanda169 ~]# eksctl scale nodegroup --cluster=test1 --name=ng-capacity-optimized --nodes-min=1 --nodes=1
+eksctl scale nodegroup --cluster=test1 --name=ng-capacity-optimized --nodes-min=1 --nodes=1
+eksctl delete nodegroup --cluster test1 workers-130GB
+```
+* Delete a cluster
+```
+eksctl delete cluster --region=us-west-1 --name=prod
 ```
