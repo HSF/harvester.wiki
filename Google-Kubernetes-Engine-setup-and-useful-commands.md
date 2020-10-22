@@ -54,7 +54,7 @@ gcloud container clusters get-credentials <YOUR CLUSTER NAME>
 ```
 
 ### Install CVMFS and Frontier on the cluster
-Follow the CVMFS 
+Follow the CVMFS installation section [here](CVMFS-installation-on-K8s-clusters)
 
 **The cluster is ready to be configured in the Harvester queue config file**
 
