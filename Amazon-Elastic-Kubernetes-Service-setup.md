@@ -61,3 +61,7 @@ eksctl delete cluster --region=us-west-1 --name=prod
 export KUBECONFIG=<WHERE YOU WANT THE KUBECONFIG FILE>
 aws eks get-token --cluster-name test1 --region us-west-2
 ```
+### Install CVMFS and Frontier on the cluster
+Follow the CVMFS installation section [here](CVMFS-installation-on-K8s-clusters)
+
+**The cluster is ready to be configured in the Harvester queue config file**
