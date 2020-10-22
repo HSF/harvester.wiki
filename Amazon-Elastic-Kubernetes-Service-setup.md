@@ -66,8 +66,36 @@ At this point we need to create a service account for Harvester with less privil
 
 Still with your own account, you will add the service account to the aws-auth file of the kubernetes cluster. The userarn/username information is available in the IAM > Users category of the AWS web UI.
 
-The groups information 
+We are going to create the RBAC permissions for the service account:
+```
+>>> vi harvester-role.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: harvester-role
+  namespace: default
+rules:
+- apiGroups: [""]
+  resources: ["secrets","daemonSets","jobs","pods","persistenVolumeClaims","persistenVolumes","storageClasses"]
+  verbs: ["*"]
 
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: harvester-rolebinding
+roleRef:
+  kind: Role
+  name: harvester-role
+  apiGroup: rbac.authorization.k8s.io
+subjects:
+  - kind: Group
+    name: harvester-group
+    apiGroup: rbac.authorization.k8s.io
+>>> kubectl create -f harvester-role.yaml
+```
+
+Now we are going to add the role to our service account:
 ```
 >>> kubectl edit -n kube-system configmap/aws-auth
 ...
@@ -79,12 +107,12 @@ data:
     - userarn: arn:aws:iam::304642596360:user/harvester
       username: harvester
       groups:
-      - system:masters
+      - harvester-group
 kind: ConfigMap
 metadata:
 ...EDITED OUT...  
 ```
-We are evaluating more restricted requirements than system:master.
+Now you should be able to perform the typical kubectl commands on the default namespace, but not be able to see anything outside.
 
 More documentation can be found here:
 * https://docs.aws.amazon.com/eks/latest/userguide/add-user-role.html
