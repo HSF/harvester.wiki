@@ -9,3 +9,5 @@ Download the kubeconfig file by clicking on "Access cluster" > "Local access", a
 
 Install CVMFS
 
+https://docs.armory.io/docs/armory-admin/manual-service-account/
+https://gist.github.com/innovia/fbba8259042f71db98ea8d4ad19bd708
