@@ -12,6 +12,7 @@ Developer pages
 | :--- |
 | [Code structure](Code-structure) |
 | [DB structure](DB-structure) |
+| [DB-schema-changes](DB-schema-changes) |
 | [State and sequence diagrams](State-and-sequence-diagrams) |
 | [Plugin API specifications](Plugin-API-specifications) |
 | [Agents and Plugins descriptions](Agents-and-Plugins-descriptions) |
