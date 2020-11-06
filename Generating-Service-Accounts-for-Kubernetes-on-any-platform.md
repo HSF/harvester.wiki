@@ -5,7 +5,7 @@ Using your administrator account:
 
 **1. Create a harvester user + role + role binding.**
 
-Create the file harvester-service-account.yaml with following content:
+Create the file **harvester-service-account.yaml** with following content:
 ```
 apiVersion: v1
 kind: ServiceAccount
@@ -45,7 +45,7 @@ Create the objects in Kubernetes:
 
 **2. Generate the kubeconfig file that needs to be set in Harvester.**
 
-Create the script kubeconfig_generator.sh with following content:
+Create the script **kubeconfig_generator.sh** with following content:
 ```
 SERVICE_ACCOUNT_NAME=harvester
 CONTEXT=$(kubectl config current-context)
