@@ -2,8 +2,8 @@
 A simple method to create service accounts on any Kubernetes cluster (i.e. not bound to the IAM of a particular cloud provider) is the following. This solution is based on this documentation: https://docs.armory.io/docs/armory-admin/manual-service-account/
 1. Create a harvester user + role + role binding.
 
+Create the file harvester-service-account.yaml with following content:
 ```
->>> cat harvester-service-account.yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -33,12 +33,17 @@ subjects:
 - namespace: default
   kind: ServiceAccount
   name: harvester
+```
 
+Create the objects in Kubernetes:
+```
 >>> kubectl create -f harvester-service-account.yaml
 ```
+
 1. Generate the kubeconfig file that needs to be set in Harvester.
+
+Create the script kubeconfig_generator.sh with following content:
 ```
->>> cat kubeconfig_generator.sh
 SERVICE_ACCOUNT_NAME=harvester
 CONTEXT=$(kubectl config current-context)
 NAMESPACE=default
@@ -85,10 +90,13 @@ kubectl config --kubeconfig ${KUBECONFIG_FILE}.tmp \
 # Remove tmp
 rm ${KUBECONFIG_FILE}.full.tmp
 rm ${KUBECONFIG_FILE}.tmp
+```
 
+Run the script, it should generate a file called kubeconfig-harvester, which is the one to put on the harvester instance:
+```
 >>> source kubeconfig_generator.sh
 >>> ls -lrt
-... # THIS IS THE KUBECONFIG FILE THAT NEEDS TO BE SET IN HARVESTER
+...
 -rw-r--r--  1 fbarreir  staff  3055 Nov  6 11:53 kubeconfig-harvester
 ...
 ```
