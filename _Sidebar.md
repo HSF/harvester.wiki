@@ -42,3 +42,4 @@ Kubernetes section
 | [GKE setup](Google-Kubernetes-Engine-setup-and-useful-commands) |
 | [CERN setup](CERN-Kubernetes-cluster) |
 | [CVMFS installation](CVMFS-installation-on-K8s-clusters) |
+| [Generic service accounts](Generating-Service-Accounts-for-Kubernetes-on-any-platform) |
