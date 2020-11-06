@@ -1,5 +1,8 @@
 ## Generic service accounts
 A simple method to create service accounts on any Kubernetes cluster (i.e. not bound to the IAM of a particular cloud provider) is the following. This solution is based on this documentation: https://docs.armory.io/docs/armory-admin/manual-service-account/
+
+Using your administrator account:
+
 1. Create a harvester user + role + role binding.
 
 Create the file harvester-service-account.yaml with following content:
