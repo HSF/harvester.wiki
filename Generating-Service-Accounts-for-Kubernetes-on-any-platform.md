@@ -3,7 +3,7 @@ A simple method to create service accounts on any Kubernetes cluster (i.e. not b
 
 Using your administrator account:
 
-1. **Create a harvester user + role + role binding.**
+**1. Create a harvester user + role + role binding.**
 
 Create the file harvester-service-account.yaml with following content:
 ```
@@ -43,7 +43,7 @@ Create the objects in Kubernetes:
 >>> kubectl create -f harvester-service-account.yaml
 ```
 
-2. **Generate the kubeconfig file that needs to be set in Harvester.**
+**2. Generate the kubeconfig file that needs to be set in Harvester.**
 
 Create the script kubeconfig_generator.sh with following content:
 ```
