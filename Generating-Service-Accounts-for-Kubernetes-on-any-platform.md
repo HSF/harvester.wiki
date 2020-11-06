@@ -17,7 +17,7 @@ metadata:
   namespace: default
 rules:
 - apiGroups: ["*"]
-  resources: ["secrets","jobs","pods", "pods/log"]
+  resources: ["secrets","jobs","pods","pods/log"]
   verbs: ["*"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -103,4 +103,4 @@ Run the script, it should generate a file called kubeconfig-harvester, which is 
 
 ## Considerations
 * The setup above uses "default" namespace. Harvester supports running on other namespaces. If you (the cluster owner) prefer to operate on a specific namespace, you can edit the namespace on the above files. But be aware that if using CVMFS drivers, they also need to be configured for the same namespace, otherwise the pods will not be able to mount the volumes.
-* The set of permissions defined in the role is rather strict, no troubleshooting (e.g. seeing CVMFS volumes or pod execution logs) is possible based on these permissions. 
+* The set of permissions defined in the role is rather strict, no troubleshooting (e.g. seeing CVMFS volumes) is possible based on these permissions.
