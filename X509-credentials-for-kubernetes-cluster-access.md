@@ -10,6 +10,9 @@ This document describes a secure method for creating X509 credentials to grant A
 * [Important note on approving certificate signing requests](https://kubernetes.io/docs/tasks/tls/managing-tls-in-a-cluster/#approving-certificate-signing-requests)
 * [Certificates API](https://godoc.org/k8s.io/api/certificates/v1beta1)
 
+## Secure the cluster
+The Kubernetes admin should ensure that RBAC and PSP (along with the relevant admission controller) are applied and enabled before granting external access to the cluster. That is outside the scope of this document.
+
 ## Creation of user credentials
 
 ### On Harvester node
@@ -57,3 +60,12 @@ To produce an example kubeconfig file you can do something like this:
 * `kubectl config set-credentials k8s-user --client-certificate=dummycert --client-key=dummykey`
 * `kubectl config set-context MyContext --cluster=MyCluster --namespace=MyNamespace --user=k8s-user`
 * `kubectl config use-context MyContext`
+
+## Allow access to the cluster
+The Kubernetes admin can now configure RBAC and PSP as needed, based on the username and group configured. For example, the subjects portion of a RoleBinding would look like this to allow the harvester group certain privileges.
+```
+subjects:
+  - kind: Group
+    name: harvester
+    apiGroup: rbac.authorization.k8s.io
+```
