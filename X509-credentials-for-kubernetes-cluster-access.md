@@ -51,7 +51,7 @@ spec:
 To get the CA of the cluster: 
 `kubectl config view --raw --minify --flatten -o jsonpath='{.clusters[].cluster.certificate-authority-data}' | base64 -d > cluster-ca.crt`
 
-Provide the user certificate (as extracted above) and the cluster CA certificate to the Harvester admin. Along with the private key retained by the Harvester admin, now all 3 pieces of information needed for a kubeconfig file are available. Each one (key, cert, CA) can be defined in-line in a kubeconfig file (base64 encoded using `base64 -d`) or referenced as a separate file relative to the location of the kubeconfig file. See the links provided. 
+Provide the user certificate (as extracted above) and the cluster CA certificate to the Harvester admin. Along with the private key retained by the Harvester admin, now all 3 pieces of information needed for a kubeconfig file are available. Each one (key, cert, CA) can be defined in-line in a kubeconfig file (base64 encoded using `base64 -d`) or referenced as a separate file relative to the location of the kubeconfig file. See the [links provided](#references). 
 
 You can check the expiry date of the user certificate by doing `openssl x509 -text -noout` on the user certificate.
 
