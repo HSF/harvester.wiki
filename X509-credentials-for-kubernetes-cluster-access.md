@@ -21,7 +21,7 @@ The Kubernetes admin should ensure that RBAC and PSP (along with the relevant ad
 `openssl genrsa -out k8s-private.pem`
 * The Harvester admin creates a CSR from the key. The username and group must be coordinated with the Kubernetes admin, and should follow a naming scheme. For example, use the group `harvester` and a username like `aiatlasXYZ` identifying a Harvester node or which private key was used.
  `openssl req -new -key k8s-private.pem -out <username>.csr -subj "/CN=<username>/O=<group>"`
-* The Harvester admin sends the .csr file to the Kubernetes admin. It is advisable to confirm the authenticity and integrity of the file e.g. by confirming the sha256sum via a separate trusted channel.
+* The Harvester admin sends the .csr file to the Kubernetes admin. It is advisable to verify the authenticity and integrity of the file e.g. by confirming the sha256sum via a separate trusted channel.
 
 ### On Kubernetes cluster
 
