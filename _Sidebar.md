@@ -38,6 +38,7 @@ Production & commissioning
 Kubernetes section
 | :--- |
 | [Kubernetes setup](Specific-instructions-to-run-with-Kubernetes-cluster) |
+| [X509 credentials](X509-credentials-for-kubernetes-cluster-access) |
 | [AWS setup](Amazon-Elastic-Kubernetes-Service-setup) |
 | [GKE setup](Google-Kubernetes-Engine-setup-and-useful-commands) |
 | [CERN setup](CERN-Kubernetes-cluster) |
