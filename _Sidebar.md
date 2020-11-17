@@ -32,7 +32,7 @@ Production & commissioning
 | [Commissioning on the grid](Commissioning-on-the-grid) |
 | [Production servers](Production-server-info) |
 | [Service monitoring](Service-monitoring) |
-| [Auto Queue Configuration with AGIS](Auto-Queue-Configuration-with-AGIS) |
+| [Auto Queue Configuration with CRIC](Auto-Queue-Configuration-with-CRIC) |
 | [SSH+RPC middleware setup](Specific-instructions-to-run-harvester-with-ssh-rpc-middleware) |
 
 Kubernetes section
