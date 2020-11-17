@@ -45,7 +45,7 @@ data =
  queues_config_file||https://raw.githubusercontent.com/PanDAWMS/harvester_configurations/master/GRID/common_grid_queueconfig_template.json
 ...
 ```
-* links for CRIC **(recommended configuration)**
+* links for CRIC **(recommended configuration)**. 
 ```
 data = 
  ddmendpoints_objectstores.json||https://atlas-cric.cern.ch/api/atlas/ddmendpoint/query/?json&state=ACTIVE&site_state=ACTIVE&preset=dict&json_pretty=1&type[]=OS_LOGS&type[]=OS_ES
@@ -54,8 +54,24 @@ data =
  queues_config_file||https://raw.githubusercontent.com/PanDAWMS/harvester_configurations/master/GRID/common_grid_queueconfig_template.json
 ...
 ```
+Note that the CRIC links moved to https and require a certificate registered and authorised by CRIC. To authenticate in the https connection, Harvester will use the certificates configured here:
+```
+[pandacon]
 
-One can skip the line of “queues_config_file” if no remote queueconfig needed. There are other plugins that use "cacher" to download information.
+...
+# CA file
+ca_cert = /etc/pki/tls/certs/CERN-bundle.pem
+
+# certificate
+cert_file = <CERT FILE>
+
+# key
+key_file = <KEY FILE>
+...
+```
+
+One can skip the line of “queues_config_file” if no remote queueconfig needed. 
+There are other plugins that use "cacher" to download information for them, do not remove other entries.
 
 
 # Details
