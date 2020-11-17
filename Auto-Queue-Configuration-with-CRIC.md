@@ -59,7 +59,7 @@ Note that the CRIC links moved to https and require a certificate registered and
 [pandacon]
 
 ...
-# CA file
+# CA file: this path is the typical CA CERT coming in CSOps installed machines
 ca_cert = /etc/pki/tls/certs/CERN-bundle.pem
 
 # certificate
