@@ -30,15 +30,32 @@ resolverClass = PandaQueuesDict
 
 data =
  ...
+ ddmendpoints_objectstores.json||(URL of remote object stores JSON)
+ agis_ddmendpoints.json||(URL of remote DDM endpoint JSON)
  panda_queues.json||(URL of remote schedconfig JSON)
- queues_config_file||(URL of remote queueconfig JSON)
+ queues_config_file||(URL of remote queue configuration JSON)
 ```
 
 On CERN_central_A,B these URLs are:
-* http://atlas-agis-api.cern.ch/request/pandaqueue/query/list/?json&preset=schedconf.all&vo_name=atlas
-* https://raw.githubusercontent.com/PanDAWMS/harvester_configurations/master/GRID/common_grid_queueconfig_template.json
+* for AGIS **(obsoleted December 2020)**
+```
+data =
+ ddmendpoints_objectstores.json||http://atlas-agis-api.cern.ch/request/ddmendpoint/query/list/?json&state=ACTIVE&site_state=ACTIVE&preset=dict&json_pretty=1&type[]=OS_LOGS&type[]=OS_ES
+ panda_queues.json||http://atlas-agis-api.cern.ch/request/pandaqueue/query/list/?json&preset=schedconf.all&vo_name=atlas
+ queues_config_file||https://raw.githubusercontent.com/PanDAWMS/harvester_configurations/master/GRID/common_grid_queueconfig_template.json
+...
+```
+* links for CRIC **(recommended configuration)**
+```
+data = 
+ ddmendpoints_objectstores.json||https://atlas-cric.cern.ch/api/atlas/ddmendpoint/query/?json&state=ACTIVE&site_state=ACTIVE&preset=dict&json_pretty=1&type[]=OS_LOGS&type[]=OS_ES
+ panda_queues.json||https://atlas-cric.cern.ch/api/atlas/pandaqueue/query/?json
+ agis_ddmendpoints.json||https://atlas-cric.cern.ch/api/atlas/ddmendpoint/query/list/?json&state=ACTIVE&site_state=ACTIVE&preset=dict&json_pretty=1
+ queues_config_file||https://raw.githubusercontent.com/PanDAWMS/harvester_configurations/master/GRID/common_grid_queueconfig_template.json
+...
+```
 
-One can skip the line of “queues_config_file” if no remote queueconfig needed.
+One can skip the line of “queues_config_file” if no remote queueconfig needed. There are other plugins that use "cacher" to download information.
 
 
 # Details
