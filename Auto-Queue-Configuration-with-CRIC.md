@@ -69,7 +69,7 @@ cert_file = <CERT FILE>
 key_file = <KEY FILE>
 ...
 ```
-Harvester needs to have been updated after 3 July 2020. You can verify this in your pandaharvester/commit_timestamp.py file.
+Because of the changes required for https, Harvester needs to have been updated after 3 July 2020. You can verify this in your pandaharvester/commit_timestamp.py file.
 
 One can skip the line of “queues_config_file” if no remote queueconfig needed. 
 There are other plugins that use "cacher" to download information for them, do not remove other entries.
