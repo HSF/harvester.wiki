@@ -8,7 +8,7 @@ This document describes a secure method for creating X509 credentials to grant A
 * [Managing TLS certificates in a cluster](https://kubernetes.io/docs/tasks/tls/managing-tls-in-a-cluster/)
 * [Client certificate authentication](https://kubernetes.io/docs/concepts/cluster-administration/certificates/)
 * [Important note on approving certificate signing requests](https://kubernetes.io/docs/tasks/tls/managing-tls-in-a-cluster/#approving-certificate-signing-requests)
-* [Certificates API](https://godoc.org/k8s.io/api/certificates/v1beta1)
+* [Certificate signers](https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/#signers)
 
 ## Secure the cluster
 The Kubernetes admin should ensure that RBAC and PSP (along with the relevant admission controller) are applied and enabled before granting external access to the cluster. That is outside the scope of this document.
@@ -31,12 +31,13 @@ The Kubernetes admin should ensure that RBAC and PSP (along with the relevant ad
 * Create a CertificateSigningRequest like this, where the request field is the output of `base64 -w 0 <username>.csr`
 ```
 ---
-apiVersion: certificates.k8s.io/v1beta1
+apiVersion: certificates.k8s.io/v1
 kind: CertificateSigningRequest
 metadata:
   name: csr-name
 spec:
   request: LS0......0tCg==
+  signerName: kubernetes.io/kube-apiserver-client
   usages:
   - digital signature
   - client auth
