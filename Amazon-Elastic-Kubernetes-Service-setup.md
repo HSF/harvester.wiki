@@ -52,6 +52,11 @@ nodeGroups:
 ...
 ```
 
+Since 1 Dec 2020 it's possible to boot MANAGED spot node groups. This mode is currently under evaluation:
+```
+eksctl create nodegroup --cluster atlas-harvester --instance-types m5.2xlarge --node-volume-size 170 --managed --spot --name spot-managed --asg-access --nodes 1 --nodes-min 1 --nodes-max 2 --node-labels role=worker
+```
+
 * Changing the size of a nodegroup or deleting a nodegroup
 ```
 eksctl scale nodegroup --cluster=test1 --name=ng-capacity-optimized --nodes-min=1 --nodes=1
