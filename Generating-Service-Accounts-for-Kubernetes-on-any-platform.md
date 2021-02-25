@@ -20,7 +20,7 @@ metadata:
   namespace: default
 rules:
 - apiGroups: ["*"]
-  resources: ["secrets","jobs","pods","pods/log"]
+  resources: ["jobs","pods","secrets","configmaps","pods/log"]
   verbs: ["*"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
