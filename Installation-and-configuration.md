@@ -208,7 +208,8 @@ $ rucio ping
 ### How to install local panda-harvester package
 ```sh
 $ cd panda-harvester
-$ rm -rf dist; python setup.py sdist; pip install dist/pandaharvester-*.tar.gz --upgrade --force-reinstall --no-deps; pip install dist/pandaharvester-*.tar.gz --upgrade```
+$ rm -rf dist; python setup.py sdist; pip install dist/pandaharvester-*.tar.gz --upgrade --force-reinstall --no-deps; pip install dist/pandaharvester-*.tar.gz --upgrade
+```
 
 
 ### How to use conda
