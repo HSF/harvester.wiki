@@ -25,7 +25,7 @@
 |computingSite|CERN-EXTENSION_KUBERNETES_TEST|
 |SHARED_DIR|/scratch/shared|
 |CONFIG_DIR|/scratch/jobconfig|
-|DIST_DIR|/scratch/dist/65845|
+|DIST_DIR|/scratch/dist/<WORKER ID>|
 |HD_DIR|/scratch/hostdiscovery|
 |SSH_DIR|/scratch/ssh|
 |X509_USER_PROXY|/proxy/x509up_u25606_prod|
@@ -49,7 +49,7 @@
 |computingSite|CERN-EXTENSION_KUBERNETES_TEST|
 |SHARED_DIR|/scratch/shared|
 |CONFIG_DIR|/scratch/jobconfig|
-|DIST_DIR|/scratch/dist/65845|
+|DIST_DIR|/scratch/dist/<WORKER ID>|
 |HD_DIR|/scratch/hostdiscovery|
 |SSH_DIR|/scratch/ssh|
 
@@ -65,5 +65,5 @@
 | Env variable| Value|
 |:------------- |:----- |
 |SSH_DIR|/scratch/ssh|
-|DIST_DIR|/scratch/dist/65845|
+|DIST_DIR|/scratch/dist/<WORKER ID>|
 
