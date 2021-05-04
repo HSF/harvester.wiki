@@ -44,3 +44,7 @@ Kubernetes section
 | [CERN setup](CERN-Kubernetes-cluster) |
 | [CVMFS installation](CVMFS-installation-on-K8s-clusters) |
 | [Generic service accounts](Generating-Service-Accounts-for-Kubernetes-on-any-platform) |
+
+Advanced payloads
+| :--- |
+| [Horovod integration](Horovod-integration) |
