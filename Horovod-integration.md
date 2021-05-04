@@ -59,7 +59,7 @@
 
 | Volume mount| Mount path| Type|
 |:------------- |:----- |:----- |
-|dist-dir||/scratch/dist|PersistentVolumeClaim|
+|dist-dir|/scratch/dist|PersistentVolumeClaim|
 |ssh-keys|/scratch/ssh|Secret|
 
 | Env variable| Value|
