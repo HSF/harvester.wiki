@@ -1,6 +1,6 @@
-Head pod configuration details
+## Head pod configuration details
 
-Init container
+* Init container
 
 | Volume mount| Mount path| Type|
 |:------------- |:----- |:----- |
@@ -10,7 +10,7 @@ Init container
 |:------------- |:----- |
 |HD_FILE|/scratch/hostdiscovery/discover_hosts.sh|
 
-Pilot container
+* Pilot container
 
 | Volume mount| Mount path| Type|
 |:------------- |:----- |:----- |
@@ -34,7 +34,7 @@ Pilot container
 |WORK_DIR|/scratch/shared/pilot/|
 |PAYLOAD_TANDEM_MODE|True|
 
-Evaluation container
+* Evaluation container
 
 | Volume mount| Mount path| Type|
 |:------------- |:----- |:----- |
@@ -52,3 +52,18 @@ Evaluation container
 |DIST_DIR|/scratch/dist/65845|
 |HD_DIR|/scratch/hostdiscovery|
 |SSH_DIR|/scratch/ssh|
+
+## Worker pod configuration details
+
+* horovod-workers container
+
+| Volume mount| Mount path| Type|
+|:------------- |:----- |:----- |
+|dist-dir||/scratch/dist|PersistentVolumeClaim|
+|ssh-keys|/scratch/ssh|Secret|
+
+| Env variable| Value|
+|:------------- |:----- |
+|SSH_DIR|/scratch/ssh|
+|DIST_DIR|/scratch/dist/65845|
+
