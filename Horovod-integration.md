@@ -1,4 +1,4 @@
-## Special directories
+# Pod configuration details
 
 ## Head pod configuration details
 
