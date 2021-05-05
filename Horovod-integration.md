@@ -2,7 +2,7 @@
 
 ## Head pod configuration details
 
-* Init container
+### Init container
 
 | Volume mount| Mount path| Type|Description|
 |:------------- |:----- |:----- |:----- |
@@ -13,7 +13,7 @@
 |:------------- |:----- |
 |HD_FILE|/scratch/hostdiscovery/discover_hosts.sh|
 
-* Pilot container
+### Pilot container
 
 | Volume mount| Mount path| Type|Description|
 |:------------- |:----- |:----- |:----- |
@@ -37,7 +37,7 @@
 |RUCIO_ACCOUNT|pilot|
 |PAYLOAD_TANDEM_MODE|True|
 
-* Evaluation container
+### Evaluation container
 
 | Volume mount| Mount path| Type|Description|
 |:------------- |:----- |:----- |:----- |
@@ -58,7 +58,7 @@
 
 ## Worker pod configuration details
 
-* horovod-workers container
+### horovod-workers container
 
 | Volume mount | Mount path | Type | Description |
 |:------------- |:----- |:----- |:----- |
