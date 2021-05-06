@@ -39,6 +39,7 @@ The following figure gives a high level overview (it's more complicated than tha
 * The Evaluation script will trigger and copy the `input.json` to the `distributed` directory. Then it will execute the `horovodrun` script, which starts the training in the Worker pods.
 * The Worker pods need to generate the `output.json` containing the loss in the `distributed `directory. 
 * The Evaluation script will propagate it to the `shared` directory for the pilot and write a `out_sync` synchronization file. It will also copy any file left in the `distributed` directory (e.g. checkpoint files) to the `shared` directory.
+> :warning: Currently everything everything will get pushed out in the `logfiles` dataset, instead of the `output` dataset. This procedure will need to be refined and potentially also select which files are needed by the job submitter.
 * This procedure is repeated until there are no more hyper parameter points to process.
 * The pilot then stages out and exits.
 * Finally, when Harvester detects that the pilot has exited, it will shutdown the Formation.
