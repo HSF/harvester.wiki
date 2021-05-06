@@ -1,3 +1,8 @@
+![Overview](https://github.com/HSF/harvester/blob/master/images/Horovod/1_overview.png)
+![Resources](https://github.com/HSF/harvester/blob/master/images/Horovod/2_resources.png)
+![Formation](https://github.com/HSF/harvester/blob/master/images/Horovod/3_formation.png)
+![Weaknesses](https://github.com/HSF/harvester/blob/master/images/Horovod/4_issues.png)
+
 # Pod configuration details
 
 ## Head pod configuration details
