@@ -46,10 +46,6 @@ The following figure gives a high level overview (it's more complicated than tha
 
 ![Communications](https://github.com/HSF/harvester/blob/master/images/Horovod/5%20-%20communications.png)
 
-# Directory structure
-> :warning: PREPARE THIS SECTION!
-> :warning: PREPARE INDICATIONS FOR JOB SUBMITTER ON WHERE TO READ INPUT FILES AND WRITE OUTPUT FILES!
-
 # Pod configuration details
 
 ## Head pod configuration details
@@ -122,3 +118,11 @@ The following figure gives a high level overview (it's more complicated than tha
 |SSH_DIR|/scratch/ssh| 
 |DIST_DIR|/scratch/dist/`<WORKER ID>`| 
 
+# Directory structure
+
+* `distributed directory with worker_id`: input.json, output.json and any other intermediate file. Accessible by 
+* 
+
+
+# TLDR
+> :warning: PREPARE INDICATIONS FOR JOB SUBMITTER ON WHERE TO READ INPUT FILES AND WRITE OUTPUT FILES!
