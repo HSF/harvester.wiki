@@ -130,3 +130,6 @@ The following figure gives a high level overview (it's more complicated than tha
 
 # TLDR
 > :warning: PREPARE INDICATIONS FOR JOB SUBMITTER ON WHERE TO READ INPUT FILES AND WRITE OUTPUT FILES!
+* images
+* exec file
+* 
