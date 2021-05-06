@@ -2,22 +2,34 @@
 
 # Integration overview and concepts
 
-Harvester has a set of plugins to create Horovod formations for distributed training in a Kubernetes cluster. A Horovod formation 
-will include:
+Harvester has a set of plugins to create Horovod Formations (own nomenclature) for distributed training in a Kubernetes cluster. A Horovod Formation  will include:
 * A Head Pod with
    * A Pilot container that downloads the input data and interacts with iDDS to provide hyper parameter points and losses to obtained by the Evaluation container.
    * The Evaluation container provided by the user. This container executes the training script through Horovod, but does not participate in the computation itself.
    * Both containers will communicate through a `shared` directory mounted on both pods. This `shared` directory is local and not available to other pods. More details on the communication will be provided later on.
-* A Kubernetes deployment with multiple Worker pods. Worker pods only run one container (the same as the Evaluation container). 
+* A Kubernetes Deployment with multiple Worker pods. Worker pods only run one container (the same as the Evaluation container). 
 > :warning: currently the number of workers and their resources is hardcoded. This needs to be improved.
 
-The Horovod formation communicates with each other over SSH. Harvester generates a set of SSH keys for each formation and distributes it to the formation. 
+The Horovod Formation communicates with each other over SSH. Harvester generates a set of SSH keys for each Formation and distributes it to the Formation. 
 
-Head and Workers also require a `distributed` directory, which will be specific to each infrastructure provided. Current tests on Amazon use 
-Elastic File System. In principle Google offers Filestore with equivalent options, although it has not been evaluated.
+Head and Workers also require a `distributed` directory, which will be specific to each infrastructure provider. Current tests on Amazon use 
+Elastic File System. In principle Google offers Filestore with equivalent options, although it has not been evaluated. If the infrastructure provider does not offer distributed filesystems that can be mounted to the pods, this model can not be used.
+
 ![Overview](https://github.com/HSF/harvester/blob/master/images/Horovod/1_overview.png)
+
+Head and Worker pods require different resources. 
+* The Head is lightweight, since it is only responsible for data management and communication with services. However if the Head pod is lost, the work of the whole Formation is lost. Therefore it makes sense to run the Head on a modest, on-demand VM with CPU only.
+* The Workers run the heavy training and ideally require GPU resources. We need to evaluate if it is possible to run Workers on Spot/Pre-emptible nodes and how resilient (Elastic) Horovod is to losing nodes.
+> :warning: GPU not tried out at the point of this writing.
+
+With this in mind, the Kubernetes cluster is created with two separate node groups (or node pools). Each node group is created with a node label, that is also added to the Pod metadata so that the Pods are mapped to the appropriate node.
+
+Ideally the node groups will be autoscaled.
+ 
 ![Formation](https://github.com/HSF/harvester/blob/master/images/Horovod/3_formation.png)
-![Resources](https://github.com/HSF/harvester/blob/master/images/Horovod/2_resources.png)
+
+Since a Horovod Formation is actually comprised of two independent Kubernetes entities (Head Pod + Worker Deployment), Harvester needs to watch both entities independently. Production experience will be needed to enhance the mapping to internal states.
+
 ![Weaknesses](https://github.com/HSF/harvester/blob/master/images/Horovod/4_issues.png)
 
 # Pod configuration details
