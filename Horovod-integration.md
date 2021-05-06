@@ -120,9 +120,13 @@ The following figure gives a high level overview (it's more complicated than tha
 
 # Directory structure
 
-* `distributed directory with worker_id`: input.json, output.json and any other intermediate file. Accessible by 
-* 
-
+* DIST_DIR: input.json, output.json and any other intermediate file. Accessible by Evaluation and Worker containers.
+* SHARED_DIR
+   * pilot/PanDA_Pilot_<PID>_<TIME>/PanDA_Pilot-<PanDA ID>/
+      * input
+      * payload
+      * workdir
+   * payload_workdir: symlink to workdir
 
 # TLDR
 > :warning: PREPARE INDICATIONS FOR JOB SUBMITTER ON WHERE TO READ INPUT FILES AND WRITE OUTPUT FILES!
