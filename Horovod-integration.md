@@ -46,6 +46,10 @@ The following figure gives a high level overview (it's more complicated than tha
 
 ![Communications](https://github.com/HSF/harvester/blob/master/images/Horovod/5%20-%20communications.png)
 
+# Directory structure
+> :warning: PREPARE THIS SECTION!
+> :warning: PREPARE INDICATIONS FOR JOB SUBMITTER ON WHERE TO READ INPUT FILES AND WRITE OUTPUT FILES!
+
 # Pod configuration details
 
 ## Head pod configuration details
