@@ -120,13 +120,16 @@ The following figure gives a high level overview (it's more complicated than tha
 
 # Directory structure
 
-* DIST_DIR: input.json, output.json and any other intermediate file. Accessible by Evaluation and Worker containers.
-* SHARED_DIR
-   * pilot/PanDA_Pilot2_`<PID>`_`<TIME>`/PanDA_Pilot-`<PanDA ID>`/
-      * input
-      * payload
-      * workdir
-   * payload_workdir: symlink to workdir
+* `$DIST_DIR`: input.json, output.json and any other intermediate file. Accessible by Evaluation and Worker containers.
+* `$SHARED_DIR`
+   * PanDA_Pilot2_`<PID>`_`<TIME>` (Dir A)
+      * /PanDA_Pilot2-`<PanDA ID>`/ (Dir B)
+         * logs: `pilotlog.txt`, `payload.stdout`, `payload.stderr`
+         * source code, input...
+         * `workDir` (Dir C)
+
+   * payload_workdir: symlink to `workDir` (Dir C)
+      * `input.json`, 'output.json` and any other HPO related files
 
 # TLDR
 > :warning: PREPARE INDICATIONS FOR JOB SUBMITTER ON WHERE TO READ INPUT FILES AND WRITE OUTPUT FILES!
