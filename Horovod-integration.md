@@ -122,7 +122,7 @@ The following figure gives a high level overview (it's more complicated than tha
 
 * DIST_DIR: input.json, output.json and any other intermediate file. Accessible by Evaluation and Worker containers.
 * SHARED_DIR
-   * pilot/PanDA_Pilot_`<PID>`_`<TIME>`/PanDA_Pilot-`<PanDA ID>`/
+   * pilot/PanDA_Pilot2_`<PID>`_`<TIME>`/PanDA_Pilot-`<PanDA ID>`/
       * input
       * payload
       * workdir
