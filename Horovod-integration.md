@@ -129,7 +129,7 @@ The following figure gives a high level overview (it's more complicated than tha
          * `workDir` (Dir C)
 
    * payload_workdir: symlink to `workDir` (Dir C)
-      * `input.json`, 'output.json` and any other HPO related files
+      * `input.json`, `output.json` and any other HPO related files
 
 # TLDR
 > :warning: PREPARE INDICATIONS FOR JOB SUBMITTER ON WHERE TO READ INPUT FILES AND WRITE OUTPUT FILES!
