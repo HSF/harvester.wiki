@@ -144,3 +144,43 @@ aws eks --region us-west-2 update-kubeconfig --name test1
 ```
 
 **The cluster is ready to be configured in the Harvester queue config file**
+
+## Known issues
+
+### Old systemd
+
+Amazon images use an old version of systemd that does not clean up correctly mounts after pods have finished. After some days of running jobs, pods will stay in `ContainerCreating` status with a description similar as below.
+
+```
+kubectl describe pods <POD ID YOU SAW STUCK IN CONTAINERCREATING>
+...
+Events:
+  Type     Reason             Age   From                                                  Message
+  ----     ------             ----  ----                                                  -------
+  Warning  FailedScheduling   35m   default-scheduler                                     0/19 nodes are available: 19 Insufficient cpu.
+  Normal   NotTriggerScaleUp  35m   cluster-autoscaler                                    pod didn't trigger scale-up (it wouldn't fit if a new node is added): 1 in backoff after failed scale-up
+  Normal   Scheduled          35m   default-scheduler                                     Successfully assigned default/grid-job-6452376-sx8wq to ip-192-168-27-39.us-west-2.compute.internal
+  Warning  FailedMount        35m   kubelet, ip-192-168-27-39.us-west-2.compute.internal  MountVolume.SetUp failed for volume "default-token-h62rn" : mount failed: exit status 1
+Mounting command: systemd-run
+Mounting arguments: --description=Kubernetes transient mount for /var/lib/kubelet/pods/b29c3945-a603-412d-88e6-2c1fe95eb6bb/volumes/kubernetes.io~secret/default-token-h62rn --scope -- mount -t tmpfs tmpfs /var/lib/kubelet/pods/b29c3945-a603-412d-88e6-2c1fe95eb6bb/volumes/kubernetes.io~secret/default-token-h62rn
+Output: Failed to start transient scope unit: Argument list too long
+  Warning  FailedMount  35m (x2 over 35m)  kubelet, ip-192-168-27-39.us-west-2.compute.internal  MountVolume.SetUp failed for volume "cvmfs-config-sft" : mount failed: exit status 1
+Mounting command: systemd-run
+Mounting arguments: --description=Kubernetes transient mount for /var/lib/kubelet/pods/b29c3945-a603-412d-88e6-2c1fe95eb6bb/volumes/kubernetes.io~local-volume/cvmfs-config-sft --scope -- mount  -o bind /cvmfs-k8s/sft.cern.ch /var/lib/kubelet/pods/b29c3945-a603-412d-88e6-2c1fe95eb6bb/volumes/kubernetes.io~local-volume/cvmfs-config-sft
+Output: Failed to start transient scope unit: Argument list too long
+  Warning  FailedMount  33m                 kubelet, ip-192-168-27-39.us-west-2.compute.internal  Unable to attach or mount volumes: unmounted volumes=[sft-nightlies unpacked], unattached volumes=[sft-nightlies default-token-h62rn atlas-condb sft proxy-secret atlas-nightlies unpacked pilots-starter atlas grid]: timed out waiting for the condition
+  Warning  FailedMount  30m                 kubelet, ip-192-168-27-39.us-west-2.compute.internal  Unable to attach or mount volumes: unmounted volumes=[unpacked sft-nightlies], unattached volumes=[sft unpacked pilots-starter default-token-h62rn sft-nightlies grid proxy-secret atlas-nightlies atlas atlas-condb]: timed out waiting for the condition
+  Warning  FailedMount  28m                 kubelet, ip-192-168-27-39.us-west-2.compute.internal  Unable to attach or mount volumes: unmounted volumes=[unpacked sft-nightlies], unattached volumes=[unpacked sft pilots-starter default-token-h62rn sft-nightlies grid atlas atlas-condb atlas-nightlies proxy-secret]: timed out waiting for the condition
+  Warning  FailedMount  26m                 kubelet, ip-192-168-27-39.us-west-2.compute.internal  Unable to attach or mount volumes: unmounted volumes=[sft-nightlies unpacked], unattached volumes=[grid proxy-secret atlas pilots-starter atlas-nightlies sft sft-nightlies unpacked atlas-condb default-token-h62rn]: timed out waiting for the condition
+  Warning  FailedMount  24m                 kubelet, ip-192-168-27-39.us-west-2.compute.internal  Unable to attach or mount volumes: unmounted volumes=[unpacked sft-nightlies], unattached volumes=[unpacked grid atlas-nightlies pilots-starter atlas proxy-secret atlas-condb sft sft-nightlies default-token-h62rn]: timed out waiting for the condition
+  Warning  FailedMount  2m8s (x5 over 32m)  kubelet, ip-192-168-27-39.us-west-2.compute.internal  MountVolume.SetUp failed for volume "cvmfs-config-sft-nightlies" : mount failed: exit status 1
+Mounting command: systemd-run
+Mounting arguments: --description=Kubernetes transient mount for /var/lib/kubelet/pods/b29c3945-a603-412d-88e6-2c1fe95eb6bb/volumes/kubernetes.io~local-volume/cvmfs-config-sft-nightlies --scope -- mount  -o bind /cvmfs-k8s/sft-nightlies.cern.ch /var/lib/kubelet/pods/b29c3945-a603-412d-88e6-2c1fe95eb6bb/volumes/kubernetes.io~local-volume/cvmfs-config-sft-nightlies
+Output: Failed to start transient scope unit: Argument list too long
+  Warning  FailedMount  78s (x13 over 21m)  kubelet, ip-192-168-27-39.us-west-2.compute.internal  (combined from similar events): Unable to attach or mount volumes: unmounted volumes=[unpacked sft-nightlies], unattached volumes=[atlas-condb unpacked atlas-nightlies pilots-starter atlas grid default-token-h62rn sft sft-nightlies proxy-secret]: timed out waiting for the condition
+  Warning  FailedMount  6s (x4 over 30m)    kubelet, ip-192-168-27-39.us-west-2.compute.internal  MountVolume.SetUp failed for volume "cvmfs-config-unpacked" : mount failed: exit status 1
+Mounting command: systemd-run
+Mounting arguments: --description=Kubernetes transient mount for /var/lib/kubelet/pods/b29c3945-a603-412d-88e6-2c1fe95eb6bb/volumes/kubernetes.io~local-volume/cvmfs-config-unpacked --scope -- mount  -o bind /cvmfs-k8s/unpacked.cern.ch /var/lib/kubelet/pods/b29c3945-a603-412d-88e6-2c1fe95eb6bb/volumes/kubernetes.io~local-volume/cvmfs-config-unpacked
+Output: Failed to start transient scope unit: Argument list too long
+```
+
