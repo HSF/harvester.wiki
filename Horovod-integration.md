@@ -135,4 +135,13 @@ The following figure gives a high level overview (it's more complicated than tha
 > :warning: PREPARE INDICATIONS FOR JOB SUBMITTER ON WHERE TO READ INPUT FILES AND WRITE OUTPUT FILES!
 * images
 * exec file
-* 
+* `exec_in_container.sh` file:
+
+```
+-bash-4.2$ cat exec_in_container.sh
+#!/bin/bash
+
+echo "Start training"
+horovodrun -np 2 --host-discovery-script $HD_DIR/discover_hosts.sh python /<FULL_PATH>/train_mnist_horovod.py --fraction 0.01 --epochs 3 --log-dir $SHARED_DIR/payload_workdir/distributed
+echo "Finish training"
+```
