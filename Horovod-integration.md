@@ -145,3 +145,4 @@ echo "Start training"
 horovodrun -np 2 --host-discovery-script $HD_DIR/discover_hosts.sh python /<FULL_PATH>/train_mnist_horovod.py --fraction 0.01 --epochs 3 --log-dir $SHARED_DIR/payload_workdir/distributed
 echo "Finish training"
 ```
+> 🛑 : Always use full paths!
