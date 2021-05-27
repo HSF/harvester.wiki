@@ -65,3 +65,15 @@ If you are using preemptible nodes, you can follow GCE preemption actions throug
 resource.type="gce_instance"
 protoPayload.methodName="compute.instances.preempted"
 ```
+
+### Autoscaling
+
+Autoscaling will not scale down your cluster, unless you set PDBs on kube-system pods.
+
+```
+kubectl create poddisruptionbudget konnectivity-agent --namespace=kube-system --selector k8s-app=konnectivity-agent --max-unavailable 1
+kubectl create poddisruptionbudget kube-dns --namespace=kube-system --selector k8s-app=kube-dns --max-unavailable 1
+kubectl create poddisruptionbudget event-exporter-gke --namespace=kube-system --selector k8s-app=event-exporter-gke --max-unavailable 1
+kubectl create poddisruptionbudget metrics-server --namespace=kube-system --selector k8s-app=metrics-server --max-unavailable 1
+kubectl create poddisruptionbudget konnectivity-agent-autoscaler --namespace=kube-system --selector k8s-app=konnectivity-agent-autoscaler --max-unavailable 1
+```
