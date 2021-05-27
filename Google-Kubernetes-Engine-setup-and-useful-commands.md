@@ -68,7 +68,7 @@ protoPayload.methodName="compute.instances.preempted"
 
 ### Autoscaling
 
-Autoscaling will not scale down your cluster, unless you set PDBs on kube-system pods.
+Autoscaling will not scale down your cluster, unless you set PDBs on kube-system pods. Do this at your own risk.
 
 ```
 kubectl create poddisruptionbudget konnectivity-agent --namespace=kube-system --selector k8s-app=konnectivity-agent --max-unavailable 1
