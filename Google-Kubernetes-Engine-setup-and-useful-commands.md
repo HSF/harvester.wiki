@@ -6,6 +6,7 @@
      * Node pools:
         * Number of nodes and if you require autoscaling
         * Nodes: series, size of your nodes, boot disk size and special needs such as Local SSDs. You can also choose whether you want to use preemptible nodes.
+
 * Create a service account in https://console.cloud.google.com/ under "IAM"
    * Under "Service Accounts" create a service account. A possible role is "Kubernetes Engine" > "Kubernetes Engine Developer". 
    * When the account is ready, create and download the key (a small json file). 
@@ -78,3 +79,10 @@ kubectl create poddisruptionbudget metrics-server --namespace=kube-system --sele
 kubectl create poddisruptionbudget konnectivity-agent-autoscaler --namespace=kube-system --selector k8s-app=konnectivity-agent-autoscaler --max-unavailable 1
 ```
 There are two autoscaling profiles. "Resource optimization" profile scales the cluster down almost immediately, while the default profile is a bit slower.
+
+### Local SSDs
+If you want to use local SSD, there is a beta option to use the SSD directly for ephemeral storage, e.g. emptyDir. These node pools currently have to be setup via gcloud. This is my favorite setup:
+
+```
+gcloud beta container node-pools create workers-ssd-eph --ephemeral-storage local-ssd-count=1 --machine-type n2-standard-8 --disk-size=60 --enable-autoscaling --max-nodes=2 --min-nodes=1 --cluster=panda-gke --zone europe-west1-b --preemptible --tags=frontier
+```
