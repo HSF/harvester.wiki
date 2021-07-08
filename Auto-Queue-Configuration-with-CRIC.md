@@ -175,6 +175,71 @@ See [slides](https://github.com/HSF/harvester/wiki/Auto-Queue-Configuration-with
 
 
 # FAQ
-See [docs](https://github.com/HSF/harvester/wiki/Auto-Queue-Configuration-with-AGIS#docs).
 
-...to be continued
+### What if the same PQ set both on AGIS and in local queueconfig file?
+
+Priority of location to define the parameters (descending):
+1. PQ in Local queueconfig json file on harvester node (LQ)
+2. Associated Params on AGIS (DQ)
+3. PQ on remote URL source (RQ). So far no RQ is set on GitHub but still possible
+4. Template in Local queueconfig json file on harvester node (LT)
+5. Template on GitHub (common grid queueconfig template), or other remote URL source (RT)
+
+
+### What if one inserts erroneous values  in queue configuration (on AGIS or in local file)?
+
+In principle, encountering invalid queue configurations of a PQ, harvester will:
+- Drop the problematic PQ (offline and unavailable)
+- Log error/warning message in panda-queue_config_mapper.log
+- Keep running and serving the valid PQs and existing workers, without breaking anything
+
+#### E.g.1
+
+If “monitor” and “preparator” of Taiwan-LCG2-htcondor-score are not defined in AGIS, local file, or any templates, then this queue is consider invalid and will be unavailable on harvester:
+```
+# /opt/harvester/local/bin/harvester-admin qconf dump -J Taiwan-LCG2-htcondor-score
+ERROR : Taiwan-LCG2-htcondor-score is not available
+{}
+```
+
+And in panda-queue_config_mapper.log there can be:
+```
+2018-11-22 19:46:21,072 panda.log.queue_config_mapper: DEBUG	QueueConfigMapper.load_data : queue Taiwan-LCG2-htcondor-score comes from LQ
+2018-11-22 19:46:21,076 panda.log.queue_config_mapper: ERROR	QueueConfigMapper.load_data : Missing mandatory attributes preparator,monitor . Omitted Taiwan-LCG2-htcondor-score in queue config
+```
+which shows the queue comes from LQ (local queue). Thus, one should check if something is fishy in local config file.
+
+#### E.g.2:
+
+One inserts the name of a non-existing harvester template on AGIS, say:
+
+```
+PanDA Queue: Taiwan-LCG2-htcondor-score
+harvester template: xxxxxxxxxxxxxxxxxxxxxx
+```
+
+And assume nothing in local config file overrides it.
+Then, this queue is consider invalid and will be unavailable on harvester, and in panda-queue_config_mapper.log there can be:
+```
+2018-11-22 19:46:20,935 panda.log.queue_config_mapper: WARNING  QueueConfigMapper.load_data : Invalid templateQueueName "xxxxxxxxxxxxxxxxxxxxxx" for Taiwan-LCG2-htcondor-score (DQ). Skipped
+```
+which shows the queue comes from DQ (dynamic queue). Thus, one knows they should check the setup of this PQ on AGIS.
+
+If you find harvester gets broken with an erroneous queue configuration or error/warning message not informative enough, report the issue to developers.
+
+
+### Can I determine the PQ to be UCORE or UPS queue elsewhere than AGIS? Say, in local queueconfig file on Harvester?
+
+Short answer: No.
+
+To make UPS (unifiled pilot streaming) working on a PQ, both PanDA server and Harvester need to know the PQ is a UPS queue (so PanDA computes how many workers of each resources type to submit, and harvester only submits workers passively according to commands from PanDA). Thus, the information of UPS setup of the PQ must share across both PanDA and harvester: AGIS is ideal for this. It makes no sense to set a PQ to be a UPS queue unilaterally.
+As to UCORE (unified), well, harvester can still to submit workers without knowing the queue is UCORE or not: UCORE information only influence the computation of resource requirement of a worker. But there is no reason not to keep information about UCORE of the queue on AGIS.
+
+Actually even for a MCORE or SCORE queue, Harvester does not need  set the string “MCORE” or “SCORE”. All one can do to define the number of cores is:
+- Set nCore explicitly (fixed value) of the PQ in queue configuration,
+- Or take the resource requirement (corecount) of the job (default) in push,
+- Or take the capacity (corecount) of the site from AGIS (default) in rest cases
+And the same situation holds for a UCORE queue. (and similar for memory requirement etc.)
+
+So UCORE can only be reasonably run in Push where ncore of workers defined by jobs, or Pull_UPS where ncore of workers decided by PanDA. (In the case a UCORE running in pure Pull mode, Harvester will end up submitting workers with fixed ncore, either according to explicitly set nCore, or site corecount from AGIS)
+Since AGIS information (site corecount, etc.) can be referenced for a queue no matter what, set the UCORE tag queue on AGIS is natural.
