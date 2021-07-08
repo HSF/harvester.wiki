@@ -170,6 +170,115 @@ Here explains how a configuration A will be "updated" with another configuration
     6. Go through some sanity checks, addition adjustments of FQ. If FQ ever gets checked as invalid (e.g. missing mandatory attributes like `submitter`), this queue will be skipped/unavailable in harvester.
     7. If FQ survives, it will be updated to harvester DB and harvester will submit workers for it.
 
+
+### Instructions of configuration on AGIS
+Note: Currently all the following steps ONLY work for Harvester instance CERN_central_A and CERN_central_B.
+
+To add new PQ to Harvester on AGIS for auto queue configuration
+- Open the AGIS page of the PQ.
+- Make sure all steps on AGIS of a Harvester PQs are done first (e.g. pilot manager = Harvester, and some UCORE or UPS setup if necessary).
+- Choose the step “Add a Normal Grid PQ” or “Add a PQ Requiring Special Template” below (yet not both!). And see if one needs to go through the optional “Add Associate Parameters”.
+
+Examples following in several cases
+
+#### Add a Normal Grid PQ
+Among SchedConfig parameters, fill in field "harvester" and "workflow"
+
+Thus, now the minimum auto pq configuration on AGIS looks like this:
+```
+harvester: CERN_central_B/Harvester (CERN-PROD)
+workflow: pull_ups
+```
+
+- For "harvester", choose an harvester instance, typically either CERN_central_A/Harvester (CERN-PROD) or CERN_central_B/Harvester (CERN-PROD)
+- For “workflow”, choose a workflow among Push, Pull, and Pull_UPS. For UPS (unified pilot streaming) PQs, choose Pull_UPS.
+
+Note that the “harvester_template” must be left blank, otherwise it will override the template.
+
+Done!
+
+Associate parameters are not needed for most grid PQs (taking default values from template).
+
+Description: If harvester_template is blank, then harvester will take the default template name as "<type>.<workflow>".
+For instance, default template of Taiwan-LCG2-HPC2_Unified in the example above will be "production.pull_ups", and this template is defined on the common template file on github.
+
+
+#### Add a PQ Requiring Special Template
+Only PQs which cannot use default templates need this setup:
+
+Among SchedConfig parameters, fill in field "harvester" and "harvester template" . E.g.
+```
+harvester: CERN_central_B/Harvester (CERN-PROD)
+harvester template: PRODUCTION_PULL_UPS_SHAREDFS_TEMPLATE
+```
+
+For "harvester", choose an harvester instance, typically either CERN_central_A/Harvester (CERN-PROD) or CERN_central_B/Harvester (CERN-PROD)
+
+For "harvester template", insert the string of a template name in the common grid queueconfig template on GitHub or local config file. (More templates can be added to GitHub in the future if necessary.). The “harvester_template” field overrides the name template of default from PQ type + workflow.
+
+#### Add Associate Parameters (Optional)
+Do this only when it is not enough to work with parameters in default template on GitHub. For new normal Grid PQ, better to skip this section and start with default to see how it goes, and then ramp up/down parameters via the approach introduced here to tune stuff.
+
+Under Associated Params, one can add harvester queue parameters. Click "Attach new Parameters to PQ" and then insert param and value. E.g.
+
+Currently only parameters following for limits of job/workers are available:
+* For jobs: `nQueueLimitJob`, `nQueueLimitJobRatio`, `nQueueLimitJobMax`, `nQueueLimitJobMin`
+* For workers: `nQueueLimitWorker`, `maxWorkers`, `maxNewWorkersPerCycle`, `nQueueLimitWorkerRatio`, `nQueueLimitWorkerMax`, `nQueueLimitWorkerMin`
+
+#### Coda
+Then, after 20~30 minutes (considering cacher update period ~ 10 min. + qconf object update period ~ 10 min.), the harvester instance specified shall fetch the information on AGIS and start to submit workers for the PQ.
+Or, if one does not want to wait, one can manually refresh harvester cacher and queue configurations on harvester node via harvester-admin commands (new feature after 181124):
+
+```
+$ <dir_of_harvester-admin>/harvester-admin cacher refresh
+$ <dir_of_harvester-admin>/harvester-admin qconf refresh
+```
+Done.
+
+
+### Move configuration of existing PQ in Local queueconfig file to AGIS
+Do the same steps in “Add new PQ to Harvester on AGIS”. 
+
+Basically one can easily translate JSON object of a normal GRID PQ in local queueconfig file to configuration on AGIS.
+
+E.g. Actually the example of AGIS configuration above is translated from the following PQ in local queueconfig file on CERN_central_B instance:
+```
+"Taiwan-LCG2-HPC_Unified":{
+    	"queueStatus":"online",
+    	"templateQueueName":"PRODUCTION_PULL_SHAREDFS_TEMPLATE",
+    	"prodSourceLabel":"managed",
+    	"nQueueLimitWorker":600,
+    	"maxWorkers":900,
+    	"maxNewWorkersPerCycle":200,
+    	"runMode":"slave",
+    	"mapType":"NoJob"
+	}
+```
+where the “runMode” and “mapType” are defined in the template “PRODUCTION_PULL_UPS_SHAREDFS_TEMPLATE” on GitHub already; the “queueStatus” is always online if configured on AGIS (If one wants it offline on harvester instance, modify “pilot manager” field to be something else than “Harvester”)
+
+After 20~30 minutes, remove the PQ in local queueconfig json file, and reload harvester service (or wait a few minutes more). 
+
+One can then check whether the PQ is still on the harvester node (coming from AGIS) with harvester-admin command. E.g.
+```
+[root@aipanda173 ~]# /usr/local/bin/harvester-admin qconf dump -J Taiwan-LCG2-HPC_Unified
+{
+	"Taiwan-LCG2-HPC_Unified": {
+    	"allowJobMixture": false,
+    	"configID": 963,
+    	"ddmEndpointIn": null,
+    	"getJobCriteria": null,
+    	"mapType": "NoJob",
+    	"maxNewWorkersPerCycle": 200,
+    	"maxSubmissionAttempts": 3,
+    	"maxWorkers": 900,
+        ...
+}
+```
+
+If so, then done.
+
+
+
 ## Examples
 See [slides](https://github.com/HSF/harvester/wiki/Auto-Queue-Configuration-with-AGIS#slides) for some examples.
 
