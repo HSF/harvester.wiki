@@ -1,14 +1,3 @@
-# Related Materials
-#### Docs
-https://docs.google.com/document/d/1E97LoQNWgukV0dUatCbIOxnZROJjMPV36LLwt6t0-90/edit?usp=sharing
-
-#### Slides
-https://docs.google.com/presentation/d/1dt2Fe2pkN-3F3xYJJ-HBVZyCCrvmKzOGFiXVky86VFc/edit?usp=sharing
-
-# Introduction
-
-See [docs](https://docs.google.com/document/d/1E97LoQNWgukV0dUatCbIOxnZROJjMPV36LLwt6t0-90/edit#heading=h.hd9dji3ysx14).
-
 # Configuration on Harvester
 
 Configuration on Harvester
@@ -133,7 +122,7 @@ This priority rule for templates/queues with the same name from multiple sources
 
 
 ### Dynamic Queues (DQ) set on AGIS
-...to be continued...
+See [Instructions of configuration on AGIS](https://github.com/HSF/harvester/wiki/Auto-Queue-Configuration-with-CRIC#instructions-of-configuration-on-agis) and [Move configuration of existing PQ in Local queueconfig file to AGIS](https://github.com/HSF/harvester/wiki/Auto-Queue-Configuration-with-CRIC#move-configuration-of-existing-pq-in-local-queueconfig-file-to-agis)
 
 ### Update of a configuration
 Here explains how a configuration A will be "updated" with another configuration B:
@@ -280,7 +269,7 @@ If so, then done.
 
 
 ## Examples
-See [slides](https://github.com/HSF/harvester/wiki/Auto-Queue-Configuration-with-AGIS#slides) for some examples.
+See [slides](https://docs.google.com/presentation/d/1dt2Fe2pkN-3F3xYJJ-HBVZyCCrvmKzOGFiXVky86VFc/edit#slide=id.g3b9a1466bb_0_0) for some examples.
 
 
 # FAQ
