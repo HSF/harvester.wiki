@@ -137,6 +137,9 @@ nQueueLimitJobMax | Supplemental attribute for nQueueLimitJobRatio to define the
 nQueueLimitJobMin | Supplemental attribute for nQueueLimitJobRatio to define the lower limit on the number of starting jobs. See [this page](https://github.com/HSF/harvester/wiki/Agents-and-Plugins-descriptions#jobfetcher) for the details
 nQueueLimitWorker | The max number of workers queued in the batch system, i.e. workers in submitted, pending, or idle state
 maxWorkers | The max number of workers. maxWorkers-nQueueLimitWorker is the number of running workers
+nQueueLimitWorkerRatio | The max ratio of queued workers to running workers. (the number of queued workers)/(the number of running workers) must be less than nQueueLimitWorkerRatio/100
+nQueueLimitWorkerMax | The max number of queued workers
+nQueueLimitWorkerMin | The min number of queued workers
 maxNewWorkersPerCycle | The max number of workers which can be submitted in a single submission cycle. 0 by default to be unlimited
 truePilot | To suppress heartbeats for jobs in running, transferring, finished, failed state
 runMode | self (by default) to submit workers based on nQueueLimit* and maxWorkers. slave to be centrally controlled by panda  
