@@ -1,5 +1,5 @@
 ## Requirements
-Python 2.7 or higher. sqlite3 3.7.0 or higher if the database backend is sqlite3.
+Python 3.6 or higher. sqlite3 3.7.0 or higher if the database backend is sqlite3.
 
 ## Installation
 Harvester can be installed without root privilege.
@@ -40,7 +40,7 @@ PYTHONPATH | Must contain the pandacommon package and site-packages where the pa
 - Example
 ```
 export PANDA_HOME=$VIRTUAL_ENV
-export PYTHONPATH=$VIRTUAL_ENV/lib/python2.7/site-packages/pandacommon:$VIRTUAL_ENV/lib/python2.7/site-packages
+export PYTHONPATH=$VIRTUAL_ENV/lib/python3.6/site-packages/pandacommon:$VIRTUAL_ENV/lib/python3.6/site-packages
 ```
 
 The **logdir** needs to be set in etc/panda/panda_common.cfg. It is recommended to use a non-NFS directory to avoid buffering. [Here](https://github.com/HSF/harvester/wiki/Utilities#logging) are additional explanations for logging parameters.
@@ -67,6 +67,8 @@ db.verbose | Set True to dump all SQL queries in the log file
 pandacon.ca_cert | CERN CA certificate file
 pandacon.cert_file | A grid proxy file to access the panda server
 pandacon.key_file | The same as pandacon.cert_file
+pandacon.auth_token | Token for oidc (put this line only if authenticating PanDA server with oidc token to instead of grid proxy)
+pandacon.auth_origin | Origin for oidc (put this line only if authenticating PanDA server with oidc token to instead of grid proxy)
 qconf.configFile | The queue configuration file. See the next section for details
 qconf.queueList | The list of PandaQueues for which the harvester instance works
 credmanager.moduleName | The module name of the credential manager
