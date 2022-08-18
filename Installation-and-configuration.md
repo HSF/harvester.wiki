@@ -6,21 +6,21 @@ Harvester can be installed without root privilege.
 
 ### Installation procedures
 ```sh
-# # setup virtual environment (N.B. if your system supports conda instead of virtualenv see "How to use conda" in the Misc section) 
+# setup virtual environment (N.B. if your system supports conda instead of virtualenv see "How to use conda" in the Misc section) 
 $ virtualenv harvester # or python -m venv harvester (for python 3)
 $ cd harvester
 $ . bin/activate
 
-$ # install additional python packages if missing
+# install additional python packages if missing
 $ pip install pip --upgrade
 $ pip install --upgrade setuptools>=39.0.1
 
-$ # install Harvester
+# install Harvester
 $ pip install git+https://github.com/HSF/harvester.git
-$ # for ATLAS GRID instance, install with this instead
+# for ATLAS GRID instance, install with this instead
 $ pip install --upgrade git+https://github.com/HSF/harvester#egg=pandaharvester[atlasgrid]
 
-$ # copy sample setup and config files
+# copy sample setup and config files
 $ mv etc/sysconfig/panda_harvester.rpmnew.template  etc/sysconfig/panda_harvester
 $ mv etc/panda/panda_common.cfg.rpmnew etc/panda/panda_common.cfg
 $ mv etc/panda/panda_harvester.cfg.rpmnew.template etc/panda/panda_harvester.cfg
