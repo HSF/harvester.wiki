@@ -27,6 +27,20 @@ $ mv etc/panda/panda_harvester.cfg.rpmnew.template etc/panda/panda_harvester.cfg
 
 ```
 
+### Upgrade procedures (if Harvester is already installed)
+```sh
+# virtual environment
+$ cd harvester
+$ . bin/activate
+
+# Update Harvester code
+$ pip install --no-deps --force-reinstall git+https://github.com/HSF/harvester.git
+# And then update dependent pip packages for ATLAS GRID instance
+$ pip install --upgrade git+https://github.com/HSF/harvester.git#egg=pandaharvester[atlasgrid]
+
+```
+
+
 ### Setup and system configuration files
 Several parameters need to be adjusted in the setup file (etc/sysconfig/panda_harvester)
 and two config files (etc/panda/panda_common.cfg and etc/panda/panda_harvester.cfg).
