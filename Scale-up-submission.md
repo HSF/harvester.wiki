@@ -55,7 +55,16 @@ CERN-PROD_UCORE_2
 
 Confirm which workflow mode the PQ is in, by checking `mapType` and `runMode` parameters in the queue config.
 
-The queue configuration 
+Common workflow modes:
+
+* **Pull** mode:
+  * queue config parameters: `mapType = NoJob` and `runMode = self`
+* **Pull-UPS** (Pull & Unified Pilot Streaming) mode:
+  * queue config parameters: `mapType = NoJob` and `runMode = slave`
+  * Note that in this mode, **submission of workers of the PQ is triggered by PanDA server**. I.e. If PanDA server thinks that the PQ does not need to run more jobs, then it won't tell the Harvester to submit ! In this case, check with job status in PanDA and CRIC setup (maybe not enough activated panda jobs in the PQ)
+* **Push** mode:
+  * queue config parameters: `mapType = OneToOne` (or any other string than `NoJob`)
+
 
 
 
