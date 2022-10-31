@@ -1,0 +1,61 @@
+## How to make Harvester submit more workers
+
+When one finds Harvester does not submit enough workers (in a cycle) to fill a PQ, go the following.
+
+Acronyms:
+* PQ = PanDA Queue
+
+
+### Check Queue Configuration Parameters
+
+First of all, check the queue configuration of the PQ recognized by Harvester with harvester-admin command:
+
+```
+$ harvester-admin qconf dump <your_PQ>
+```
+
+All parameters of the PQ will be displayed
+
+E.g.
+
+```
+# /opt/harvester/local/bin/harvester-admin qconf dump CERN-PROD_UCORE_2
+
+CERN-PROD_UCORE_2
+-----------------
+ allowJobMixture = False
+ configID = 57706
+ ddmEndpointIn = None
+ getJobCriteria = None
+ initEventsMultipler = 2
+ jobType = ANY
+ mapType = NoJob
+ maxNewWorkersPerCycle = 10
+ maxSubmissionAttempts = 3
+ maxWorkers = 250
+ nNewWorkers = 0
+ nQueueLimitJob = None
+ nQueueLimitJobMax = None
+ nQueueLimitJobMin = None
+ nQueueLimitJobRatio = None
+ nQueueLimitWorker = 20
+ noHeartbeat = running,transferring,finished,failed
+ pandaQueueName = CERN-PROD_UCORE_2
+ prefetchEvents = False
+ prodSourceLabel = managed
+ queueName = CERN-PROD_UCORE_2
+ queueStatus = online
+ resourceType = ANY
+ runMode = self
+ ...
+
+```
+
+### Workflow Mode of the PQ
+
+Confirm which workflow mode the PQ is in, by checking `mapType` and `runMode` parameters in the queue config.
+
+The queue configuration 
+
+
+
