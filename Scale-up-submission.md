@@ -77,3 +77,17 @@ Common workflow modes:
       runMode = self
       ```
       `mapType` can also be `OneToMany`, `ManyToOne`, `ManyToMany`
+
+
+### Parameters about Workers and Jobs of the PQ
+
+The following queue config parameters controls number of workers (queuing & total) of the PO on Harvester:
+
+* `nQueueLimitWorker`
+* `nQueueLimitWorker`
+* `nQueueLimitWorker`
+* `nQueueLimitWorker`
+* `nQueueLimitWorker`
+* `nQueueLimitWorker`
+* `nQueueLimitWorker`
+
