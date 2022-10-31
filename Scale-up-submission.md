@@ -98,12 +98,12 @@ Number of queuing (submitted) workers are limited by one of the following group 
 
 Either static:
 
-* `nQueueLimitWorker`: Maximum queuing workers allowed in the PQ. If number of queuing workers (submitted) exceeds `nQueueLimitWorker`, Harvester will not submit more workers
+* `nQueueLimitWorker`: Maximum queuing workers allowed in the PQ. If number of queuing workers (submitted) exceeds `nQueueLimitWorker`, Harvester will **not** submit more workers
 
 Or dynamic:
 
-* `nQueueLimitWorkerMin`: Minimum queuing workers allowed in the PQ.
-* `nQueueLimitWorkerMax`: 
-* `nQueueLimitWorkerRatio`: 
+* `nQueueLimitWorkerMin`: Minimum queuing workers to keep in the PQ. If number of queuing workers (submitted) is less than `nQueueLimitWorkerMin`, Harvester will submit more worker until reaching `nQueueLimitWorkerMin`
+* `nQueueLimitWorkerMax`: Maximum queuing workers allowed in the PQ. If number of queuing workers (submitted) exceeds `nQueueLimitWorkerMax`, Harvester will **not** submit more workers
+* `nQueueLimitWorkerRatio`: The target ratio percentage of queuing and running workers. When number of queuing workers (submitted) is between `nQueueLimitWorkerMin` and `nQueueLimitWorkerMin`, if number_of_queuing_workers / number_of_queuing_workers > `nQueueLimitWorkerRatio`*100% , then Harvester will **not** submit
 
 
