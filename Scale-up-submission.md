@@ -58,13 +58,22 @@ Confirm which workflow mode the PQ is in, by checking `mapType` and `runMode` pa
 Common workflow modes:
 
 * **Pull** mode:
-  * queue config parameters: `mapType = NoJob` and `runMode = self`
+  * queue config parameters:
+    ```
+    mapType = NoJob
+    runMode = self
+    ```
 * **Pull-UPS** (Pull & Unified Pilot Streaming) mode:
-  * queue config parameters: `mapType = NoJob` and `runMode = slave`
+  * queue config parameters:
+    ```
+    mapType = NoJob
+    runMode = slave
+    ```
   * Note that in this mode, **submission of workers of the PQ is triggered by PanDA server**. I.e. If PanDA server thinks that the PQ does not need to run more jobs, then it won't tell the Harvester to submit ! In this case, check with job status in PanDA and CRIC setup (maybe not enough activated panda jobs in the PQ)
 * **Push** mode:
-  * queue config parameters: `mapType = OneToOne` (or any other string than `NoJob`)
-
-
-
-
+    * queue config parameters:
+      ```
+      mapType = OneToOne
+      runMode = self
+      ```
+      `mapType` can also be `OneToMany`, `ManyToOne`, `ManyToMany`
