@@ -28,12 +28,14 @@ Development guides
 
 Production & commissioning
 | :--- |
+| [Scale up submission](Scale-up-submission) |
 | [Condor experiences](Condor-plugin-troubleshooting) |
 | [Commissioning on the grid](Commissioning-on-the-grid) |
 | [Production servers](Production-server-info) |
 | [Service monitoring](Service-monitoring) |
 | [Auto Queue Configuration with CRIC](Auto-Queue-Configuration-with-CRIC) |
 | [SSH+RPC middleware setup](Specific-instructions-to-run-harvester-with-ssh-rpc-middleware) |
+
 
 Kubernetes section
 | :--- |
