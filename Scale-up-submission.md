@@ -94,7 +94,7 @@ The following queue config parameters controls number of workers (queuing & tota
 
 #### Queuing Worker Caps
 
-Number of queuing (submitted) workers are limited by one of the following group of parameters.
+Number of queuing (submitted) workers are limited by one of the following groups of parameters.
 
 Either static:
 
@@ -104,6 +104,26 @@ Or dynamic:
 
 * `nQueueLimitWorkerMin`: Minimum queuing workers to keep in the PQ. If number of queuing workers (submitted) is less than `nQueueLimitWorkerMin`, Harvester will submit more worker until reaching `nQueueLimitWorkerMin`
 * `nQueueLimitWorkerMax`: Maximum queuing workers allowed in the PQ. If number of queuing workers (submitted) exceeds `nQueueLimitWorkerMax`, Harvester will **not** submit more workers
-* `nQueueLimitWorkerRatio`: The target ratio percentage of queuing and running workers. When number of queuing workers (submitted) is between `nQueueLimitWorkerMin` and `nQueueLimitWorkerMin`, if number_of_queuing_workers / number_of_queuing_workers > `nQueueLimitWorkerRatio`*100% , then Harvester will **not** submit
+* `nQueueLimitWorkerRatio`: The target ratio percentage of queuing and running workers. When number of queuing workers (submitted) is between `nQueueLimitWorkerMin` and `nQueueLimitWorkerMin`, if number_of_queuing_workers / number_of_queuing_workers > `nQueueLimitWorkerRatio`*100% , then Harvester will **not** submit more workers
 
+
+#### Queuing Job Caps
+
+For PQs in **Push** mode, one of the following groups of parameters (only works for **Push** mode) controls number of queuing jobs (and prefetched jobs to Harvester). Note that for Push mode, caps on queuing jobs also limits number of queuing workers due to worker-job mapping.
+
+Either static:
+
+* `nQueueLimitJob`: Maximum queuing jobs in Harvester allowed in the PQ. If number of queuing jobs exceeds `nQueueLimitJob`, Harvester will **not** submit more workers
+
+Or dynamic:
+
+* `nQueueLimitJobMin`: Minimum queuing jobs to keep in the PQ. If number of queuing jobs is less than `nQueueLimitJobMin`, Harvester will submit more worker until number of queuing jobs reaches `nQueueLimitJobMin`
+* `nQueueLimitJobMax`: Maximum queuing jobs allowed in the PQ. If number of queuing jobs exceeds `nQueueLimitJobMax`, Harvester will **not** submit more workers
+* `nQueueLimitJobRatio`: The target ratio percentage of queuing and running jobs. When number of queuing jobs is between `nQueueLimitJobMin` and `nQueueLimitJobMax`, if number_of_queuing_jobs / number_of_queuing_jobs > `nQueueLimitJobRatio`*100% , then Harvester will **not** submit more workers
+
+
+
+One should modify those parameters in queue config to meet the scale they required.
+
+N.B. For Harvester PQs that have dynamic queue config (can get parameters from CRIC), one can configure those parameters under Associate Parameters on the CRIC PQ page
 
