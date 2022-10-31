@@ -79,15 +79,31 @@ Common workflow modes:
       `mapType` can also be `OneToMany`, `ManyToOne`, `ManyToMany`
 
 
+Make sure one knows which workflow mode the PQ is in.
+
+If the workflow is not the one requires, one should modify the queue configuration of the PQ.
+
+
 ### Parameters about Workers and Jobs of the PQ
 
-The following queue config parameters controls number of workers (queuing & total) of the PO on Harvester:
+The following queue config parameters controls number of workers (queuing & total) of the PQ on Harvester:
 
-* `nQueueLimitWorker`
-* `nQueueLimitWorker`
-* `nQueueLimitWorker`
-* `nQueueLimitWorker`
-* `nQueueLimitWorker`
-* `nQueueLimitWorker`
-* `nQueueLimitWorker`
+#### Overall Worker Caps
+* `maxWorkers`: Maximum unfinished workers allowed in the PQ. If number of all unfinished workers (submitted + idle + running) exceeds `maxWorkers`, Harvester will not submit more workers
+* `maxNewWorkersPerCycle`: Maximum workers to submit to the PQ in every submission cycle. (The submitter cycle frequency and other setting are configured in panda_harvester.cfg `[submitter]` section.)
+
+#### Queuing Worker Caps
+
+Number of queuing (submitted) workers are limited by one of the following group of parameters.
+
+Either static:
+
+* `nQueueLimitWorker`: Maximum queuing workers allowed in the PQ. If number of queuing workers (submitted) exceeds `nQueueLimitWorker`, Harvester will not submit more workers
+
+Or dynamic:
+
+* `nQueueLimitWorkerMin`: Minimum queuing workers allowed in the PQ.
+* `nQueueLimitWorkerMax`: 
+* `nQueueLimitWorkerRatio`: 
+
 
