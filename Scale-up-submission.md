@@ -106,7 +106,7 @@ Or dynamic:
 
 * `nQueueLimitWorkerMin`: Minimum queuing workers to keep in the PQ. If number of queuing workers (submitted) is less than `nQueueLimitWorkerMin`, Harvester will submit more worker until reaching `nQueueLimitWorkerMin`
 * `nQueueLimitWorkerMax`: Maximum queuing workers allowed in the PQ. If number of queuing workers (submitted) exceeds `nQueueLimitWorkerMax`, Harvester will **not** submit more workers
-* `nQueueLimitWorkerRatio`: The target ratio percentage of queuing and running workers. When number of queuing workers (submitted) is between `nQueueLimitWorkerMin` and `nQueueLimitWorkerMin`, if number_of_queuing_workers / number_of_queuing_workers > `nQueueLimitWorkerRatio`*100% , then Harvester will **not** submit more workers
+* `nQueueLimitWorkerRatio`: The target ratio percentage of queuing and running workers. When number of queuing workers (submitted) is between `nQueueLimitWorkerMin` and `nQueueLimitWorkerMin`, if number_of_queuing_workers / number_of_running_workers > `nQueueLimitWorkerRatio`*100% , then Harvester will **not** submit more workers
 
 
 #### Queuing Job Caps
@@ -121,7 +121,7 @@ Or dynamic:
 
 * `nQueueLimitJobMin`: Minimum queuing jobs to keep in the PQ. If number of queuing jobs is less than `nQueueLimitJobMin`, Harvester will submit more worker until number of queuing jobs reaches `nQueueLimitJobMin`
 * `nQueueLimitJobMax`: Maximum queuing jobs allowed in the PQ. If number of queuing jobs exceeds `nQueueLimitJobMax`, Harvester will **not** submit more workers
-* `nQueueLimitJobRatio`: The target ratio percentage of queuing and running jobs. When number of queuing jobs is between `nQueueLimitJobMin` and `nQueueLimitJobMax`, if number_of_queuing_jobs / number_of_queuing_jobs > `nQueueLimitJobRatio`*100% , then Harvester will **not** submit more workers
+* `nQueueLimitJobRatio`: The target ratio percentage of queuing and running jobs. When number of queuing jobs is between `nQueueLimitJobMin` and `nQueueLimitJobMax`, if number_of_queuing_jobs / number_of_running_jobs > `nQueueLimitJobRatio`*100% , then Harvester will **not** submit more workers
 
 
 
