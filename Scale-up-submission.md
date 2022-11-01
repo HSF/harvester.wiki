@@ -134,5 +134,5 @@ N.B. For Harvester PQs that have dynamic queue config (can get parameters from C
 
 After modifying parameters in queue config, restart Harvester service so that new setup takes effect.
 
-N.B. Harvester refreshes queue config every 10 minutes, so the change in queue config will eventually take effect without restarting the service. However, restarting the service guarantees all agents in Harvester to restart and run with new parameter values at once, which is better in many manual changes cases.
+N.B. Harvester refreshes queue config every 10 minutes, so the change in queue config will eventually take effect without restarting the service. However, restarting the service guarantees all agents in Harvester to restart and run with new parameter values at once, which is usually better in manual changes cases. If the change is only about tweaking number of workers/jobs (say, nQueueLimitWorker) and one can wait, then one does not need to restart the service.
 
