@@ -83,6 +83,8 @@ Make sure one knows which workflow mode the PQ is in.
 
 If the workflow is not the one requires, one should modify the queue configuration of the PQ.
 
+See more [details about workflows](https://github.com/HSF/harvester/wiki/Workflows) supported in Harvester.
+
 
 ### Parameters about Workers and Jobs of the PQ
 
@@ -126,4 +128,11 @@ Or dynamic:
 One should modify those parameters in queue config to meet the scale they required.
 
 N.B. For Harvester PQs that have dynamic queue config (can get parameters from CRIC), one can configure those parameters under Associate Parameters on the CRIC PQ page
+
+
+### Restart Service
+
+After modifying parameters in queue config, restart Harvester service so that new setup takes effect.
+
+N.B. Harvester refreshes queue config every 10 minutes, so the change in queue config will eventually take effect without restarting the service. However, restarting the service guarantees all agents in Harvester to restart and run with new parameter values at once, which is better in many manual changes cases.
 
