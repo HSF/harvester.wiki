@@ -96,7 +96,7 @@ The following queue config parameters controls number of workers (queuing & tota
 
 #### Queuing Worker Caps
 
-Number of queuing (submitted) workers are limited by one of the following groups of parameters.
+These parameters apply to both pull and push modes. Number of queuing (submitted) workers are limited by one of the following groups of parameters.
 
 Either static:
 
