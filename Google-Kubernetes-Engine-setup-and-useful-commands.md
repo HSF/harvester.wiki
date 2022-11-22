@@ -51,7 +51,7 @@ gcloud init --console-only
 * Set where the kubeconfig file will be downloaded. If this variable points to an existing file, the configuration will be added!!!
 ```
 export KUBECONFIG=<WHERE YOU WANT THE KUBECONFIG FILE>
-gcloud container clusters get-credentials <YOUR CLUSTER NAME>
+gcloud container clusters get-credentials <YOUR CLUSTER NAME> --region <YOUR REGION>
 ```
 
 ### Install CVMFS and Frontier on the cluster
