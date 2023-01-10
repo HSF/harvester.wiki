@@ -111,7 +111,7 @@ The following procedures are required.
 
 1. Upload a proxy to myproxy.
 ```sh
-$ myproxy-init -s myproxy.cern.ch -x -Z '/DC=ch/DC=cern/OU=Organic Units/OU=Users/CN=pandasv1/CN=531497/CN=Robot: ATLAS Panda Server1' -d -k panda -c 4383 -t 0
+$ myproxy-init -s myproxy.cern.ch -x -Z '/DC=ch/DC=cern/OU=Organic Units/OU=Users/CN=pandasv1/CN=663551/CN=Robot: ATLAS Panda Server1' -d -k panda -c 4383 -t 0
 ```
 2. Run the following command to get the DN and an extracted name from the proxy 
 ```sh
