@@ -3,8 +3,8 @@
 
 ## Handle CVMFS
 A few possible ways:
-* Install CVMFS on every Kubernetes node and mount.
-* At CERN, use cvmfs-csi as a k8s pvc and sc to mount in container.
+* Install CVMFS on every node and mount.
+* When no access to the nodes, there is also the possibility to install CVMFS through a K8S plugin (e.g. CVMFS-CSI or the OSG plugin)
 
 ## Harvester server
 ### Installation procedures
