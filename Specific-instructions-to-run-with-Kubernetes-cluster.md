@@ -4,7 +4,10 @@
 ## Handle CVMFS
 A few possible ways:
 * Install CVMFS on every node and mount.
-* When no access to the nodes, there is also the possibility to install CVMFS through a K8S plugin (e.g. CVMFS-CSI or the OSG plugin)
+* When no access to the nodes, there is also the possibility to install CVMFS through a K8S plugin. For example:
+  * CVMFS-CSI: https://github.com/cvmfs-contrib/cvmfs-csi
+  * OSG plugin: https://github.com/sfiligoi/prp-osg-cvmfs
+  * ATLAS customization of the OSG plugin: https://github.com/PanDAWMS/prp-osg-cvmfs
 
 ## Harvester server
 ### Installation procedures
@@ -51,108 +54,8 @@ The following list shows parameters need to be modified:
   </tr>
 </table>
 
-The `command` content will be executed to setup container environment and then pull pilot to run.
-For example,
-```
-apiVersion: batch/v1
-kind: Job
-metadata:
-  name: atlasadc-job
-spec:
-  template:
-    spec:
-      containers:
-        - name: atlas-grid-centos7
-          image: atlasadc/atlas-grid-centos7
-          volumeMounts:
-            - name: cvmfs
-              mountPath: /cvmfs
-          imagePullPolicy: IfNotPresent
-          command:
-            - "sh"
-            - "-c"
-            - >
-              curl -4 https://bootstrap.pypa.io/get-pip.py -o /root/get-pip.py;
-              if [ -s /root/get-pip.py ]; then
-                 python /root/get-pip.py;
-                 pip install requests subprocess32;
-              fi;
-              echo -e "export computingSite=$computingSite\nexport pandaQueueName=$pandaQueueName\nexport resourceType=$resourceType\nexport proxyContent='$proxyContent'\nexport workerID=$workerID\nexport logs_frontend_w=$logs_frontend_w\nexport logs_frontend_r=$logs_frontend_r\n" > /etc/profile.d/job-setup.sh;
-              groupadd -g 1308 atlasprd;
-              useradd -u 41000 -g 1308 atlasprd;
-              su - atlasprd -c "cd /home/atlasprd; curl -4 https://raw.githubusercontent.com/HSF/harvester/master/pandaharvester/harvestercloud/k8s_startup_script.py -o /home/atlasprd/k8s_startup_script.py; python /home/atlasprd/k8s_startup_script.py";
-          securityContext:
-            allowPrivilegeEscalation: false
-      restartPolicy: Never
-      volumes:
-        - name: cvmfs
-          hostPath:
-            path: /cvmfs
-          type: Directory
-```
-Set more than one container in YAML also works, but note that one worker is mapped to one container.
-The second container (or more) setup in YAML will be ignored.
-
-If you run job on the Kubernetes cluster at CERN, please refer to CERN cloud document to setup CVMFS.
-See: http://clouddocs.web.cern.ch/clouddocs/containers/tutorials/cvmfs.html
-An example of setting CVMFS on nodes is [here](https://github.com/HSF/harvester/blob/master/examples/k8s/k8s_cvmfs.yaml) 
-
-Run the file as:
-```
-kubectl create -f cvmfs.yaml
-```
-
-And job YAML,
-```
-apiVersion: batch/v1
-kind: Job
-metadata:
-  name: atlasadc-job
-spec:
-  template:
-    spec:
-      containers:
-        - name: atlas-grid-centos7
-          image: atlasadc/atlas-grid-centos7
-          volumeMounts:
-            - name: atlas
-              mountPath: /cvmfs/atlas.cern.ch
-            - name: sft
-              mountPath: /cvmfs/sft.cern.ch
-            - name: grid
-              mountPath: /cvmfs/grid.cern.ch
-          imagePullPolicy: IfNotPresent
-          command:
-            - "sh"
-            - "-c"
-            - >
-              curl -4 https://bootstrap.pypa.io/get-pip.py -o /root/get-pip.py;
-              if [ -s /root/get-pip.py ]; then
-                 python /root/get-pip.py;
-                 pip install requests subprocess32;
-              fi;
-              echo -e "export computingSite=$computingSite\nexport pandaQueueName=$pandaQueueName\nexport resourceType=$resourceType\nexport proxyContent='$proxyContent'\nexport workerID=$workerID\nexport logs_frontend_w=$logs_frontend_w\nexport logs_frontend_r=$logs_frontend_r\n" > /etc/profile.d/job-setup.sh;
-              groupadd -g 1308 atlasprd;
-              useradd -u 41000 -g 1308 atlasprd;
-              su - atlasprd -c "cd /home/atlasprd; curl -4 https://raw.githubusercontent.com/HSF/harvester/master/pandaharvester/harvestercloud/k8s_startup_script.py -o /home/atlasprd/k8s_startup_script.py; python /home/atlasprd/k8s_startup_script.py";
-          securityContext:
-            allowPrivilegeEscalation: false
-      restartPolicy: Never
-      volumes:
-        - name: atlas
-          persistentVolumeClaim:
-            claimName: csi-cvmfs-atlas-pvc
-            readOnly: true
-        - name: sft
-          persistentVolumeClaim:
-            claimName: csi-cvmfs-sft-pvc
-            readOnly: true
-        - name: grid
-          persistentVolumeClaim:
-            claimName: csi-cvmfs-grid-pvc
-            readOnly: true
-  backoffLimit: 0
-```
+The `command` content will be executed to setup container environment and then pull pilot to run. Current job templates can be found here, depending on some site specific configuration and the installation method for CVMFS:
+https://github.com/PanDAWMS/harvester_configurations/tree/master/K8S/job_templates
 
 #### Queue Config
 Before start Kubernetes plugin, the module and class name should be set in $PANDA_HOME/etc/panda/panda_queueconfig.json.
