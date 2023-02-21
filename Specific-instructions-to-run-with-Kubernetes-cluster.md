@@ -515,15 +515,5 @@ annotation-second-scheduler        1/1     Running     0          30s
 ...
 ~~~
 
-# PQ setup on AGIS
-If you run pilot2 on Kubernetes PQ, please set  
-```
-container_type="docker:wrapper"
-```
-on AGIS PQ fields. 
-This means that the wrapper will be in charge of starting the pilot inside a docker container.  
-Due to containers already used user namespace of machines,
-we disabled Singularity on Kubernetes PQ.
-
 ***
 _Authored by FaHui Lin, MingJyuan Yang_
