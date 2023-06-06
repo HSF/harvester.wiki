@@ -18,7 +18,10 @@ $ pip install --upgrade setuptools>=39.0.1
 # install Harvester
 $ pip install git+https://github.com/HSF/harvester.git
 # for ATLAS GRID instance, install with this instead
+# (deprecated)
 $ pip install git+https://github.com/HSF/harvester#egg=pandaharvester[atlasgrid]
+# new format
+$ pip install pandaharvester[atlasgrid]@git+https://github.com/HSF/harvester
 
 # copy sample setup and config files
 $ mv etc/sysconfig/panda_harvester.rpmnew.template  etc/sysconfig/panda_harvester
