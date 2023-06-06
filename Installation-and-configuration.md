@@ -20,7 +20,7 @@ $ pip install git+https://github.com/HSF/harvester.git
 # for ATLAS GRID instance, install with this instead
 # (deprecated)
 $ pip install git+https://github.com/HSF/harvester#egg=pandaharvester[atlasgrid]
-# new format
+# new syntax
 $ pip install pandaharvester[atlasgrid]@git+https://github.com/HSF/harvester
 
 # copy sample setup and config files
@@ -39,7 +39,10 @@ $ . bin/activate
 # Update Harvester code
 $ pip install --no-deps --force-reinstall git+https://github.com/HSF/harvester.git
 # And then update dependent pip packages for ATLAS GRID instance
+# (deprecated)
 $ pip install --upgrade git+https://github.com/HSF/harvester.git#egg=pandaharvester[atlasgrid]
+# new syntax
+$ pip install --upgrade pandaharvester[atlasgrid]@git+https://github.com/HSF/harvester
 
 ```
 
