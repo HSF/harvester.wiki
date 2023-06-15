@@ -13,6 +13,9 @@ This document describes a secure method for creating X509 credentials to grant A
 ## Secure the cluster
 The Kubernetes admin should ensure that RBAC and PSP (along with the relevant admission controller) are applied and enabled before granting external access to the cluster. That is outside the scope of this document.
 
+## Configure certificate expiry time
+When creating the cluster, you can use the `cluster-signing-duration` kubeadm option to increase the lifetime of certificates issued by the cluster, so that the credentials don't need to be renewed as frequently.
+
 ## Creation of user credentials
 
 ### On Harvester node
