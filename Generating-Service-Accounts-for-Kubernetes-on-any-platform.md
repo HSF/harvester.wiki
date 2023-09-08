@@ -36,6 +36,14 @@ subjects:
 - namespace: default
   kind: ServiceAccount
   name: harvester
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: harvester-service-account-secret
+  annotations:
+    kubernetes.io/service-account.name: harvester
+type: kubernetes.io/service-account-token
 ```
 
 Create the objects in Kubernetes:
@@ -54,11 +62,8 @@ NAMESPACE=default
 NEW_CONTEXT=harvester-context
 KUBECONFIG_FILE="kubeconfig-harvester"
 
+SECRET_NAME="harvester-service-account-secret"
 
-SECRET_NAME=$(kubectl get serviceaccount ${SERVICE_ACCOUNT_NAME} \
-  --context ${CONTEXT} \
-  --namespace ${NAMESPACE} \
-  -o jsonpath='{.secrets[0].name}')
 TOKEN_DATA=$(kubectl get secret ${SECRET_NAME} \
   --context ${CONTEXT} \
   --namespace ${NAMESPACE} \
