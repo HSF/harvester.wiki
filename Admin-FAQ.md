@@ -390,3 +390,33 @@ If `--status` is omitted, its value is `submitted` by default.
 
 _Note: For grid, the feature will be implemented on BigPanDA webpage as well for easier manual operation. Furthermore, in the future the monitoring system will automatically spot dead CEs and kill blocked workers._
 
+
+## Get statistics of workers of a PQ
+
+Harvester admin tool provides `query workers` command to get number of workers of the PQ specified, broken down by prodsourcelabel, resource_type (SCORE, MCORE, ...), and worker status.
+
+For example, the worker stats of CERN-PROD_UCORE_2 :
+
+```
+# /opt/harvester/local/bin/harvester-admin query workers CERN-PROD_UCORE_2
+{
+    "CERN-PROD_UCORE_2": {
+        "ANY": {
+            "ANY": {
+                "running": 0,
+                "submitted": 0,
+                "to_submit": 0
+            }
+        },
+        "managed": {
+            "SCORE": {
+                "cancelled": 24,
+                "finished": 33,
+                "running": 0,
+                "submitted": 2,
+                "to_submit": 1
+            }
+        }
+    }
+}
+```
