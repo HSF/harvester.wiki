@@ -46,7 +46,8 @@ spec:
   - digital signature
   - client auth
 ```
-  * Note: although the username and group can be specified in the CSR object definition, apparently it has no effect and does not override the user-provided values imported from the CSR file (as of v1beta1), hence the need to explicitly confirm them in a prior step.
+* Note:
+  * Although the username and group can be specified in the CSR object definition, apparently it has no effect and does not override the user-provided values imported from the CSR file (as of v1beta1), hence the need to explicitly confirm them in a prior step.
   * The `expirationSeconds` field can optionally be specified to request a certificate lifetime longer than the default, if allowed by the configuration of the maximum [ClusterSigningDuration](https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/#signers) of the cluster.
 * Approve the CSR object: `kubectl certificate approve csr-name`.
 * Extract the public certificate for the user: `kubectl get csr csr-name -o jsonpath='{.status.certificate}' | base64 -d`
