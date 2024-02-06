@@ -38,15 +38,12 @@ $ python lib/python*/site-packages/pandaharvester/harvesterbody/master.py --pid 
 ----------
 
 ## Run
-Start daemon
+Manually start and stop daemon
 ```sh
 $ python lib/python*/site-packages/pandaharvester/harvesterbody/master.py --pid $PWD/tmp.pid
-```
-Stop deamon
-
-```sh
 $ kill -USR2 `cat $PWD/tmp.pid`
 ```
+
 If you have [init.d script](https://github.com/HSF/harvester/wiki/Installation-and-configuration#initd-script)
 ```
 $ etc/rc.d/init.d/panda_harvester start
