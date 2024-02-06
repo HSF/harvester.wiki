@@ -387,6 +387,9 @@ $ pip install uwsgi
 ```
 
 ##### How to start/stop harvester
+
+###### with service script
+
 A template of the service script is available at etc/rc.d/init.d/panda_harvester-uwsgi.rpmnew.template for easy start. Copy the template to new file named etc/rc.d/init.d/panda_harvester-uwsgi. In the CONFIGURATION SECTION, `userName`, `groupName`, `VIRTUAL_ENV`, `LOG_DIR` need to be modified at least. Other variables can be modified as well, say `nProcesses` and `nThreads` defines the number of processes and the number of threads in each process.
 
 Also, there is option to run uWSGI with an independent configuration file for more configuration flexibility: One can uncomment the line of `uwsgiConfig` In the CONFIGURATION SECTION and set it to be the path of the uWSGI ini configuration file (filename must end in extension ".ini"). A template of uWSGI ini configuration file is available at etc/panda/panda_harvester-uwsgi.ini.rpmnew.template -- one can copy it to etc/panda/panda_harvester-uwsgi.ini (it should be functional before any modification).
@@ -398,6 +401,13 @@ $ etc/rc.d/init.d/panda_harvester-uwsgi stop
 $ etc/rc.d/init.d/panda_harvester-uwsgi reload
 ```
 where reload can be used after harvester code or configurations (e.g. harvester.cfg) change.
+
+###### with systemd service (as of v0.3.2, recommended for el9 or above)
+
+As of v0.3.2, after pip installed harvester, a new configuration template is available at etc/sysconfig/panda_harvester_env.systemd.rpmnew (some fields should already be automatically filled during installation). Copy the file etc/sysconfig/panda_harvester_env
+
+A template of the systemd script is available at etc/rc.d/init.d/panda_harvester-uwsgi.rpmnew.template for easy start. Copy the template to new file named etc/rc.d/init.d/panda_harvester-uwsgi. In the CONFIGURATION SECTION, `userName`, `groupName`, `VIRTUAL_ENV`, `LOG_DIR` need to be modified at least. Other variables can be modified as well, say `nProcesses` and `nThreads` defines the number of processes and the number of threads in each process.
+
 
 ##### To use Apache messenger
 Apache messenger can also work when harvester running with uWSGI. Once can either let uWSGI spawn an http router process, or setup a frontend web/proxy/router service which can speak in uwsgi protocol (e.g. NGiNX, Apache).
