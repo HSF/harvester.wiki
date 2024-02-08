@@ -388,7 +388,7 @@ $ pip install uwsgi
 
 ##### How to start/stop harvester
 
-###### with service script
+###### With service script
 
 A template of the service script is available at etc/rc.d/init.d/panda_harvester-uwsgi.rpmnew.template for easy start. Copy the template to new file named etc/rc.d/init.d/panda_harvester-uwsgi. In the CONFIGURATION SECTION, `userName`, `groupName`, `VIRTUAL_ENV`, `LOG_DIR` need to be modified at least. Other variables can be modified as well, say `nProcesses` and `nThreads` defines the number of processes and the number of threads in each process.
 
@@ -402,11 +402,24 @@ $ etc/rc.d/init.d/panda_harvester-uwsgi reload
 ```
 where reload can be used after harvester code or configurations (e.g. harvester.cfg) change.
 
-###### with systemd service (as of v0.3.2, recommended for el9 or above)
+###### With systemd service (as of v0.3.2, recommended for el9 or above)
 
-As of v0.3.2, after pip installed harvester, a new configuration template is available at etc/sysconfig/panda_harvester_env.systemd.rpmnew (some fields should already be automatically filled during installation). Copy the file etc/sysconfig/panda_harvester_env
+As of v0.3.2, after pip installed harvester, a new configuration template about environment variables is available at etc/sysconfig/panda_harvester_env.systemd.rpmnew (some fields should already be automatically filled during installation). Copy the file etc/sysconfig/panda_harvester_env and edit it if necessary. 
 
-A template of the systemd script is available at etc/rc.d/init.d/panda_harvester-uwsgi.rpmnew.template for easy start. Copy the template to new file named etc/rc.d/init.d/panda_harvester-uwsgi. In the CONFIGURATION SECTION, `userName`, `groupName`, `VIRTUAL_ENV`, `LOG_DIR` need to be modified at least. Other variables can be modified as well, say `nProcesses` and `nThreads` defines the number of processes and the number of threads in each process.
+A template of the systemd script is available at etc/systemd/system/panda_harvester-uwsgi.service. Copy the template to a new file named /etc/systemd/system/panda_harvester-uwsgi.service , and run systemd daemon reload:
+
+```
+# systemctl daemon-reload
+```
+
+And then one can start, stop, restart, or reload (keep the uWSGI master process and restart harvester sub-process) harvester: 
+
+```
+# systemctl start panda_harvester-uwsgi.service
+# systemctl stop panda_harvester-uwsgi.service
+# systemctl restart panda_harvester-uwsgi.service
+# systemctl reload panda_harvester-uwsgi.service
+```
 
 
 ##### To use Apache messenger
