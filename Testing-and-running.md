@@ -38,20 +38,27 @@ $ python lib/python*/site-packages/pandaharvester/harvesterbody/master.py --pid 
 ----------
 
 ## Run
+
 Manually start and stop daemon
 ```sh
 $ python lib/python*/site-packages/pandaharvester/harvesterbody/master.py --pid $PWD/tmp.pid
 $ kill -USR2 `cat $PWD/tmp.pid`
 ```
 
-If you have [init.d script](https://github.com/HSF/harvester/wiki/Installation-and-configuration#initd-script)
+If one has [init.d script](https://github.com/HSF/harvester/wiki/Installation-and-configuration#initd-script)
 ```
 $ etc/rc.d/init.d/panda_harvester start
 $ etc/rc.d/init.d/panda_harvester stop
 ```
 
+If one has [systemd service](https://github.com/HSF/harvester/wiki/Installation-and-configuration#with-systemd-service) set up, one can start, stop, restart, and reload harvester service:
 
-
+```
+# systemctl start panda_harvester-uwsgi.service
+# systemctl stop panda_harvester-uwsgi.service
+# systemctl restart panda_harvester-uwsgi.service
+# systemctl reload panda_harvester-uwsgi.service
+```
 
 ***
 
