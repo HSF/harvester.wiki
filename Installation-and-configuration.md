@@ -402,7 +402,9 @@ $ etc/rc.d/init.d/panda_harvester-uwsgi reload
 ```
 where reload can be used after harvester code or configurations (e.g. harvester.cfg) change.
 
-###### With systemd service (as of v0.3.2, recommended for el9 or above)
+###### With systemd service 
+
+(Recommended for el9 or above)
 
 As of v0.3.2, after pip installed harvester, a new configuration template about environment variables is available at etc/sysconfig/panda_harvester_env.systemd.rpmnew (some fields should already be automatically filled during installation). Copy the file etc/sysconfig/panda_harvester_env and edit it if necessary. 
 
