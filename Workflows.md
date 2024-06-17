@@ -3,7 +3,7 @@ Harvester supports various workflows with push/pull, heartbeat suppression, job 
 ### 1-to-1 and pull
 Workers are submitted to scheduling systems without jobs. Each worker corresponds to a single submission in the scheduling system, typically launches a single pilot fetching a job directly from panda once the worker gets compute resources. The pilot sends heartbeats to PanDA.
 
-### many-to-one and pull
+### many-to-1 and pull
 Workers are submitted to scheduling systems without job prefetching. Each worker corresponds to a single submission in the scheduling system, initiates multiple pilots, and each pilot retrieves jobs directly from Panda. Pilots also send heartbeats to PanDA. Note that the ``mapType`` of this workflow remains ``NoJob`` similar to the 1-to-1 pull workflow above.
 
 ### 1-to-1 and push
