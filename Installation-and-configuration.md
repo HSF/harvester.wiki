@@ -235,7 +235,7 @@ $ rucio ping
 ### How to install local panda-harvester package
 ```sh
 $ cd panda-harvester
-$ rm -rf dist; rm -rf dist; pip install . --upgrade --force-reinstall --no-deps; pip install . --upgrade
+$ rm -rf dist; pip install . --upgrade --force-reinstall --no-deps; pip install . --upgrade
 ```
 
 
