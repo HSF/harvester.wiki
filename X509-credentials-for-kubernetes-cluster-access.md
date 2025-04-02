@@ -11,7 +11,7 @@ This document describes a secure method for creating X509 credentials to grant A
 * [Certificate signers](https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/#signers)
 
 ## Secure the cluster
-The Kubernetes admin should ensure that RBAC and PSP (along with the relevant admission controller) are applied and enabled before granting external access to the cluster. That is outside the scope of this document.
+The Kubernetes admin should ensure that RBAC and potentially other security controls (such as Kyverno for example) are applied and enabled before granting external access to the cluster. That is outside the scope of this document.
 
 ## Configure certificate expiry time
 When creating the cluster, you can use the `cluster-signing-duration` kubeadm option to increase the lifetime of certificates issued by the cluster, so that the credentials don't need to be renewed as frequently.
@@ -69,7 +69,7 @@ To produce an example kubeconfig file you can do something like this:
 * `kubectl config use-context MyContext`
 
 ## Allow access to the cluster
-The Kubernetes admin can now configure RBAC and PSP as needed, based on the username and group configured. For example, the subjects portion of a RoleBinding would look like this to allow the harvester group certain privileges.
+The Kubernetes admin can now configure RBAC and other security controls as needed, based on the username and group configured. For example, the subjects portion of a RoleBinding would look like this to allow the harvester group certain privileges.
 ```
 subjects:
   - kind: Group
