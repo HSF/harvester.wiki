@@ -29,7 +29,7 @@ Development guides
 Production & commissioning
 | :--- |
 | [Scale up submission](Scale-up-submission) |
-| [Condor experiences](Condor-plugin-troubleshooting) |
+| [Condor experiences](Condor-troubleshooting) |
 | [Commissioning on the grid](Commissioning-on-the-grid) |
 | [Production servers](Production-server-info) |
 | [Service monitoring](Service-monitoring) |
